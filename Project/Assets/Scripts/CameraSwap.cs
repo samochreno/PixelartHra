@@ -1,0 +1,33 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CameraSwap : MonoBehaviour
+{
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.tag == "Player")
+        {
+            foreach(Transform child in transform)
+            {
+                if(child.tag == "VCam")
+                {
+                    (child.gameObject).SetActive(true);
+                }
+            }
+        }
+    }
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if(other.gameObject.tag == "Player")
+        {
+            foreach(Transform child in transform)
+            {
+                if(child.tag == "VCam")
+                {
+                    (child.gameObject).SetActive(false);
+                }
+            }
+        }
+    }
+}
