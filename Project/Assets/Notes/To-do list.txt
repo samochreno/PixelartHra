@@ -1,7 +1,0 @@
-- Napisat story
-- Dialogue system
-- Inventory system
-- Interactive npcs a bloky system
-- Fight system
-- Dorobit pekne UI
-- Main menu

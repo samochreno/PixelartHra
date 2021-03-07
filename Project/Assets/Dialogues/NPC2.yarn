@@ -1,0 +1,31 @@
+title: Start
+tags: 
+colorID: 0
+position: 369,-257
+---
+Cau jak sa mas
+[[ Dobre |NPC2.Dobre]]
+[[ Zle |NPC2.Zle]]
+===
+title: NPC2.Dobre
+tags: 
+colorID: 0
+position: 146,-35
+---
+Preco EleGiggle
+-> Lebo
+    OK!
+-> Preco ne
+    Pochopitelne..
+===
+title: NPC2.Zle
+tags: 
+colorID: 0
+position: 574,-31
+---
+Preco
+-> Chod do pice
+    Idem
+-> Pojeb sa 
+    Dobre.. (aj tak si kokot)
+===

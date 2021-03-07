@@ -1,0 +1,31 @@
+fileFormatVersion: 2
+guid: c4b565d8cf8ec7e4484e1ab4655cab0c
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: en-US
+  stringIDs:
+  - NPC2-Start-0
+  - NPC2-Start-1
+  - NPC2-Start-2
+  - NPC2-NPC2.Dobre-3
+  - NPC2-NPC2.Dobre-4
+  - NPC2-NPC2.Dobre-5
+  - NPC2-NPC2.Dobre-6
+  - NPC2-NPC2.Dobre-7
+  - NPC2-NPC2.Zle-8
+  - NPC2-NPC2.Zle-9
+  - NPC2-NPC2.Zle-10
+  - NPC2-NPC2.Zle-11
+  - NPC2-NPC2.Zle-12
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: 
+  baseLanguage: {fileID: 7128917941130120860, guid: c4b565d8cf8ec7e4484e1ab4655cab0c,
+    type: 3}
+  localizations: []
