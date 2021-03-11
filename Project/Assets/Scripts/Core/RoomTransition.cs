@@ -32,7 +32,7 @@ public class RoomTransition : MonoBehaviour // Room transition
     {
         yield return new WaitForSeconds(0.5f);
         ScreenFadeOut.SetTrigger("FadeOut");
-        playerMovement.isMovement = true;
+        playerMovement.StartMovement();  
         player.transform.position = new Vector2(transX, transY);
     }
     #endregion
@@ -40,12 +40,11 @@ public class RoomTransition : MonoBehaviour // Room transition
     #region First half of transition
     void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Player")
+        if(other.gameObject.tag == "PlayersHitbox")
         {
             StartCoroutine(CrossFade());
             ScreenFadeIn.SetTrigger("FadeIn");
-            playerMovement.isMovement = false;
-            body.velocity = new Vector2(0,0);        
+            playerMovement.StopMovement();    
         }
     }
     #endregion

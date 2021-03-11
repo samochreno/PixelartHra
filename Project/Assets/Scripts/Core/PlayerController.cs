@@ -8,13 +8,14 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     Rigidbody2D body;
     Animator animator;
     float speed;
-    Vector2 movementDirection, movement;
-    bool SprintByDef;
+    public Vector2 movementDirection, movement;
+    bool SprintByDef, isMovement;
     SaveSystem saveScript;
     [HideInInspector]
-    public bool isInDialogue, npcInRange, isMovement;
+    public bool isInDialogue;
     GameObject gameManagerObj;
     [SerializeField] GameObject dialogueRunner;
+    [SerializeField] FightPlayerMovement fightPlayerMovement;
 
     void Awake()
     {
@@ -82,21 +83,38 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     {
         movementDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
     }
+    public void StopMovement()
+    {
+        isMovement = false;
+        body.velocity = new Vector2(0,0); 
+    }
+    public void StartMovement()
+    {
+        isMovement = true;
+    }
     #endregion
 
     #region Save Options
     // Sprint by default YES / NO
     public void SprintByDefYES()
     {
-        SprintByDef = true;
+        SprintByDef = true; // Player
         speed = 0f;
-        saveScript.doSprintByDefault = 1;
+
+        fightPlayerMovement.SprintByDef = true; // Fight player
+        fightPlayerMovement.runSpeed = 0;
+
+        saveScript.doSprintByDefault = 1; // Save
     }
     public void SprintByDefNO()
     {
-        SprintByDef = false;
+        SprintByDef = false; // Player
         speed = 0f;
-        saveScript.doSprintByDefault = 0;
+
+        fightPlayerMovement.SprintByDef = false; // Fight player
+        fightPlayerMovement.runSpeed = 0;
+
+        saveScript.doSprintByDefault = 0; // Save
     }
     #endregion
 }

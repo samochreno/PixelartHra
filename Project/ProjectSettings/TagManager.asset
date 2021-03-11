@@ -4,7 +4,6 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - Player2
   - Hitbox
   - VCam
   - FadeIn
@@ -13,6 +12,9 @@ TagManager:
   - Interact
   - DialogueRunner
   - GameManager
+  - FightPlayer
+  - FightPlayersHitbox
+  - PlayersHitbox
   layers:
   - Default
   - TransparentFX
@@ -21,7 +23,7 @@ TagManager:
   - Water
   - UI
   - 
-  - 
+  - Fight Ground
   - Collision Layer
   - Post Processing
   - 
@@ -55,4 +57,7 @@ TagManager:
     locked: 0
   - name: Top Layer
     uniqueID: 1480114101
+    locked: 0
+  - name: Fight Scene Layer
+    uniqueID: 1332333777
     locked: 0

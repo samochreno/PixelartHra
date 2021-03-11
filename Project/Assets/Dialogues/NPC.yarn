@@ -5,7 +5,9 @@ position: 491,101
 ---
 Cau, mas dlhy penis?
 -> Mam
+    <<setsprite DialogueFace sad>>
     Tiez by som chcel mat Sadge
 -> Nemam
+    <<setsprite DialogueFace neutral>>
     PagMan Sme dvaja
 ===

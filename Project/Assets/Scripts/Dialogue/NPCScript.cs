@@ -55,8 +55,7 @@ public class NPCScript : MonoBehaviour
             if(playerInRange && !playerMovement.isInDialogue)
             {
                 playerMovement.isInDialogue = true; // Disable players movement
-                playerMovement.isMovement = false;
-                body.velocity = new Vector2(0,0);
+                playerMovement.StopMovement(); 
                 foreach(Transform child in transform) // Turn on Dialogue Runner
                 {
                     if(child.tag == "DialogueRunner")
@@ -74,7 +73,7 @@ public class NPCScript : MonoBehaviour
     public void DialogueEnd()
     {
         playerMovement.isInDialogue = false; // Reenable players movement
-        playerMovement.isMovement = true;
+        playerMovement.StartMovement(); 
     }
 
     #endregion
