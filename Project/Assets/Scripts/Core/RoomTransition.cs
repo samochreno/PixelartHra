@@ -4,18 +4,21 @@ using UnityEngine;
 
 public class RoomTransition : MonoBehaviour // Room transition
 {
-    #region Variables
+
     public float transX, transY;
     GameObject player, panel, panel2;
     Animator ScreenFadeIn, ScreenFadeOut, anim;
     Rigidbody2D body;
     PlayerController playerMovement;
+    GameObject gameManagerObj;
+    GameManager gameManagerScript;
 
     void Awake()
     {
-        panel = GameObject.FindWithTag ("FadeIn");
-        panel2 = GameObject.FindWithTag ("FadeOut");
-        player = GameObject.FindWithTag ("Player");
+        panel = GameObject.FindWithTag("FadeIn");
+        panel2 = GameObject.FindWithTag("FadeOut");
+        player = GameObject.FindWithTag("Player");
+        gameManagerObj = GameObject.FindWithTag("GameManager");
     }
     void Start()
     {
@@ -24,28 +27,31 @@ public class RoomTransition : MonoBehaviour // Room transition
         anim = player.GetComponent<Animator>();
         body = player.GetComponent<Rigidbody2D>();
         playerMovement = player.GetComponent<PlayerController>();
+        gameManagerScript = gameManagerObj.GetComponent<GameManager>();
     }
-    #endregion
-    
-    #region Second half of transition
-    IEnumerator CrossFade()
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.tag == "PlayersHitbox")
+        {
+            StartCoroutine(SecondHalf());
+            ScreenFadeIn.SetTrigger("FadeIn");
+            playerMovement.StopMovement();
+            gameManagerScript.isInTransition = true;
+        }
+    }
+    IEnumerator SecondHalf()
     {
         yield return new WaitForSeconds(0.5f);
         ScreenFadeOut.SetTrigger("FadeOut");
         playerMovement.StartMovement();  
         player.transform.position = new Vector2(transX, transY);
+        StartCoroutine(AfterFadeOut());
     }
-    #endregion
-    
-    #region First half of transition
-    void OnTriggerEnter2D(Collider2D other)
+
+    IEnumerator AfterFadeOut()
     {
-        if(other.gameObject.tag == "PlayersHitbox")
-        {
-            StartCoroutine(CrossFade());
-            ScreenFadeIn.SetTrigger("FadeIn");
-            playerMovement.StopMovement();    
-        }
+        yield return new WaitForSeconds(0.5f);
+        gameManagerScript.isInTransition = false;
     }
-    #endregion
 }

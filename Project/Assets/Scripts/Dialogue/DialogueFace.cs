@@ -39,7 +39,6 @@ namespace Yarn.Unity.Example
             public string name;
             public Sprite sprite;
         }
-
         public SpriteInfo[] sprites;
         /// Create a command to use on a sprite
         [YarnCommand("setsprite")]

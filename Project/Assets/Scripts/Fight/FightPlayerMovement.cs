@@ -5,13 +5,10 @@ using UnityEngine;
 public class FightPlayerMovement : MonoBehaviour 
 {
 	FightPlayerController controller;
-	public float runSpeed = 40f;
 	[HideInInspector] public bool SprintByDef;
-
-	float horizontalMove = 0f;
-	bool jump = false;
-	bool crouch = false;
-	bool isMovement;
+	float horizontalMove;
+	[HideInInspector] public float runSpeed;
+	bool jump = false, crouch = false, isMovement;
 	
 	// Update is called once per frame
 	void Start()
@@ -35,7 +32,6 @@ public class FightPlayerMovement : MonoBehaviour
 			} else if (Input.GetButtonUp("Crouch"))
 			{
 				crouch = false;
-				Debug.Log("crouch");
 			}
 		}
 

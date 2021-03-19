@@ -3,6 +3,8 @@ tags:
 colorID: 0
 position: 369,-257
 ---
+<<setsprite DialogueFace invis>>
+<<size DialogueText normal>>
 Cau jak sa mas
 [[ Dobre |NPC2.Dobre]]
 [[ Zle |NPC2.Zle]]
@@ -12,6 +14,8 @@ tags:
 colorID: 0
 position: 146,-35
 ---
+<<setsprite DialogueFace elegiggle>>
+<<size DialogueText portrait>>
 Preco EleGiggle
 -> Lebo
     OK!

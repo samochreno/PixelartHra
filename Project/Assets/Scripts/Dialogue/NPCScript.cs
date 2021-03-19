@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Yarn.Unity;
 
 public class NPCScript : MonoBehaviour
 {
@@ -9,10 +10,15 @@ public class NPCScript : MonoBehaviour
     PlayerController playerMovement;
     [SerializeField] bool playerInRange;
     Rigidbody2D body;
+    [SerializeField] GameObject dialogueRunnerObj;
+    DialogueRunner dialogueRunner;
+    [SerializeField] YarnProgram scriptToLoad;
 
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
+        
+        DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
     }
     void Start()
     {
@@ -23,7 +29,6 @@ public class NPCScript : MonoBehaviour
     {
         Interact();
     }
-
     #endregion
     
     #region Is player in range?
@@ -41,11 +46,9 @@ public class NPCScript : MonoBehaviour
             playerInRange = false;
         }
     }
-    
     #endregion
 
     #region Dialogue Start
-
     void Interact()
     {
         // Check input
@@ -55,18 +58,15 @@ public class NPCScript : MonoBehaviour
             if(playerInRange && !playerMovement.isInDialogue)
             {
                 playerMovement.isInDialogue = true; // Disable players movement
-                playerMovement.StopMovement(); 
-                foreach(Transform child in transform) // Turn on Dialogue Runner
+                playerMovement.StopMovement();
+                dialogueRunnerObj.SetActive(true); // Turn on Dialogue Runner
+                if (scriptToLoad != null) 
                 {
-                    if(child.tag == "DialogueRunner")
-                    {
-                        (child.gameObject).SetActive(true);
-                    }
+                    dialogueRunner.Add(scriptToLoad);      
                 }
             }
         }
     }
-
     #endregion
 
     #region Dialogue End
@@ -75,6 +75,5 @@ public class NPCScript : MonoBehaviour
         playerMovement.isInDialogue = false; // Reenable players movement
         playerMovement.StartMovement(); 
     }
-
     #endregion
 }

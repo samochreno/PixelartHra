@@ -6,6 +6,7 @@ using UnityEngine.Tilemaps;
 public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Fullscreen toggle
 {
     #region Variables
+    public string playerName = "kkt";
     float startTime, timer, holdTime;
     bool held = false;
     SaveSystem saveScript;
@@ -14,8 +15,9 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     [SerializeField] TilemapRenderer hitboxRenderer;
     [SerializeField] PlayerController playerMovement;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
-    [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
+    [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder, interactObj;
     [SerializeField] bool isInFight;
+    public bool isInTransition;
 
     void Start ()
     {
@@ -89,22 +91,38 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
 
     public void FightStart()
     {
-        playerMovement.StopMovement(); // Stop player's movement
-        fightPlayerMovement.StartMovement(); // Start fight player's movement
+        // && isInCutscene
+        if(playerMovement.isInDialogue == false && isInTransition == false && isInFight == false)
+        // If player is in: Dialogue, Transition, Fight, Cutscene? -> The fight wont start
+        {
+            isInFight = true;
 
-        playersHitbox.SetActive(false); // Turning on / off hitboxes for camera swap
-        fightPlayersHitbox.SetActive(true);
-        fightPlayersHolder.SetActive(false);
+            playerMovement.StopMovement(); // Stop player's movement
+            fightPlayerMovement.StartMovement(); // Start fight player's movement
+
+            playersHitbox.SetActive(false); // Turning on / off hitboxes for camera swap
+            fightPlayersHitbox.SetActive(true);
+            fightPlayersHolder.SetActive(false);
+
+            interactObj.SetActive(false); // Turning off interact object
+        }
     }
 
     public void FightEnd()
     {
-        playerMovement.StartMovement(); // Start player's movement
-        fightPlayerMovement.StopMovement(); // Stop fight player's movement
+        if(isInFight == true)
+        {
+            isInFight = false;
 
-        playersHitbox.SetActive(true); // Turning on / off hitboxes for camera swap
-        fightPlayersHitbox.SetActive(false);
-        fightPlayersHolder.SetActive(true);
+            playerMovement.StartMovement(); // Start player's movement
+            fightPlayerMovement.StopMovement(); // Stop fight player's movement
+
+            playersHitbox.SetActive(true); // Turning on / off hitboxes for camera swap
+            fightPlayersHitbox.SetActive(false);
+            fightPlayersHolder.SetActive(true);
+
+            interactObj.SetActive(true); // Turning on interact object
+        }
     }
 
     #endregion
