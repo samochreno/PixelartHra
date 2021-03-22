@@ -7,11 +7,11 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
 {
     #region Variables
     public string playerName = "kkt";
+    [SerializeField] int fpsLock;
     float startTime, timer, holdTime;
     bool held = false;
     SaveSystem saveScript;
     [SerializeField] Animator quitting;
-    [SerializeField] int fpsLock;
     [SerializeField] TilemapRenderer hitboxRenderer;
     [SerializeField] PlayerController playerMovement;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
@@ -21,11 +21,11 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
 
     void Start ()
     {
+        hitboxRenderer.enabled = false;
         saveScript = gameObject.GetComponent<SaveSystem>();
         startTime = 0f;
         timer = 0f;
         holdTime = 1f;
-        hitboxRenderer.enabled = false;
         fightPlayersHitbox.SetActive(false);
 
         // Fps lock

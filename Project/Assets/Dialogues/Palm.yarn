@@ -1,7 +1,9 @@
-title: Start
+title: Palm.Start
 tags: 
 colorID: 0
 position: 142,-563
 ---
+<<setsprite DialogueFace invis>>
+<<size DialogueText normal>>
 Just a palm dud...
 ===

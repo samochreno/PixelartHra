@@ -34,6 +34,8 @@ namespace Yarn.Unity.Example
     /// Attach SpriteSwitcher to game object
     public class DialogueFace : MonoBehaviour
     {
+        [SerializeField] Sprite dialogueOptionsSprite;
+
         [System.Serializable]
         public struct SpriteInfo {
             public string name;
@@ -56,6 +58,10 @@ namespace Yarn.Unity.Example
                 return;
             }
             GetComponent<Image>().sprite = s;
+        }
+        public void OptionsStartFace()
+        {
+            GetComponent<Image>().sprite = dialogueOptionsSprite;
         }
     }
 }

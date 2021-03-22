@@ -1,10 +1,10 @@
-title: Start
+title: NPC.Start
 tags: 
 colorID: 0
-position: 491,101
+position: 491,99
 ---
-<<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
+<<setsprite DialogueFace neutral>>
+<<size DialogueText portrait>>
 Cau, mas dlhy penis?
 -> Mam
     <<setsprite DialogueFace sad>>

@@ -5,10 +5,10 @@ using UnityEngine;
 public class AutoSpriteSorter : MonoBehaviour
 {
     [SerializeField]
-    private bool movingObject = false;
-    private SpriteRenderer spriteRenderer;
+    bool movingObject = false;
+    SpriteRenderer spriteRenderer;
     
-    private void Awake()
+    void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
@@ -24,7 +24,7 @@ public class AutoSpriteSorter : MonoBehaviour
             sortBasedOnY();
     }
 
-    private void sortBasedOnY()
+    void sortBasedOnY()
     {
         var bottom = spriteRenderer.bounds.min.y;
         spriteRenderer.sortingOrder = (int)(bottom * -100);

@@ -5,33 +5,40 @@ using Yarn.Unity;
 
 public class NPCScript : MonoBehaviour
 {
-    #region Variables
     GameObject player;
     PlayerController playerMovement;
-    [SerializeField] bool playerInRange;
-    Rigidbody2D body;
-    [SerializeField] GameObject dialogueRunnerObj;
+    bool playerInRange;
+    [Header("Character info")]
+    public string characterName = "";
+    public string talkToNode = "";
+    [Header("Optional")]
+    public YarnProgram scriptToLoad;
     DialogueRunner dialogueRunner;
-    [SerializeField] YarnProgram scriptToLoad;
+    NPCScript target;
 
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
-        
-        DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
     }
+
     void Start()
     {
         playerMovement = player.GetComponent<PlayerController>();
-        body = player.GetComponent<Rigidbody2D>();
+
+        if (scriptToLoad != null)
+        {
+            Yarn.Unity.DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
+            dialogueRunner.Add(scriptToLoad);
+        }
+        dialogueRunner = FindObjectOfType<DialogueRunner>();
+        target = GetComponent<NPCScript>();
     }
+
     void Update()
     {
         Interact();
     }
-    #endregion
     
-    #region Is player in range?
     void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "Interact")
@@ -46,9 +53,7 @@ public class NPCScript : MonoBehaviour
             playerInRange = false;
         }
     }
-    #endregion
 
-    #region Dialogue Start
     void Interact()
     {
         // Check input
@@ -57,23 +62,9 @@ public class NPCScript : MonoBehaviour
             // Check if player is in range and not already in dialogue
             if(playerInRange && !playerMovement.isInDialogue)
             {
-                playerMovement.isInDialogue = true; // Disable players movement
-                playerMovement.StopMovement();
-                dialogueRunnerObj.SetActive(true); // Turn on Dialogue Runner
-                if (scriptToLoad != null) 
-                {
-                    dialogueRunner.Add(scriptToLoad);      
-                }
+                playerMovement.isInDialogue = true;
+                dialogueRunner.StartDialogue(target.talkToNode);
             }
         }
     }
-    #endregion
-
-    #region Dialogue End
-    public void DialogueEnd()
-    {
-        playerMovement.isInDialogue = false; // Reenable players movement
-        playerMovement.StartMovement(); 
-    }
-    #endregion
 }

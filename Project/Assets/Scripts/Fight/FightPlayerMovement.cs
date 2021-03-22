@@ -10,7 +10,6 @@ public class FightPlayerMovement : MonoBehaviour
 	[HideInInspector] public float runSpeed;
 	bool jump = false, crouch = false, isMovement;
 	
-	// Update is called once per frame
 	void Start()
 	{
 		controller = gameObject.GetComponent<FightPlayerController>();
@@ -37,22 +36,22 @@ public class FightPlayerMovement : MonoBehaviour
 
 		if(SprintByDef == false)
         {
-            if (Input.GetKeyDown(KeyCode.LeftShift)) // Sprint
+            if (Input.GetButtonDown("Sprint")) // Sprint
             {
                 runSpeed = 30;
             }
-            if(Input.GetKey(KeyCode.LeftShift) == false) // Walk
+            if(Input.GetButton("Sprint") == false) // Walk
             {
                 runSpeed = 20;
             }
         }
         else
         {
-            if (Input.GetKeyDown(KeyCode.LeftShift)) // Sprint
+            if (Input.GetButtonDown("Sprint")) // Sprint
             {
                 runSpeed = 20;
             }
-            if(Input.GetKey(KeyCode.LeftShift) == false) // Walk
+            if(Input.GetButton("Sprint") == false) // Walk
             {
                 runSpeed = 30;
             }

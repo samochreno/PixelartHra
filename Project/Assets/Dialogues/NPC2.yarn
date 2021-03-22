@@ -1,10 +1,10 @@
-title: Start
+title: NPC2.Start
 tags: 
 colorID: 0
 position: 369,-257
 ---
-<<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
+<<setsprite DialogueFace neutral>>
+<<size DialogueText portrait>>
 Cau jak sa mas
 [[ Dobre |NPC2.Dobre]]
 [[ Zle |NPC2.Zle]]
@@ -12,14 +12,18 @@ Cau jak sa mas
 title: NPC2.Dobre
 tags: 
 colorID: 0
-position: 146,-35
+position: 148,-35
 ---
 <<setsprite DialogueFace elegiggle>>
 <<size DialogueText portrait>>
 Preco EleGiggle
 -> Lebo
+    <<setsprite DialogueFace elegiggle>>
+    <<size DialogueText portrait>>
     OK!
 -> Preco ne
+    <<setsprite DialogueFace neutral>>
+    <<size DialogueText portrait>>
     Pochopitelne..
 ===
 title: NPC2.Zle
@@ -27,9 +31,15 @@ tags:
 colorID: 0
 position: 574,-31
 ---
+<<setsprite DialogueFace sad>>
+<<size DialogueText portrait>>
 Preco
 -> Chod do pice
+    <<setsprite DialogueFace neutral>>
+    <<size DialogueText portrait>>
     Idem
--> Pojeb sa 
+-> Pojeb sa
+    <<setsprite DialogueFace neutral>>
+    <<size DialogueText portrait>>
     Dobre.. (aj tak si kokot)
 ===

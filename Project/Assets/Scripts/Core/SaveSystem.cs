@@ -5,12 +5,12 @@ using UnityEngine;
 public class SaveSystem : MonoBehaviour // Save / Load system
 {
     #region Variables
-    private float playerX, playerY, playerHorizontal, playerVertical, NPCX, NPCY, NPCHorizontal, NPCVertical;
+    float playerX, playerY, playerHorizontal, playerVertical, NPCX, NPCY, NPCHorizontal, NPCVertical;
     public GameObject player, NPC;
-    private Animator playerAnim, NPCAnim;
+    Animator playerAnim, NPCAnim;
     public int doSprintByDefault, isFullscreen; // Musi byt public
-    private PlayerController playermvmnt;
-    private GameManager gameManager;
+    PlayerController playermvmnt;
+    GameManager gameManager;
 
     void Start() 
     {

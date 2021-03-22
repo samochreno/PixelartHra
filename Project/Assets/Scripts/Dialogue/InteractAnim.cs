@@ -6,8 +6,8 @@ public class InteractAnim : MonoBehaviour
 {
     #region Variables
     public Animator playerAnim;
-    private Animator interactAnim;
-    private float playerHorizontal, playerVertical, playerSpeed;
+    Animator interactAnim;
+    float playerHorizontal, playerVertical, playerSpeed;
 
     void Start()
     {

@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
- 
+using Yarn.Unity;
+
 public class PlayerController : MonoBehaviour // Movement, animacia, sprint by default, dialogue manager
 {
     #region Variables
@@ -11,10 +12,9 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     public Vector2 movementDirection, movement;
     bool SprintByDef, isMovement;
     SaveSystem saveScript;
-    [HideInInspector]
     public bool isInDialogue;
     GameObject gameManagerObj;
-    [SerializeField] GameObject dialogueRunner;
+    DialogueRunner dialogueRunner = null;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
 
     void Awake()
@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         SprintByDef = false;
         saveScript = gameManagerObj.GetComponent<SaveSystem>();
         isMovement = true;
+        dialogueRunner = FindObjectOfType<DialogueRunner>();
     }
     #endregion
 
@@ -37,22 +38,22 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         animator.SetFloat("AnimSpeed", body.velocity.magnitude);
         if(SprintByDef == false)
         {
-            if (Input.GetKeyDown(KeyCode.LeftShift)) // Sprint
+            if (Input.GetButtonDown("Sprint")) // Sprint
             {
                 speed = 5;
             }
-            if(Input.GetKey(KeyCode.LeftShift) == false) // Walk
+            if(Input.GetButton("Sprint") == false) // Walk
             {
                 speed = 3;
             }
         }
         else
         {
-            if (Input.GetKeyDown(KeyCode.LeftShift)) // Sprint
+            if (Input.GetButtonDown("Sprint")) // Sprint
             {
                 speed = 3;
             }
-            if(Input.GetKey(KeyCode.LeftShift) == false) // Walk
+            if(Input.GetButton("Sprint") == false) // Walk
             {
                 speed = 5;
             }
@@ -62,7 +63,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
             Movement2();
         }
     }
-    private void FixedUpdate()
+    void FixedUpdate()
     {
         if(isMovement)
         {
@@ -91,6 +92,20 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     public void StartMovement()
     {
         isMovement = true;
+    }
+    #endregion
+    
+    #region Dialogue
+    public void DialogueEnd()
+    {
+        isInDialogue = false;
+        isMovement = true;
+    }
+    public void DialogueStart()
+    {
+        isInDialogue = true;
+        isMovement = false;
+        body.velocity = new Vector2(0,0); 
     }
     #endregion
 
