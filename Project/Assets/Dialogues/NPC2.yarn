@@ -12,7 +12,7 @@ Cau jak sa mas
 title: NPC2.Dobre
 tags: 
 colorID: 0
-position: 148,-35
+position: 148,-36
 ---
 <<setsprite DialogueFace elegiggle>>
 <<size DialogueText portrait>>
@@ -21,15 +21,18 @@ Preco EleGiggle
     <<setsprite DialogueFace elegiggle>>
     <<size DialogueText portrait>>
     OK!
+    <<saveandload NPC2 Zas>>
+    
 -> Preco ne
     <<setsprite DialogueFace neutral>>
     <<size DialogueText portrait>>
     Pochopitelne..
+    <<saveandload NPC2 Zas>>
 ===
 title: NPC2.Zle
 tags: 
 colorID: 0
-position: 574,-31
+position: 576,-31
 ---
 <<setsprite DialogueFace sad>>
 <<size DialogueText portrait>>
@@ -38,8 +41,30 @@ Preco
     <<setsprite DialogueFace neutral>>
     <<size DialogueText portrait>>
     Idem
+    <<saveandload NPC2 Zas>>
 -> Pojeb sa
     <<setsprite DialogueFace neutral>>
     <<size DialogueText portrait>>
     Dobre.. (aj tak si kokot)
+    <<saveandload NPC2 Zas>>
+===
+title: NPC2.Zas
+tags: 
+colorID: 0
+position: 359,175
+---
+<<setsprite DialogueFace neutral>>
+<<size DialogueText portrait>>
+Zas si tu?
+<<saveandload NPC2 Estekolko>>
+===
+title: NPC2.Estekolko
+tags: 
+colorID: 0
+position: 359,388
+---
+<<setsprite DialogueFace neutral>>
+<<size DialogueText portrait>>
+Este kolko krat prides?
+<<saveandload NPC2 Estekolko>>
 ===

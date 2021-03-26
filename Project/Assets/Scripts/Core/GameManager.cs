@@ -18,9 +18,11 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder, interactObj;
     [SerializeField] bool isInFight;
     public bool isInTransition;
+    GameObject reset;
 
-    void Start ()
+    void Awake()
     {
+        reset = GameObject.FindWithTag("Reset");
         hitboxRenderer.enabled = false;
         saveScript = gameObject.GetComponent<SaveSystem>();
         startTime = 0f;
@@ -32,6 +34,19 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = fpsLock;
     }
+
+    void Start()
+    {
+        if(PlayerPrefs.GetInt("Reset") == 0)
+        {
+            saveScript.Load();  
+        }
+        if(PlayerPrefs.GetInt("Reset") == 1)
+        {
+            saveScript.Reset();
+        }
+    }
+
     void Update()
     {
         Quitting();
@@ -78,12 +93,10 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     public void FullscreenYES()
     {
         Screen.SetResolution(1440, 1080, true);
-        saveScript.isFullscreen = 1;
     }
     public void FullscreenNO()
     {
         Screen.SetResolution(1440, 1080, false);
-        saveScript.isFullscreen = 0;
     }
     #endregion
     

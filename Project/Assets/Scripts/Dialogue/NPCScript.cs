@@ -5,8 +5,7 @@ using Yarn.Unity;
 
 public class NPCScript : MonoBehaviour
 {
-    GameObject player;
-    PlayerController playerMovement;
+    [SerializeField] PlayerController playerMovement; 
     bool playerInRange;
     [Header("Character info")]
     public string characterName = "";
@@ -15,15 +14,19 @@ public class NPCScript : MonoBehaviour
     public YarnProgram scriptToLoad;
     DialogueRunner dialogueRunner;
     NPCScript target;
+    Animator anim;
+    [Header("Animator stuff")]
+    [SerializeField] bool isRotatable = false;
+    [SerializeField] int facingSide;
+    Vector2 facingDirection;
 
     void Awake()
     {
-        player = GameObject.FindWithTag("Player");
-    }
-
-    void Start()
-    {
-        playerMovement = player.GetComponent<PlayerController>();
+        anim = GetComponent<Animator>();
+        if(isRotatable == true)
+        {
+            Face();
+        }
 
         if (scriptToLoad != null)
         {
@@ -36,19 +39,50 @@ public class NPCScript : MonoBehaviour
 
     void Update()
     {
-        Interact();
+        if(playerInRange == true)
+        {
+            Interact();
+            
+            if(isRotatable == true)
+            {
+                if(Input.GetButtonDown("Interact"))
+                {
+                    Face();
+                }
+            }
+        }
     }
     
     void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Interact")
+        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
             playerInRange = true;
+        }
+
+        if(other.gameObject.tag == "InteractDown")
+        {
+            facingSide = 1;
+        }
+
+        if(other.gameObject.tag == "InteractUp")
+        {
+            facingSide = 2;
+        }
+
+        if(other.gameObject.tag == "InteractRight")
+        {
+            facingSide = 4;
+        }
+
+        if(other.gameObject.tag == "InteractLeft")
+        {
+            facingSide = 3;
         }
     }
     void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Interact")
+        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
             playerInRange = false;
         }
@@ -66,5 +100,44 @@ public class NPCScript : MonoBehaviour
                 dialogueRunner.StartDialogue(target.talkToNode);
             }
         }
+    }
+
+    void Face()
+    {
+        switch(facingSide)
+        {
+            case 1:
+                facingDirection.x = 0;
+                facingDirection.y = 1;
+                anim.SetFloat("Horizontal", facingDirection.x);
+                anim.SetFloat("Vertical", facingDirection.y);
+                break;
+            case 2:
+                facingDirection.x = 0;
+                facingDirection.y = -1;
+                anim.SetFloat("Horizontal", facingDirection.x);
+                anim.SetFloat("Vertical", facingDirection.y);
+                break;
+            case 3:
+                facingDirection.x = 1;
+                facingDirection.y = 0;
+                anim.SetFloat("Horizontal", facingDirection.x);
+                anim.SetFloat("Vertical", facingDirection.y);
+                break;
+            case 4:
+                facingDirection.x = -1;
+                facingDirection.y = 0;
+                anim.SetFloat("Horizontal", facingDirection.x);
+                anim.SetFloat("Vertical", facingDirection.y);
+                break;
+            default:
+                Debug.LogError("Incorrect side");
+                break;     
+        }
+    }
+
+    public void LoadNode(string NodeToLoad)
+    {
+        talkToNode = NodeToLoad;
     }
 }

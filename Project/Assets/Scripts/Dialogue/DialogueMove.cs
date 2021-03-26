@@ -8,6 +8,11 @@ public class DialogueMove : MonoBehaviour
     [SerializeField] TextSize textSize;
     bool isInCollider;
 
+    void Start()
+    {
+        Refresh();
+        isInCollider = false;
+    }
     void Refresh()
     {
         if(isInCollider == true)
@@ -17,7 +22,7 @@ public class DialogueMove : MonoBehaviour
             dot1.position = new Vector2(665, 750);
             dot2.position = new Vector2(715, 750);
         }
-        else
+        else if (isInCollider == false)
         {
             bubble.position = new Vector2(720, 190);
             dialogueFace.position = new Vector2(65, 65);

@@ -4,7 +4,7 @@ using UnityEngine;
 public class DialogueControls : MonoBehaviour
 {
     [SerializeField] TMPro.TMP_Text dialogue = null;
-    DialogueUI dialogueUI = null;
+    [SerializeField] DialogueUI dialogueUI = null;
     TMPro.TMP_Text[] options;
     int optionSize;
     int currentOption;
@@ -17,8 +17,6 @@ public class DialogueControls : MonoBehaviour
     {
         // Flag needed to check when the Options are displayed to enable the controls for them
         isOptionDisplayed = false;
-        // Get a reference to the DialogueUI
-        dialogueUI = FindObjectOfType<DialogueUI>();
         // Save the number of options available
         optionSize = dialogueUI.optionButtons.Count;
         // Initialize the current index

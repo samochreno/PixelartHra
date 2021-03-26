@@ -8,27 +8,22 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     #region Variables
     Rigidbody2D body;
     Animator animator;
-    float speed;
+    float speed, playerX, playerY, playerHorizontal, playerVertical;
     public Vector2 movementDirection, movement;
     bool SprintByDef, isMovement;
     SaveSystem saveScript;
     public bool isInDialogue;
-    GameObject gameManagerObj;
-    DialogueRunner dialogueRunner = null;
+    [SerializeField] GameObject gameManagerObj;
+    [SerializeField] DialogueRunner dialogueRunner;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
 
     void Awake()
-    {
-        gameManagerObj = GameObject.FindWithTag("GameManager");
-    }
-    void Start()
     {
         body = GetComponent<Rigidbody2D>();
         animator = gameObject.GetComponent<Animator>();
         SprintByDef = false;
         saveScript = gameManagerObj.GetComponent<SaveSystem>();
         isMovement = true;
-        dialogueRunner = FindObjectOfType<DialogueRunner>();
     }
     #endregion
 
@@ -109,7 +104,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     }
     #endregion
 
-    #region Save Options
+    #region Save
     // Sprint by default YES / NO
     public void SprintByDefYES()
     {
@@ -130,6 +125,41 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         fightPlayerMovement.runSpeed = 0;
 
         saveScript.doSprintByDefault = 0; // Save
+    }
+
+    public void Save()
+    {
+        playerX = transform.position.x; // Position
+        playerY = transform.position.y;
+        PlayerPrefs.SetFloat("playerX", playerX);
+        PlayerPrefs.SetFloat("playerY", playerY);
+
+        PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal")); // Facing direction
+        PlayerPrefs.SetFloat("playerVertical", animator.GetFloat("Vertical"));
+    }
+
+    public void Load()
+    {
+        playerX = PlayerPrefs.GetFloat("playerX"); // Position
+        playerY = PlayerPrefs.GetFloat("playerY");
+        Vector2 playerLoadPos = new Vector2(playerX, playerY);
+        transform.position = playerLoadPos;
+
+        playerHorizontal = PlayerPrefs.GetFloat("playerHorizontal"); // Facing direction
+        playerVertical = PlayerPrefs.GetFloat("playerVertical");
+        animator.SetFloat("Horizontal", playerHorizontal);
+        animator.SetFloat("Vertical", playerVertical);
+    }
+
+    public void Reset()
+    {
+        playerX = 0f; // Position
+        playerY = 0f;
+        PlayerPrefs.SetFloat("playerX", playerX);
+        PlayerPrefs.SetFloat("playerY", playerY);
+
+        PlayerPrefs.SetFloat("playerHorizontal", 0f); // Facing direction
+        PlayerPrefs.SetFloat("playerVertical", 0f);
     }
     #endregion
 }

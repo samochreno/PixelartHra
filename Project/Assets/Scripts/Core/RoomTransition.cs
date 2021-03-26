@@ -4,22 +4,16 @@ using UnityEngine;
 
 public class RoomTransition : MonoBehaviour // Room transition
 {
-
-    public float transX, transY;
-    GameObject player, panel, panel2;
+    [SerializeField] GameObject player, panel, panel2;
     Animator ScreenFadeIn, ScreenFadeOut, anim;
     Rigidbody2D body;
     PlayerController playerMovement;
-    GameObject gameManagerObj;
-    GameManager gameManagerScript;
+    [SerializeField] GameManager gameManagerScript;
+    [Header("Transition Positions")]
+    public float transX;
+    public float transY;
 
-    void Awake()
-    {
-        panel = GameObject.FindWithTag("FadeIn");
-        panel2 = GameObject.FindWithTag("FadeOut");
-        player = GameObject.FindWithTag("Player");
-        gameManagerObj = GameObject.FindWithTag("GameManager");
-    }
+
     void Start()
     {
         ScreenFadeIn = panel.GetComponent<Animator>();
@@ -27,7 +21,6 @@ public class RoomTransition : MonoBehaviour // Room transition
         anim = player.GetComponent<Animator>();
         body = player.GetComponent<Rigidbody2D>();
         playerMovement = player.GetComponent<PlayerController>();
-        gameManagerScript = gameManagerObj.GetComponent<GameManager>();
     }
 
     void OnTriggerEnter2D(Collider2D other)

@@ -5,5 +5,6 @@ position: 142,-563
 ---
 <<setsprite DialogueFace invis>>
 <<size DialogueText normal>>
+<<saveandload PalmHitbox Start>>
 Just a palm dud...
 ===

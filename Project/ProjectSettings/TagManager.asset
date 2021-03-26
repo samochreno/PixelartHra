@@ -9,12 +9,16 @@ TagManager:
   - FadeIn
   - FadeOut
   - DialogueZone
-  - Interact
   - DialogueRunner
   - GameManager
   - FightPlayer
   - FightPlayersHitbox
   - PlayersHitbox
+  - InteractUp
+  - InteractRight
+  - InteractDown
+  - InteractLeft
+  - Reset
   layers:
   - Default
   - TransparentFX

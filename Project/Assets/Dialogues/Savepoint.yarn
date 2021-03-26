@@ -1,0 +1,16 @@
+title: Savepoint.Start
+tags: 
+colorID: 0
+position: 157,-51
+---
+<<setsprite DialogueFace invis>>
+<<size DialogueText normal>>
+Do you wanna save your progress?
+-> Yes
+    <<save GameManager>>
+    <<saveandload SavepointHitbox Start>>
+    Progress has been saved.
+-> No
+    <<saveandload SavepointHitbox Start>>
+    Progress has not been saved.
+===
