@@ -17,6 +17,7 @@ public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room
             }
         }
     }
+
     void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")

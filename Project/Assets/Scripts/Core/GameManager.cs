@@ -8,10 +8,7 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     #region Variables
     public string playerName = "kkt";
     [SerializeField] int fpsLock;
-    float startTime, timer, holdTime;
-    bool held = false;
     SaveSystem saveScript;
-    [SerializeField] Animator quitting;
     [SerializeField] TilemapRenderer hitboxRenderer;
     [SerializeField] PlayerController playerMovement;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
@@ -25,9 +22,6 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
         reset = GameObject.FindWithTag("Reset");
         hitboxRenderer.enabled = false;
         saveScript = gameObject.GetComponent<SaveSystem>();
-        startTime = 0f;
-        timer = 0f;
-        holdTime = 1f;
         fightPlayersHitbox.SetActive(false);
 
         // Fps lock
@@ -45,46 +39,6 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
         {
             saveScript.Reset();
         }
-    }
-
-    void Update()
-    {
-        Quitting();
-    }
-
-    #endregion
-    
-    #region Esc quit
-    void Quitting()
-    {
-        if (Input.GetButtonDown("Quit"))
-        {
-            startTime = Time.time;
-            timer = startTime;
-        }
-        if (Input.GetButton("Quit") && held == false)
-        {
-            timer += Time.deltaTime;
-            if (timer > (startTime + holdTime))
-            {
-                held = true;
-                ButtonHeld();
-            }
-        }
-            // Odtialto az po koniec funkcie je to iba UI na quitting animaciu.
-         if (Input.GetButtonDown("Quit"))
-            {
-                quitting.SetTrigger("Holding");
-            }
-        if (Input.GetButtonUp("Quit"))
-            {
-                quitting.SetTrigger("Release");
-            }
-    }
-    void ButtonHeld()
-    {
-        Application.Quit();
-        Debug.Log("Application was quit");
     }
     #endregion
 
@@ -137,6 +91,5 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
             interactObj.SetActive(true); // Turning on interact object
         }
     }
-
     #endregion
 }

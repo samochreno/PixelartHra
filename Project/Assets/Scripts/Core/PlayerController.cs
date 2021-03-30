@@ -129,10 +129,8 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
     public void Save()
     {
-        playerX = transform.position.x; // Position
-        playerY = transform.position.y;
-        PlayerPrefs.SetFloat("playerX", playerX);
-        PlayerPrefs.SetFloat("playerY", playerY);
+        PlayerPrefs.SetFloat("playerX", transform.position.x); // Position
+        PlayerPrefs.SetFloat("playerY", transform.position.y);
 
         PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal")); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", animator.GetFloat("Vertical"));
@@ -140,26 +138,19 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
     public void Load()
     {
-        playerX = PlayerPrefs.GetFloat("playerX"); // Position
-        playerY = PlayerPrefs.GetFloat("playerY");
-        Vector2 playerLoadPos = new Vector2(playerX, playerY);
-        transform.position = playerLoadPos;
+        transform.position = new Vector2(PlayerPrefs.GetFloat("playerX"), PlayerPrefs.GetFloat("playerY")); // Position
 
-        playerHorizontal = PlayerPrefs.GetFloat("playerHorizontal"); // Facing direction
-        playerVertical = PlayerPrefs.GetFloat("playerVertical");
-        animator.SetFloat("Horizontal", playerHorizontal);
-        animator.SetFloat("Vertical", playerVertical);
+        animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("playerHorizontal")); // Facing direction
+        animator.SetFloat("Vertical", PlayerPrefs.GetFloat("playerVertical"));
     }
 
     public void Reset()
     {
-        playerX = 0f; // Position
-        playerY = 0f;
-        PlayerPrefs.SetFloat("playerX", playerX);
-        PlayerPrefs.SetFloat("playerY", playerY);
+        PlayerPrefs.SetFloat("playerX", 0); // Position
+        PlayerPrefs.SetFloat("playerY", 0);
 
-        PlayerPrefs.SetFloat("playerHorizontal", 0f); // Facing direction
-        PlayerPrefs.SetFloat("playerVertical", 0f);
+        PlayerPrefs.SetFloat("playerHorizontal", 0); // Facing direction
+        PlayerPrefs.SetFloat("playerVertical", 0);
     }
     #endregion
 }

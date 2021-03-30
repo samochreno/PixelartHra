@@ -11,7 +11,6 @@ public class FightPlayerAttack : MonoBehaviour
     public int damage;
     public GameObject enemy;
     bool enemyInRange;
-    [SerializeField] Animator anim;
 
     public void Swing()
     {
@@ -20,7 +19,6 @@ public class FightPlayerAttack : MonoBehaviour
             if(enemyInRange == true)
             {
                 enemy.GetComponent<Enemy>().TakeDamage(damage); // Musim spravit enemyinrange aby fungovalo nejak
-                anim.SetTrigger("Swing");
                 Debug.Log("interactfight");
             } 
         }

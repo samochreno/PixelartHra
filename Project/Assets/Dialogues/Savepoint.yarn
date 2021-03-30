@@ -8,9 +8,9 @@ position: 157,-51
 Do you wanna save your progress?
 -> Yes
     <<save GameManager>>
-    <<saveandload SavepointHitbox Start>>
+    <<saveandload SavepointDialogue Start>>
     Progress has been saved.
 -> No
-    <<saveandload SavepointHitbox Start>>
+    <<saveandload SavepointDialogue Start>>
     Progress has not been saved.
 ===

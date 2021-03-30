@@ -19,6 +19,9 @@ TagManager:
   - InteractDown
   - InteractLeft
   - Reset
+  - Ground
+  - Enemy
+  - NPC
   layers:
   - Default
   - TransparentFX
@@ -26,7 +29,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Enemy
   - Fight Ground
   - Collision Layer
   - Post Processing
@@ -61,7 +64,4 @@ TagManager:
     locked: 0
   - name: Top Layer
     uniqueID: 1480114101
-    locked: 0
-  - name: Fight Scene Layer
-    uniqueID: 1332333777
     locked: 0

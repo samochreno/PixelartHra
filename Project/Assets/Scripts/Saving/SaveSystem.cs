@@ -82,7 +82,7 @@ public class SaveSystem : MonoBehaviour // Save / Load system
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Reset();
         }
-
+        
         StartCoroutine(CoReset());
     }
 

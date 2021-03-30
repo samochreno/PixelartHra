@@ -6,28 +6,28 @@ using Yarn.Unity;
 public class NPCScript : MonoBehaviour
 {
     [SerializeField] PlayerController playerMovement; 
-    bool playerInRange;
+    [SerializeField] bool playerInRange;
+    
     [Header("Character info")]
     public string characterName = "";
-    public string talkToNode = "";
-    [Header("Optional")]
+    [HideInInspector] public string talkToNode;
     public YarnProgram scriptToLoad;
     DialogueRunner dialogueRunner;
     NPCScript target;
     Animator anim;
-    [Header("Animator stuff")]
-    [SerializeField] bool isRotatable = false;
-    [SerializeField] int facingSide;
+
+    [Header("Saving stuff (0 = Up, 1 = Down, 2 = Right, 3 = Left)")]
+    public bool isNPC = false;
+    public bool isRotatable = false;
+    [HideInInspector] public int facingSide;
+    public int startFacingSide;
     Vector2 facingDirection;
+    public bool isOnScreen;
 
     void Awake()
     {
+        talkToNode = characterName + ".Start";
         anim = GetComponent<Animator>();
-        if(isRotatable == true)
-        {
-            Face();
-        }
-
         if (scriptToLoad != null)
         {
             Yarn.Unity.DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
@@ -37,7 +37,12 @@ public class NPCScript : MonoBehaviour
         target = GetComponent<NPCScript>();
     }
 
-    void Update()
+    public void Update()
+    {
+        if(isOnScreen == true) UpdateWhenInRange();
+    }
+
+    public void UpdateWhenInRange()
     {
         if(playerInRange == true)
         {
@@ -59,27 +64,48 @@ public class NPCScript : MonoBehaviour
         {
             playerInRange = true;
         }
-
         if(other.gameObject.tag == "InteractDown")
+        {
+            facingSide = 0;
+        }
+        if(other.gameObject.tag == "InteractUp")
         {
             facingSide = 1;
         }
-
-        if(other.gameObject.tag == "InteractUp")
-        {
-            facingSide = 2;
-        }
-
         if(other.gameObject.tag == "InteractRight")
-        {
-            facingSide = 4;
-        }
-
-        if(other.gameObject.tag == "InteractLeft")
         {
             facingSide = 3;
         }
+        if(other.gameObject.tag == "InteractLeft")
+        {
+            facingSide = 2;
+        }
     }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
+        {
+            playerInRange = true;
+        }
+        if(other.gameObject.tag == "InteractDown")
+        {
+            facingSide = 0;
+        }
+        if(other.gameObject.tag == "InteractUp")
+        {
+            facingSide = 1;
+        }
+        if(other.gameObject.tag == "InteractRight")
+        {
+            facingSide = 3;
+        }
+        if(other.gameObject.tag == "InteractLeft")
+        {
+            facingSide = 2;
+        }
+    }
+
     void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
@@ -102,29 +128,29 @@ public class NPCScript : MonoBehaviour
         }
     }
 
-    void Face()
+    public void Face()
     {
         switch(facingSide)
         {
-            case 1:
+            case 0:
                 facingDirection.x = 0;
                 facingDirection.y = 1;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
                 break;
-            case 2:
+            case 1:
                 facingDirection.x = 0;
                 facingDirection.y = -1;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
                 break;
-            case 3:
+            case 2:
                 facingDirection.x = 1;
                 facingDirection.y = 0;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
                 break;
-            case 4:
+            case 3:
                 facingDirection.x = -1;
                 facingDirection.y = 0;
                 anim.SetFloat("Horizontal", facingDirection.x);

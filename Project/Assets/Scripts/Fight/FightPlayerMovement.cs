@@ -8,7 +8,7 @@ public class FightPlayerMovement : MonoBehaviour
 	[HideInInspector] public bool SprintByDef;
 	float horizontalMove;
 	[HideInInspector] public float runSpeed;
-	bool jump = false, crouch = false, isMovement;
+	bool jump, crouch, swing, isMovement;
 	
 	void Start()
 	{
@@ -28,9 +28,19 @@ public class FightPlayerMovement : MonoBehaviour
 			if (Input.GetButtonDown("Crouch"))
 			{
 				crouch = true;
-			} else if (Input.GetButtonUp("Crouch"))
+			} 
+			else if (Input.GetButtonUp("Crouch"))
 			{
 				crouch = false;
+			}
+
+			if (Input.GetKeyDown(KeyCode.K))
+			{
+				swing = true;
+			} 
+			else if (Input.GetKeyUp(KeyCode.K))
+			{
+				swing = false;
 			}
 		}
 
@@ -67,8 +77,7 @@ public class FightPlayerMovement : MonoBehaviour
 	}
 	void FixedUpdate ()
 	{
-		// Move our character
-		controller.Move(horizontalMove * Time.fixedDeltaTime, crouch, jump);
+		controller.Move(horizontalMove * Time.fixedDeltaTime, crouch, jump, swing);
 		jump = false;
 	}
 }
