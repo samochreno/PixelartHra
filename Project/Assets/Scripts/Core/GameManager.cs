@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     [SerializeField] bool isInFight;
     public bool isInTransition;
     GameObject reset;
+    [SerializeField] FightManager fightManager;
+    public float fightPlayerSpawnPos;
+    public string funkcia;
 
     void Awake()
     {
@@ -62,6 +65,8 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
         if(playerMovement.isInDialogue == false && isInTransition == false && isInFight == false)
         // If player is in: Dialogue, Transition, Fight, Cutscene? -> The fight wont start
         {
+            fightPlayerMovement.gameObject.transform.position = new Vector2(fightPlayerSpawnPos, 47.51543f);
+
             isInFight = true;
 
             playerMovement.StopMovement(); // Stop player's movement
@@ -72,6 +77,8 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
             fightPlayersHolder.SetActive(false);
 
             interactObj.SetActive(false); // Turning off interact object
+            
+            fightManager.SpawnEnemy();
         }
     }
 
@@ -89,6 +96,8 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
             fightPlayersHolder.SetActive(true);
 
             interactObj.SetActive(true); // Turning on interact object
+
+            fightManager.DestroyEnemies();
         }
     }
     #endregion

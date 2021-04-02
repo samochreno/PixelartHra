@@ -6,16 +6,19 @@ using Yarn.Unity;
 public class PlayerController : MonoBehaviour // Movement, animacia, sprint by default, dialogue manager
 {
     #region Variables
+    public int HP = 10, maxHP = 10, level = 1, damage = 3;
     Rigidbody2D body;
     Animator animator;
     float speed, playerX, playerY, playerHorizontal, playerVertical;
-    public Vector2 movementDirection, movement;
+    [HideInInspector] public Vector2 movementDirection, movement;
     bool SprintByDef, isMovement;
     SaveSystem saveScript;
-    public bool isInDialogue;
+    [HideInInspector] public bool isInDialogue;
     [SerializeField] GameObject gameManagerObj;
     [SerializeField] DialogueRunner dialogueRunner;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
+    [SerializeField] HealthBar healthBar;
+    [HideInInspector] public GameObject lastNpc;
 
     void Awake()
     {
@@ -57,6 +60,10 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         {
             Movement2();
         }
+        if(Input.GetKeyDown(KeyCode.K))
+        {
+            TakeDamage(1);
+        } 
     }
     void FixedUpdate()
     {
@@ -91,17 +98,36 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     #endregion
     
     #region Dialogue
-    public void DialogueEnd()
-    {
-        isInDialogue = false;
-        isMovement = true;
-    }
     public void DialogueStart()
     {
         isInDialogue = true;
         isMovement = false;
         body.velocity = new Vector2(0,0); 
     }
+
+    public void DialogueEnd()
+    {
+        isInDialogue = false;
+        isMovement = true;
+        NPCStopTalkingAnimation();
+    }
+
+    public void NPCStartTalkingAnimation()
+    {
+        StartCoroutine(CoStartTalkingAnim());
+    }
+
+    IEnumerator CoStartTalkingAnim()
+    {
+        yield return null;
+        lastNpc.GetComponent<NPCScript>().StartTalkingAnimation();
+    }
+
+    public void NPCStopTalkingAnimation()
+    {
+        lastNpc.GetComponent<NPCScript>().StopTalkingAnimation();
+    }
+
     #endregion
 
     #region Save
@@ -134,6 +160,9 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
         PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal")); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", animator.GetFloat("Vertical"));
+
+        PlayerPrefs.SetInt("playerHP", HP); // HP
+        PlayerPrefs.SetInt("playerMaxHP", maxHP);
     }
 
     public void Load()
@@ -142,6 +171,10 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
         animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("playerHorizontal")); // Facing direction
         animator.SetFloat("Vertical", PlayerPrefs.GetFloat("playerVertical"));
+
+        HP = PlayerPrefs.GetInt("playerHP"); // HP
+        maxHP = PlayerPrefs.GetInt("playerMaxHP");
+        RefreshHpBar();
     }
 
     public void Reset()
@@ -151,6 +184,22 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
         PlayerPrefs.SetFloat("playerHorizontal", 0); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", 0);
+
+        PlayerPrefs.SetInt("playerHP", 10); // HP
+        PlayerPrefs.SetInt("playerMaxHP", 10);
+    }
+    #endregion
+
+    #region Fight
+    void RefreshHpBar()
+    {
+        healthBar.SetHealth(HP);
+        healthBar.SetMaxHealth(maxHP);
+    }
+    public void TakeDamage(int damage)
+    {
+        HP = HP - damage;
+        RefreshHpBar();
     }
     #endregion
 }

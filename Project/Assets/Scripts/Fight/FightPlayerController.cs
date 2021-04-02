@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using UnityEngine.UI;
 
 public class FightPlayerController : MonoBehaviour
 {
@@ -12,6 +14,7 @@ public class FightPlayerController : MonoBehaviour
 	bool FacingRight = true;
 	Vector3 velocity = Vector3.zero;
 	[SerializeField] Animator anim;
+	[SerializeField] FightPlayerMovement fightPlayerMovement;
 
 	void Awake()
 	{
@@ -48,7 +51,6 @@ public class FightPlayerController : MonoBehaviour
 		{
 			Vector3 targetVelocity = new Vector2(move * 10f, Rigidbody2D.velocity.y);
 			Rigidbody2D.velocity = Vector3.SmoothDamp(Rigidbody2D.velocity, targetVelocity, ref velocity, MovementSmoothing);
-
 			if (move > 0 && !FacingRight)
 			{
 				Flip();
@@ -57,27 +59,20 @@ public class FightPlayerController : MonoBehaviour
 			{
 				Flip();
 			}
-			
-			if(swing == true)
-				anim.SetBool("Swinging", true);
-			else if(swing == false)
-				anim.SetBool("Swinging", false);
 		}
+
 		if (Grounded)
 		{
 			if (crouch)
 			{
-				move *= CrouchSpeed;
 				if (CrouchDisableCollider != null)
 					CrouchDisableCollider.enabled = false;
+					CrouchingOn();
 			} else
 			{
 				if (CrouchDisableCollider != null)
 					CrouchDisableCollider.enabled = true;
-					if(swing == true)
-						anim.SetBool("Swinging", true);
-					else if(swing == false)
-						anim.SetBool("Swinging", false);
+					CrouchingOff();
 			}
 		}
 		if (Grounded && jump)
@@ -87,6 +82,57 @@ public class FightPlayerController : MonoBehaviour
 		}
 	}
 
+	public void Animate(float move, bool crouch, bool jump, bool swing)
+	{
+		if (Grounded)
+		{	
+			JumpingOff();
+			FallingOff();
+
+			if(swing == true)
+			{
+				SwingingOn();
+				StartCoroutine(SwingOff());
+				fightPlayerMovement.StopMovement();
+				StartCoroutine(StartMovement());
+			}
+			else if(swing == false)
+			{
+				SwingingOff();
+			}
+
+			if(move == 0)
+			{
+				MovingOff();
+			}
+			else if(move > 0 || move < 0)
+			{
+				MovingOn();
+			}
+		}
+
+		if (AirControl)
+		{
+			if(swing == true)
+			{
+				SwingingOn();
+			}
+			else if(swing == false)
+			{
+				SwingingOff();
+			}
+		}
+
+		if (Grounded && jump)
+		{
+			JumpingOn();
+		}
+
+		if (Grounded == false)
+		{
+			FallingOn();
+		}
+	}
 
 	void Flip()
 	{
@@ -95,5 +141,68 @@ public class FightPlayerController : MonoBehaviour
 		Vector3 theScale = transform.localScale;
 		theScale.x *= -1;
 		transform.localScale = theScale;
+	}
+
+	void MovingOn()
+	{
+		anim.SetBool("Moving", true);
+	}
+
+	void MovingOff()
+	{
+		anim.SetBool("Moving", false);
+	}
+
+	void CrouchingOn()
+	{
+		anim.SetBool("Crouching", true);
+		anim.SetBool("Swinging", false);
+		fightPlayerMovement.crouching = true;
+	}
+
+	void CrouchingOff()
+	{
+		anim.SetBool("Crouching", false);
+		fightPlayerMovement.crouching = false;
+	}
+
+	void SwingingOn()
+	{
+		anim.SetBool("Swinging", true);
+		anim.SetBool("Crouching", false);
+	}
+
+	void SwingingOff()
+	{
+		anim.SetBool("Swinging", false);
+	}
+
+	void JumpingOn()
+	{
+	}
+
+	void JumpingOff()
+	{
+	}
+
+	void FallingOn()
+	{
+	}
+
+	void FallingOff()
+	{
+	}
+
+	IEnumerator StartMovement()
+	{
+		yield return new WaitForSeconds(0.5f);
+		fightPlayerMovement.StartMovement();
+	}
+
+	IEnumerator SwingOff()
+	{
+		yield return new WaitForSeconds(0.1f);
+		SwingingOff();
+		fightPlayerMovement.swing = false;
 	}
 }

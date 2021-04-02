@@ -19,10 +19,11 @@ public class NPCScript : MonoBehaviour
     [Header("Saving stuff (0 = Up, 1 = Down, 2 = Right, 3 = Left)")]
     public bool isNPC = false;
     public bool isRotatable = false;
+    public bool hasTalkingAnimation = false;
     [HideInInspector] public int facingSide;
     public int startFacingSide;
     Vector2 facingDirection;
-    public bool isOnScreen;
+    [HideInInspector] public bool isOnScreen;
 
     void Awake()
     {
@@ -124,6 +125,7 @@ public class NPCScript : MonoBehaviour
             {
                 playerMovement.isInDialogue = true;
                 dialogueRunner.StartDialogue(target.talkToNode);
+                playerMovement.lastNpc = gameObject;
             }
         }
     }
@@ -165,5 +167,21 @@ public class NPCScript : MonoBehaviour
     public void LoadNode(string NodeToLoad)
     {
         talkToNode = NodeToLoad;
+    }
+
+    public void StartTalkingAnimation()
+    {
+        if(hasTalkingAnimation == true)
+        {
+            anim.SetBool("isTalking", true);
+        }
+    }
+
+    public void StopTalkingAnimation()
+    {
+        if(hasTalkingAnimation == true)
+        {
+            anim.SetBool("isTalking", false);
+        }
     }
 }

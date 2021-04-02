@@ -4,21 +4,26 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public int health;
-    public float speed;
+    public EnemyData enemyData;
+    [SerializeField] int HP, maxHP;
+
+    void Awake()
+    {
+        HP = enemyData.HP;
+        maxHP = enemyData.maxHP;
+    }
 
     void Update()
     {
-        if(health <= 0)
+        if(HP <= 0)
         {
             Destroy(gameObject);
         }
-        transform.Translate(Vector2.left * speed * Time.deltaTime);
     }
 
     public void TakeDamage(int damage)
     {
-        health -= damage;
+        HP -= damage;
         Debug.Log("Damage taken");
     }
 }

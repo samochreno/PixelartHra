@@ -7,20 +7,31 @@ public class FightPlayerMovement : MonoBehaviour
 	FightPlayerController controller;
 	[HideInInspector] public bool SprintByDef;
 	float horizontalMove;
-	[HideInInspector] public float runSpeed;
-	bool jump, crouch, swing, isMovement;
-	
+	[HideInInspector] public float runSpeed = 15f;
+	bool jump, crouch;
+	public bool swing;
+	public bool isMovement;
+	public bool crouching;
 	void Start()
 	{
 		controller = gameObject.GetComponent<FightPlayerController>();
 	}
 	void Update () 
 	{
+		runSpeed = 15f;
+		RefreshAnim();
 		if(isMovement == true)
 		{
-			horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
-			
-			if (Input.GetButtonDown("Jump"))
+			if(crouching == false)
+			{
+				horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
+			}
+			else
+			{
+				horizontalMove = 0f;
+			}
+
+			if (Input.GetButton("Jump"))
 			{
 				jump = true;
 			}
@@ -34,42 +45,24 @@ public class FightPlayerMovement : MonoBehaviour
 				crouch = false;
 			}
 
-			if (Input.GetKeyDown(KeyCode.K))
+			if (Input.GetButtonDown("Attack"))
 			{
 				swing = true;
-			} 
-			else if (Input.GetKeyUp(KeyCode.K))
+			}
+			else if (Input.GetButtonUp("Attack"))
 			{
 				swing = false;
 			}
-		}
 
-		if(SprintByDef == false)
-        {
-            if (Input.GetButtonDown("Sprint")) // Sprint
-            {
-                runSpeed = 30;
-            }
-            if(Input.GetButton("Sprint") == false) // Walk
-            {
-                runSpeed = 20;
-            }
-        }
-        else
-        {
-            if (Input.GetButtonDown("Sprint")) // Sprint
-            {
-                runSpeed = 20;
-            }
-            if(Input.GetButton("Sprint") == false) // Walk
-            {
-                runSpeed = 30;
-            }
-        }
+		}
 	}
+	
 	public void StopMovement()
 	{
 		isMovement = false;
+		jump = false;
+		crouch = false;
+		horizontalMove = 0f;
 	}
 	public void StartMovement()
 	{
@@ -79,5 +72,10 @@ public class FightPlayerMovement : MonoBehaviour
 	{
 		controller.Move(horizontalMove * Time.fixedDeltaTime, crouch, jump, swing);
 		jump = false;
+	}
+
+	void RefreshAnim()
+	{
+		controller.Animate(horizontalMove * Time.fixedDeltaTime, crouch, jump, swing);
 	}
 }
