@@ -5,44 +5,21 @@ using UnityEngine.UI;
 public class FightPlayerController : MonoBehaviour
 {
 	[SerializeField] float JumpForce = 400f;
-	[Range(0, 1)] [SerializeField] float CrouchSpeed = .5f;
 	float MovementSmoothing = 0f;
 	[SerializeField] bool AirControl = false;
 	[SerializeField] Collider2D CrouchDisableCollider;
-	[SerializeField] bool Grounded; 
+	public bool Grounded;
 	Rigidbody2D Rigidbody2D;
 	bool FacingRight = true;
 	Vector3 velocity = Vector3.zero;
 	[SerializeField] Animator anim;
 	[SerializeField] FightPlayerMovement fightPlayerMovement;
+	[SerializeField] Transform groundCheck;
+	[SerializeField] BoxCollider2D bodyHitbox;
 
 	void Awake()
 	{
 		Rigidbody2D = GetComponent<Rigidbody2D>();
-	}
-
-	void OnTriggerEnter2D(Collider2D other)
-	{
-        if(other.gameObject.tag == "Ground" || other.gameObject.tag == "Enemy")
-        {
-			Grounded = true;
-        }
-	}
-
-	void OnTriggerStay2D(Collider2D other)
-	{
-        if(other.gameObject.tag == "Ground" || other.gameObject.tag == "Enemy")
-        {
-			Grounded = true;
-        }
-	}
-
-	void OnTriggerExit2D(Collider2D other)
-	{
-        if(other.gameObject.tag == "Ground" || other.gameObject.tag == "Enemy")
-        {
-			Grounded = false;
-        }
 	}
 
 	public void Move(float move, bool crouch, bool jump, bool swing)
@@ -145,36 +122,32 @@ public class FightPlayerController : MonoBehaviour
 
 	void MovingOn()
 	{
-		anim.SetBool("Moving", true);
+
 	}
 
 	void MovingOff()
 	{
-		anim.SetBool("Moving", false);
+
 	}
 
 	void CrouchingOn()
 	{
-		anim.SetBool("Crouching", true);
-		anim.SetBool("Swinging", false);
 		fightPlayerMovement.crouching = true;
 	}
 
 	void CrouchingOff()
 	{
-		anim.SetBool("Crouching", false);
-		fightPlayerMovement.crouching = false;
+
 	}
 
 	void SwingingOn()
 	{
-		anim.SetBool("Swinging", true);
-		anim.SetBool("Crouching", false);
+
 	}
 
 	void SwingingOff()
 	{
-		anim.SetBool("Swinging", false);
+
 	}
 
 	void JumpingOn()

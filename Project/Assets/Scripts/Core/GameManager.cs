@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     #region Variables
     public string playerName = "kkt";
     [SerializeField] int fpsLock;
+    public string spacing;
     SaveSystem saveScript;
     [SerializeField] TilemapRenderer hitboxRenderer;
     [SerializeField] PlayerController playerMovement;
@@ -18,7 +19,7 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     GameObject reset;
     [SerializeField] FightManager fightManager;
     public float fightPlayerSpawnPos;
-    public string funkcia;
+    public int publicEnemyID;
 
     void Awake()
     {
@@ -30,6 +31,7 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
         // Fps lock
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = fpsLock;
+        Screen.SetResolution(1920, 1080, true);
     }
 
     void Start()
@@ -78,7 +80,7 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
 
             interactObj.SetActive(false); // Turning off interact object
             
-            fightManager.SpawnEnemy();
+            fightManager.SpawnEnemy(publicEnemyID);
         }
     }
 

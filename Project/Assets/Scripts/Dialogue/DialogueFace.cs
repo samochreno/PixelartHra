@@ -7,12 +7,14 @@ using Yarn.Unity;
 
 public class DialogueFace : MonoBehaviour
 {
+    [SerializeField] TextSize textSize;
     [SerializeField] Sprite dialogueOptionsSprite;
 
     [System.Serializable]
     public struct SpriteInfo {
         public string name;
         public Sprite sprite;
+        public string TextSize;
     }
     public SpriteInfo[] sprites;
     /// Create a command to use on a sprite
@@ -20,8 +22,19 @@ public class DialogueFace : MonoBehaviour
     public void UseSprite(string spriteName) 
     {
         Sprite s = null;
-        foreach(var info in sprites) {
-            if (info.name == spriteName) {
+        foreach(var info in sprites)
+        {
+            if(info.TextSize == "normal")
+            {
+                textSize.Normal();
+            }
+            else if(info.TextSize == "portrait")
+            {
+                textSize.Portrait();
+            }
+
+            if(info.name == spriteName)
+            {
                 s = info.sprite;
                 break;
             }

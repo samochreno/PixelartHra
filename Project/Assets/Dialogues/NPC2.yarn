@@ -4,7 +4,6 @@ colorID: 0
 position: 369,-257
 ---
 <<setsprite DialogueFace neutral>>
-<<size DialogueText portrait>>
 Cau jak sa mas
 [[ Dobre |NPC2.Dobre]]
 [[ Zle |NPC2.Zle]]
@@ -15,17 +14,14 @@ colorID: 0
 position: 148,-36
 ---
 <<setsprite DialogueFace elegiggle>>
-<<size DialogueText portrait>>
 Preco EleGiggle
 -> Lebo
     <<setsprite DialogueFace elegiggle>>
-    <<size DialogueText portrait>>
     OK!
     <<saveandload NPC2 Zas>>
     
 -> Preco ne
     <<setsprite DialogueFace neutral>>
-    <<size DialogueText portrait>>
     Pochopitelne..
     <<saveandload NPC2 Zas>>
 ===
@@ -35,16 +31,13 @@ colorID: 0
 position: 576,-31
 ---
 <<setsprite DialogueFace sad>>
-<<size DialogueText portrait>>
 Preco
 -> Chod do pice
     <<setsprite DialogueFace neutral>>
-    <<size DialogueText portrait>>
     Idem
     <<saveandload NPC2 Zas>>
 -> Pojeb sa
     <<setsprite DialogueFace neutral>>
-    <<size DialogueText portrait>>
     Dobre.. (aj tak si kokot)
     <<saveandload NPC2 Zas>>
 ===
@@ -54,17 +47,15 @@ colorID: 0
 position: 359,175
 ---
 <<setsprite DialogueFace neutral>>
-<<size DialogueText portrait>>
 Zas si tu?
 <<saveandload NPC2 Estekolko>>
 ===
 title: NPC2.Estekolko
 tags: 
 colorID: 0
-position: 359,388
+position: 363,388
 ---
 <<setsprite DialogueFace neutral>>
-<<size DialogueText portrait>>
 Este kolko krat prides?
 <<saveandload NPC2 Estekolko>>
 ===

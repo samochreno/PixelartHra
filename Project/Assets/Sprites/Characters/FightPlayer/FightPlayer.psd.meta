@@ -4,34 +4,52 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 6859422694976168696
-    second: FightPlayer_Idle1
+    second: idle1
   - first:
       213: -8682074158521828244
-    second: FightPlayer_Block1
+    second: block1
   - first:
       213: 2947535961586410514
-    second: FightPlayer_Block2
+    second: block2
   - first:
       213: -3478888336717895377
-    second: FightPlayer_LPunch1
+    second: lpunch1
   - first:
       213: 8576230474701604481
-    second: FightPlayer_LPunch2
+    second: lpunch2
   - first:
       213: -937215652725351548
-    second: FightPlayer_RPunch1
+    second: rpunch1
   - first:
       213: 3852267242409443703
-    second: FightPlayer_RPunch2
+    second: rpunch2
   - first:
       213: 1587239949893933272
-    second: FightPlayer_Idle2
+    second: idle2
   - first:
       213: -2696819292028144517
-    second: FightPlayer_Idle3
+    second: idle3
   - first:
       213: -1221846618422412548
-    second: FightPlayer_Idle4
+    second: idle4
+  - first:
+      213: 1934109564464417441
+    second: jump1
+  - first:
+      213: 349003923773925100
+    second: jump2
+  - first:
+      213: 1241326382146454479
+    second: jump3
+  - first:
+      213: 4528346306982727941
+    second: jump4
+  - first:
+      213: 2062762907615838423
+    second: jump5
+  - first:
+      213: -1939300903525526567
+    second: jump6
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -121,7 +139,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FightPlayer_Idle1
+      name: idle1
       rect:
         serializedVersion: 2
         x: 0
@@ -142,7 +160,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_Block1
+      name: block1
       rect:
         serializedVersion: 2
         x: 0
@@ -163,7 +181,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_Block2
+      name: block2
       rect:
         serializedVersion: 2
         x: 40
@@ -184,7 +202,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_LPunch1
+      name: lpunch1
       rect:
         serializedVersion: 2
         x: 0
@@ -205,7 +223,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_LPunch2
+      name: lpunch2
       rect:
         serializedVersion: 2
         x: 40
@@ -226,7 +244,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_RPunch1
+      name: rpunch1
       rect:
         serializedVersion: 2
         x: 0
@@ -247,7 +265,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_RPunch2
+      name: rpunch2
       rect:
         serializedVersion: 2
         x: 40
@@ -268,7 +286,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_Idle2
+      name: idle2
       rect:
         serializedVersion: 2
         x: 40
@@ -289,7 +307,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_Idle3
+      name: idle3
       rect:
         serializedVersion: 2
         x: 80
@@ -310,7 +328,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FightPlayer_Idle4
+      name: idle4
       rect:
         serializedVersion: 2
         x: 120
@@ -326,6 +344,132 @@ TextureImporter:
       bones: []
       spriteID: cfa7be269f02b0fe0800000000000000
       internalID: -1221846618422412548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jump1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aa469ac66657da10800000000000000
+      internalID: 1934109564464417441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jump2
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce623c53839e7d400800000000000000
+      internalID: 349003923773925100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jump3
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc3092a84c31a3110800000000000000
+      internalID: 1241326382146454479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jump4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50158a759fae7de30800000000000000
+      internalID: 4528346306982727941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jump5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d04b4c7fe760ac10800000000000000
+      internalID: 2062762907615838423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jump6
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d354c46a183615e0800000000000000
+      internalID: -1939300903525526567
       vertices: []
       indices: 
       edges: []

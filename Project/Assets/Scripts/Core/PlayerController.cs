@@ -89,7 +89,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     public void StopMovement()
     {
         isMovement = false;
-        body.velocity = new Vector2(0,0); 
+        body.velocity = new Vector2(0,0);
     }
     public void StartMovement()
     {

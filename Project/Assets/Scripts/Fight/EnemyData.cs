@@ -5,6 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "EnemyData", menuName = "Enemy Data")]
 public class EnemyData : ScriptableObject
 {
+    public string enemyName;
     public int HP;
     public int maxHP;
     public int damage;

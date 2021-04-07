@@ -16,33 +16,45 @@ public class TextSize : MonoBehaviour
     }
 
     [YarnCommand("size")]
-    public void TextResizing(string textSizeString) // Prve cislo v text.sizeDelta Vector2 je 1375 - prve cislo v text.position Vector2ýž
+    public void TextResizing(string textSizeString)
     {
         if(textSizeString == "normal")
         {
-            if(isOnTop == false)
-            {
-                text.position = new Vector2(65, 65);
-                text.sizeDelta = new Vector2(1310, 248);
-            }
-            if(isOnTop == true)
-            {
-                text.position = new Vector2(65, 765);
-                text.sizeDelta = new Vector2(1310, 248);
-            }
+            Normal();
         }
         if(textSizeString == "portrait")
         {
-            if(isOnTop == false)
-            {
-                text.position = new Vector2(340, 65);
-                text.sizeDelta = new Vector2(1035, 248);
-            }
-            if(isOnTop == true)
-            {
-                text.position = new Vector2(340, 765);
-                text.sizeDelta = new Vector2(1035, 248);
-            }
+            Portrait();
+        }
+    }
+
+    // Prve cislo v text.sizeDelta Vector2 je 1375 - prve cislo v text.position Vector2
+
+    public void Normal()
+    {
+        if(isOnTop == false)
+        {
+            text.position = new Vector2(65, 65);
+            text.sizeDelta = new Vector2(1310, 248);
+        }
+        if(isOnTop == true)
+        {
+            text.position = new Vector2(65, 765);
+            text.sizeDelta = new Vector2(1310, 248);
+        }
+    }
+
+    public void Portrait()
+    {
+        if(isOnTop == false)
+        {
+            text.position = new Vector2(340, 65);
+            text.sizeDelta = new Vector2(1035, 248);
+        }
+        if(isOnTop == true)
+        {
+            text.position = new Vector2(340, 765);
+            text.sizeDelta = new Vector2(1035, 248);
         }
     }
 

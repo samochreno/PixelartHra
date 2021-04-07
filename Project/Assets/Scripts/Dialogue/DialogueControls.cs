@@ -9,12 +9,14 @@ public class DialogueControls : MonoBehaviour
     int optionSize;
     int currentOption;
     bool isOptionDisplayed;
-
+    [SerializeField] GameManager gameManager;
+    string spacing;
     [SerializeField] OptionsDots dot1, dot2;
 
     // Start is called before the first frame update
     void Start()
     {
+        spacing = gameManager.spacing;
         // Flag needed to check when the Options are displayed to enable the controls for them
         isOptionDisplayed = false;
         // Save the number of options available
@@ -67,7 +69,7 @@ public class DialogueControls : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.A))
         {
             currentOption = (currentOption + 1) % optionSize;
-            dialogue.SetText(options[currentOption].text);
+            dialogue.SetText("<cspace=" + spacing + ">" + options[currentOption].text);
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
@@ -77,7 +79,7 @@ public class DialogueControls : MonoBehaviour
             else
                 currentOption = (Mathf.Abs(currentOption - 1) % optionSize);
 
-            dialogue.SetText(options[currentOption].text);
+            dialogue.SetText("<cspace=" + spacing + ">" + options[currentOption].text);
         }
     }
 
@@ -106,8 +108,8 @@ public class DialogueControls : MonoBehaviour
 
     public void SetStartingOption()
     {
-        dialogue.SetText(options[0].text);
-        dialogue.color = new Color32(255, 255, 255, 255); // Tu mozem zmenit farbu options textu
+        dialogue.SetText("<cspace=" + spacing + ">" + options[0].text);
+        dialogue.color = new Color32(255 , 255, 255, 255); // Tu mozem zmenit farbu options textu
     }
 
     public void SetOptionDisplayed(bool flag)
@@ -117,6 +119,6 @@ public class DialogueControls : MonoBehaviour
 
     public void nic()
     {
-        dialogue.SetText(options[currentOption].text);
+        dialogue.SetText("<cspace=" + spacing + ">" + options[currentOption].text);
     }
 }

@@ -4,7 +4,6 @@ colorID: 0
 position: 157,-51
 ---
 <<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
 Do you wanna save your progress?
 -> Yes
     <<save GameManager>>

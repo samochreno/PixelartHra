@@ -4,7 +4,6 @@ colorID: 0
 position: 505,-489
 ---
 <<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
 <<saveandload PalmDialogue Two>>
 Just a palm dud.
 ===
@@ -14,7 +13,6 @@ colorID: 0
 position: 505,-276
 ---
 <<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
 <<saveandload PalmDialogue Three>>
 Its just a palm.
 ===
@@ -24,24 +22,15 @@ colorID: 0
 position: 720,-490
 ---
 <<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
 <<saveandload PalmDialogue Four>>
 Totally just a palm.
 ===
 title: Palm.Four
 tags: 
 colorID: 0
-position: 722,-275
+position: 722,-276
 ---
 <<setsprite DialogueFace invis>>
-<<size DialogueText normal>>
 <<saveandload PalmDialogue Start>>
 A palm it is.
-===
-title: Node
-tags: 
-colorID: 0
-position: 805,-124
----
-Empty Text
 ===

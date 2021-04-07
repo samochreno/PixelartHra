@@ -4,14 +4,11 @@ colorID: 0
 position: 491,99
 ---
 <<setsprite DialogueFace neutral>>
-<<size DialogueText portrait>>
 Cau, mas dlhy penis?
 -> Mam
     <<setsprite DialogueFace sad>>
-    <<size DialogueText portrait>>
     Tiez by som chcel mat dlhy penis Sadge
 -> Nemam
     <<setsprite DialogueFace neutral>>
-    <<size DialogueText portrait>>
     PagMan Sme dvaja
 ===

@@ -5,12 +5,25 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public EnemyData enemyData;
-    [SerializeField] int HP, maxHP;
+    [HideInInspector] public string enemyName;
+    [HideInInspector] public int HP;
+    [HideInInspector] public int maxHP;
+    [HideInInspector] public int damage;
+    [HideInInspector] public int xp;
+    [HideInInspector] public int gold;
+    [HideInInspector] public float spawnX;
+    [HideInInspector] public float spawnY;
 
     void Awake()
     {
+        enemyName = enemyData.enemyName;
         HP = enemyData.HP;
         maxHP = enemyData.maxHP;
+        damage = enemyData.damage;
+        xp = enemyData.xp;
+        gold = enemyData.gold;
+        spawnX = enemyData.spawnX;
+        spawnY = enemyData.spawnY;
     }
 
     void Update()

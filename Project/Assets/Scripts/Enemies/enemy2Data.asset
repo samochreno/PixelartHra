@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e83f453a30dc7148a245d007bfb51d5, type: 3}
   m_Name: enemy2Data
   m_EditorClassIdentifier: 
+  enemyName: Enemy 2
   HP: 15
   maxHP: 15
   damage: 3
   xp: 4
   gold: 4
-  spawnX: -2.5
-  spawnY: 47.48906
+  spawnX: 2.5
+  spawnY: -2.510136
