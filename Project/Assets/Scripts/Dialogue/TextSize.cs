@@ -7,8 +7,7 @@ using Yarn.Unity;
 public class TextSize : MonoBehaviour
 {
     RectTransform text;
-    [HideInInspector]
-    public bool isOnTop;
+    [SerializeField] Transform dialogueBox;
     
     void Awake()
     {
@@ -28,47 +27,21 @@ public class TextSize : MonoBehaviour
         }
     }
 
-    // Prve cislo v text.sizeDelta Vector2 je 1375 - prve cislo v text.position Vector2
-
     public void Normal()
     {
-        if(isOnTop == false)
-        {
-            text.position = new Vector2(65, 65);
-            text.sizeDelta = new Vector2(1310, 248);
-        }
-        if(isOnTop == true)
-        {
-            text.position = new Vector2(65, 765);
-            text.sizeDelta = new Vector2(1310, 248);
-        }
+        text.position = new Vector2(dialogueBox.position.x, dialogueBox.position.y);
+        text.sizeDelta = new Vector2(20f, 5f);
     }
 
     public void Portrait()
     {
-        if(isOnTop == false)
-        {
-            text.position = new Vector2(340, 65);
-            text.sizeDelta = new Vector2(1035, 248);
-        }
-        if(isOnTop == true)
-        {
-            text.position = new Vector2(340, 765);
-            text.sizeDelta = new Vector2(1035, 248);
-        }
+        text.position = new Vector2(dialogueBox.position.x + 1.45f, dialogueBox.position.y);
+        text.sizeDelta = new Vector2(17.1f, 5f);
     }
 
     public void OptionsStartSize()
     {
-        if(isOnTop == false)
-        {
-            text.position = new Vector2(160, 65);
-            text.sizeDelta = new Vector2(1215, 248);
-        }
-        if(isOnTop == true)
-        {
-            text.position = new Vector2(160, 765);
-            text.sizeDelta = new Vector2(1215, 248);
-        }
+        text.position = new Vector2(dialogueBox.position.x + 0.5f, dialogueBox.position.y);
+        text.sizeDelta = new Vector2(19f, 5f);
     }
 }

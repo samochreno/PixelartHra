@@ -14,7 +14,7 @@ public class EventManager : MonoBehaviour
     #endregion
 
     #region GetValue
-    [YarnCommand("menoCommandu")]
+    [YarnCommand("Get")]
     public void MenoFunkcie(string menoStringu) 
     {
 

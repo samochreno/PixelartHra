@@ -2,14 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Yarn.Unity;
 
 public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Fullscreen toggle
 {
     #region Variables
     public string playerName = "kkt";
-    [SerializeField] int fpsLock;
-    public string spacing;
+    [SerializeField] int fpsLock, vSyncCountLock;
     SaveSystem saveScript;
+    public string npcTextSpacing = "0.25";
+    public string optionsTextSpacing = "0.25";
     [SerializeField] TilemapRenderer hitboxRenderer;
     [SerializeField] PlayerController playerMovement;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
@@ -20,6 +22,7 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
     [SerializeField] FightManager fightManager;
     public float fightPlayerSpawnPos;
     public int publicEnemyID;
+    [SerializeField] DialogueUI dialogueUI;
 
     void Awake()
     {
@@ -28,10 +31,10 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
         saveScript = gameObject.GetComponent<SaveSystem>();
         fightPlayersHitbox.SetActive(false);
 
-        // Fps lock
-        QualitySettings.vSyncCount = 0;
+        // Quality Settings
+        QualitySettings.vSyncCount = vSyncCountLock; // 0 = unlimited, 1 = 60fps, 2 = 30fps, 3 = 20fps, 4 = 15fps...
         Application.targetFrameRate = fpsLock;
-        Screen.SetResolution(1920, 1080, true);
+        // Screen.SetResolution(1440, 1080, true);
     }
 
     void Start()
@@ -101,6 +104,22 @@ public class GameManager : MonoBehaviour // Quit game na esc hold, FPS lock, Ful
 
             fightManager.DestroyEnemies();
         }
+    }
+    #endregion
+
+    #region Text stuff
+    [YarnCommand("textspeed")]
+    public void TextSpeed(string textSpeedInput)
+    {
+        dialogueUI.textSpeed = float.Parse(textSpeedInput);
+        Debug.Log("Global text speed: " + textSpeedInput);
+    }
+
+    [YarnCommand("textspacing")]
+    public void TextSpacing(string textSpacingInput)
+    {
+        npcTextSpacing = textSpacingInput;
+        Debug.Log("Global text spacing: " + textSpacingInput);
     }
     #endregion
 }

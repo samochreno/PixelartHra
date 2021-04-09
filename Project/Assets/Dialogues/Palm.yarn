@@ -3,6 +3,7 @@ tags:
 colorID: 0
 position: 505,-489
 ---
+<<setsound GameManager typewriter1>>
 <<setsprite DialogueFace invis>>
 <<saveandload PalmDialogue Two>>
 Just a palm dud.
@@ -12,6 +13,7 @@ tags:
 colorID: 0
 position: 505,-276
 ---
+<<setsound GameManager typewriter1>>
 <<setsprite DialogueFace invis>>
 <<saveandload PalmDialogue Three>>
 Its just a palm.
@@ -21,6 +23,7 @@ tags:
 colorID: 0
 position: 720,-490
 ---
+<<setsound GameManager typewriter1>>
 <<setsprite DialogueFace invis>>
 <<saveandload PalmDialogue Four>>
 Totally just a palm.
@@ -30,6 +33,7 @@ tags:
 colorID: 0
 position: 722,-276
 ---
+<<setsound GameManager typewriter1>>
 <<setsprite DialogueFace invis>>
 <<saveandload PalmDialogue Start>>
 A palm it is.

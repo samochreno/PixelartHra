@@ -3,6 +3,7 @@ tags:
 colorID: 0
 position: 157,-51
 ---
+<<setsound GameManager typewriter1>>
 <<setsprite DialogueFace invis>>
 Do you wanna save your progress?
 -> Yes

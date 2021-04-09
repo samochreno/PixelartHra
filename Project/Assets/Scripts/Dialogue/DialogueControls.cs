@@ -10,13 +10,11 @@ public class DialogueControls : MonoBehaviour
     int currentOption;
     bool isOptionDisplayed;
     [SerializeField] GameManager gameManager;
-    string spacing;
     [SerializeField] OptionsDots dot1, dot2;
+    AudioManager audioManager;
 
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-        spacing = gameManager.spacing;
         // Flag needed to check when the Options are displayed to enable the controls for them
         isOptionDisplayed = false;
         // Save the number of options available
@@ -30,9 +28,9 @@ public class DialogueControls : MonoBehaviour
         {
             options[i] = dialogueUI.optionButtons[i].GetComponentInChildren<TMPro.TMP_Text>();
         }
+        audioManager = gameManager.gameObject.GetComponent<AudioManager>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         ControlOptions();
@@ -69,7 +67,8 @@ public class DialogueControls : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.A))
         {
             currentOption = (currentOption + 1) % optionSize;
-            dialogue.SetText("<cspace=" + spacing + ">" + options[currentOption].text);
+            dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[currentOption].text);
+            audioManager.Play("switch");
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
@@ -79,7 +78,8 @@ public class DialogueControls : MonoBehaviour
             else
                 currentOption = (Mathf.Abs(currentOption - 1) % optionSize);
 
-            dialogue.SetText("<cspace=" + spacing + ">" + options[currentOption].text);
+            dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[currentOption].text);
+            audioManager.Play("switch");
         }
     }
 
@@ -97,6 +97,7 @@ public class DialogueControls : MonoBehaviour
         {
             dialogueUI.SelectOption(currentOption);
             ResetCurrentOption();
+            audioManager.Play("switch");
         }
     }
 
@@ -108,17 +109,13 @@ public class DialogueControls : MonoBehaviour
 
     public void SetStartingOption()
     {
-        dialogue.SetText("<cspace=" + spacing + ">" + options[0].text);
+        dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[0].text);
         dialogue.color = new Color32(255 , 255, 255, 255); // Tu mozem zmenit farbu options textu
+        audioManager.Play("switch");
     }
 
     public void SetOptionDisplayed(bool flag)
     {
         isOptionDisplayed = flag;
-    }
-
-    public void nic()
-    {
-        dialogue.SetText("<cspace=" + spacing + ">" + options[currentOption].text);
     }
 }

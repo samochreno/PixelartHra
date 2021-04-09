@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-[RequireComponent (typeof (Image))]
+[RequireComponent (typeof (SpriteRenderer))]
 
 public class DialogueFace : MonoBehaviour
 {
@@ -43,11 +43,10 @@ public class DialogueFace : MonoBehaviour
             Debug.LogErrorFormat("Can't find sprite named {0}!", spriteName);
             return;
         }
-        GetComponent<Image>().sprite = s;
+        GetComponent<SpriteRenderer>().sprite = s;
     }
     public void OptionsStartFace()
     {
-        GetComponent<Image>().sprite = dialogueOptionsSprite;
+        GetComponent<SpriteRenderer>().sprite = dialogueOptionsSprite;
     }
 }
-

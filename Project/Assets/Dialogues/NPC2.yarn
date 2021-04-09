@@ -1,9 +1,12 @@
 title: NPC2.Start
 tags: 
 colorID: 0
-position: 369,-257
+position: 354,-510
 ---
+<<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
+<<textspeed GameManager 0.1>>
+<<textspacing GameManager 0.5>>
 Cau jak sa mas
 [[ Dobre |NPC2.Dobre]]
 [[ Zle |NPC2.Zle]]
@@ -11,7 +14,7 @@ Cau jak sa mas
 title: NPC2.Dobre
 tags: 
 colorID: 0
-position: 148,-36
+position: 135,-289
 ---
 <<setsprite DialogueFace elegiggle>>
 Preco EleGiggle
@@ -19,16 +22,20 @@ Preco EleGiggle
     <<setsprite DialogueFace elegiggle>>
     OK!
     <<saveandload NPC2 Zas>>
+    <<textspeed GameManager 0.03>>
+    <<textspacing GameManager 0.25>>
     
 -> Preco ne
     <<setsprite DialogueFace neutral>>
     Pochopitelne..
     <<saveandload NPC2 Zas>>
+    <<textspeed GameManager 0.03>>
+    <<textspacing GameManager 0.25>>
 ===
 title: NPC2.Zle
 tags: 
 colorID: 0
-position: 576,-31
+position: 562,-284
 ---
 <<setsprite DialogueFace sad>>
 Preco
@@ -36,26 +43,40 @@ Preco
     <<setsprite DialogueFace neutral>>
     Idem
     <<saveandload NPC2 Zas>>
+    <<textspeed GameManager 0.03>>
+    <<textspacing GameManager 0.25>>
 -> Pojeb sa
     <<setsprite DialogueFace neutral>>
     Dobre.. (aj tak si kokot)
     <<saveandload NPC2 Zas>>
+    <<textspeed GameManager 0.03>>
+    <<textspacing GameManager 0.25>>
 ===
 title: NPC2.Zas
 tags: 
 colorID: 0
-position: 359,175
+position: 344,-51
 ---
+<<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
+<<textspeed GameManager 0.1>>
+<<textspacing GameManager 0.5>>
 Zas si tu?
 <<saveandload NPC2 Estekolko>>
+<<textspeed GameManager 0.03>>
+<<textspacing GameManager 0.25>>
 ===
 title: NPC2.Estekolko
 tags: 
 colorID: 0
-position: 363,388
+position: 344,172
 ---
+<<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
+<<textspeed GameManager 0.1>>
+<<textspacing GameManager 0.5>>
 Este kolko krat prides?
 <<saveandload NPC2 Estekolko>>
+<<textspeed GameManager 0.03>>
+<<textspacing GameManager 0.25>>
 ===

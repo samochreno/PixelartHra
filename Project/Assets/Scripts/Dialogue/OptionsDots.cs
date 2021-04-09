@@ -9,11 +9,11 @@ public class OptionsDots : MonoBehaviour
 
     public void SpriteSelected()
     {
-        GetComponent<Image>().sprite = Selected;
+        GetComponent<SpriteRenderer>().sprite = Selected;
     }
 
     public void SpriteNotSelected()
     {
-        GetComponent<Image>().sprite = NotSelected;
+        GetComponent<SpriteRenderer>().sprite = NotSelected;
     }
 }

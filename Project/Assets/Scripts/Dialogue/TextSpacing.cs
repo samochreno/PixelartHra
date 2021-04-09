@@ -5,18 +5,16 @@ using TMPro;
 
 public class TextSpacing : MonoBehaviour
 {
-    TMPro.TextMeshProUGUI textComponent;
-    string spacing;
+    TextMeshPro text;
     [SerializeField] GameManager gameManager;
 
     void Awake()
     {
-        textComponent = GetComponent<TMPro.TextMeshProUGUI>();
-        spacing = gameManager.spacing;
+        text = GetComponent<TextMeshPro>();
     }
 
-    public void Updating()
+    public void Refresh()
     {
-        textComponent.text = "<cspace=" + spacing + ">" + textComponent.text;
+        text.text = "<cspace=" + gameManager.npcTextSpacing + ">" + text.text;
     }
 }

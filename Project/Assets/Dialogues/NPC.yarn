@@ -4,6 +4,7 @@ colorID: 0
 position: 491,99
 ---
 <<setsprite DialogueFace neutral>>
+<<setsound GameManager typewriter2>>
 Cau, mas dlhy penis?
 -> Mam
     <<setsprite DialogueFace sad>>

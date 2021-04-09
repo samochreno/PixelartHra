@@ -56,15 +56,18 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
                 speed = 5;
             }
         }
+
         if(isMovement)
         {
             Movement2();
         }
+        
         if(Input.GetKeyDown(KeyCode.K))
         {
             TakeDamage(1);
         } 
     }
+
     void FixedUpdate()
     {
         if(isMovement)
@@ -72,6 +75,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
             Movement1();
         }
     }
+
     void Movement1()
     {
         body.velocity = movementDirection * speed; // Cela dlzka animacie (7 framov) = 3,375 / speed a vynasobit cisla za desatinnou ciarkou 60kou
@@ -82,17 +86,23 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
            animator.SetFloat("Vertical", body.velocity.y);
         }
     }
+
     void Movement2()
     {
         movementDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
     }
+
     public void StopMovement()
     {
-        isMovement = false;
+        movementDirection = new Vector2(0,0);
         body.velocity = new Vector2(0,0);
+        isMovement = false;
     }
+
     public void StartMovement()
     {
+        movementDirection = new Vector2(0,0);
+        body.velocity = new Vector2(0,0);
         isMovement = true;
     }
     #endregion
@@ -101,14 +111,13 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     public void DialogueStart()
     {
         isInDialogue = true;
-        isMovement = false;
-        body.velocity = new Vector2(0,0); 
+        StopMovement();
     }
 
     public void DialogueEnd()
     {
         isInDialogue = false;
-        isMovement = true;
+        StartMovement();
         NPCStopTalkingAnimation();
     }
 

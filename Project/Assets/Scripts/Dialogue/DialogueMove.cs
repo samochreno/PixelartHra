@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class DialogueMove : MonoBehaviour
 {
-    [SerializeField] RectTransform bubble, dialogueFace, dot1, dot2;
+    // [SerializeField] RectTransform bubble, dialogueFace, dot1, dot2;
     [SerializeField] TextSize textSize;
+    [SerializeField] LockDialogueToCamera lockScript;
     bool isInCollider;
 
     void Start()
@@ -17,17 +18,11 @@ public class DialogueMove : MonoBehaviour
     {
         if(isInCollider == true)
         {
-            bubble.position = new Vector2(720, 890);
-            dialogueFace.position = new Vector2(65, 765);
-            dot1.position = new Vector2(665, 750);
-            dot2.position = new Vector2(715, 750);
+            lockScript.isOnTop = true;
         }
         else if (isInCollider == false)
         {
-            bubble.position = new Vector2(720, 190);
-            dialogueFace.position = new Vector2(65, 65);
-            dot1.position = new Vector2(665, 50);
-            dot2.position = new Vector2(715, 50);
+            lockScript.isOnTop = false;
         }
     }
 
@@ -36,7 +31,6 @@ public class DialogueMove : MonoBehaviour
         if(other.gameObject.tag == "PlayersHitbox")
         {
             isInCollider = true;
-            textSize.isOnTop = true;
             Refresh();
         }
     }
@@ -46,7 +40,6 @@ public class DialogueMove : MonoBehaviour
         if(other.gameObject.tag == "PlayersHitbox")
         {
             isInCollider = false;
-            textSize.isOnTop = false;
             Refresh();
         }
     }
