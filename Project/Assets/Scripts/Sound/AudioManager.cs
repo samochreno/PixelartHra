@@ -6,8 +6,8 @@ using System;
 
 public class AudioManager : MonoBehaviour
 {
-    public Sound[] sounds;
     [SerializeField] GameObject soundPlayer;
+    public Sound[] sounds;
 
     void Awake()
     {

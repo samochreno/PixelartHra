@@ -220,7 +220,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &296061340
 RectTransform:
   m_ObjectHideFlags: 0
@@ -595,6 +595,7 @@ GameObject:
   m_Component:
   - component: {fileID: 910142645}
   - component: {fileID: 910142644}
+  - component: {fileID: 910142646}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -614,7 +615,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb4c172d68015d408d0dce3e120e82b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fpsLock: 30
 --- !u!4 &910142645
 Transform:
   m_ObjectHideFlags: 0
@@ -629,6 +629,27 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &910142646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910142643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a77a4fafb50176c47823ebd743446dd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  resolutions:
+  - {x: 576, y: 432}
+  - {x: 864, y: 648}
+  - {x: 1152, y: 764}
+  - {x: 1440, y: 1080}
+  - {x: 1728, y: 1296}
+  - {x: 2016, y: 1512}
+  - {x: 2304, y: 1728}
+  - {x: 2592, y: 1944}
 --- !u!1 &1298276292
 GameObject:
   m_ObjectHideFlags: 0
@@ -1333,10 +1354,10 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 15.75, y: 12}
+  m_Size: {x: 16, y: 12}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &7306098088190528632

@@ -4,24 +4,35 @@ using UnityEngine;
 
 public class DebugSwitch : MonoBehaviour
 {
-    bool isOnOff = true;
+    public bool debugMode;
     [SerializeField] GameObject debugCanvas;
+    GameManager gameManager;
+    [SerializeField] DisableTilemaps disableTilemaps;
+
+    void Awake()
+    {
+        gameManager = GetComponent<GameManager>();
+    }
 
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.Tab))
         {
-            isOnOff = !isOnOff;
+            debugMode = !debugMode;
         }
 
-        if(isOnOff == true)
+        if(debugMode == true)
         {
             debugCanvas.SetActive(true);
+            disableTilemaps.TilemapsON();
+            gameObject.GetComponent<ConsoleToGUI>().enabled = true;
         }
 
-        if(isOnOff == false)
+        if(debugMode == false)
         {
             debugCanvas.SetActive(false);
+            disableTilemaps.TilemapsOFF();
+            gameObject.GetComponent<ConsoleToGUI>().enabled = false;
         }
     }
 }

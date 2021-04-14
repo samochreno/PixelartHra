@@ -52,7 +52,7 @@ public class DialogueControls : MonoBehaviour
     {
         if (isOptionDisplayed)
         {
-            ChangeOption();
+            ChangeOptions();
             SelectOption();
         }
         else
@@ -61,26 +61,57 @@ public class DialogueControls : MonoBehaviour
         }
     }
 
+    bool isAxisInUseController;
+    bool isAxisInUse;
+    bool isAxisInUseController2;
+
+    void ChangeOptions()
+    {
+        if(Input.GetAxisRaw("ControllerHorizontal") != 0)
+        {
+            if(isAxisInUseController == false)
+            {
+                ChangeOption();
+                isAxisInUseController = true;
+            }
+        }
+        if(Input.GetAxisRaw("ControllerHorizontal") == 0)
+        {
+            isAxisInUseController = false;
+        }  
+
+        if(Input.GetAxisRaw("Horizontal") != 0)
+        {
+            if(isAxisInUse == false)
+            {
+                ChangeOption();
+                isAxisInUse = true;
+            }
+        }
+        if(Input.GetAxisRaw("Horizontal") == 0)
+        {
+            isAxisInUse = false;
+        }
+
+        if(Input.GetAxisRaw("DpadX") != 0)
+        {
+            if(isAxisInUseController2 == false)
+            {
+                ChangeOption();
+                isAxisInUseController2 = true;
+            }
+        }
+        if(Input.GetAxisRaw("DpadX") == 0)
+        {
+            isAxisInUseController2 = false;
+        }    
+    }
+
     void ChangeOption()
     {
-
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            currentOption = (currentOption + 1) % optionSize;
-            dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[currentOption].text);
-            audioManager.Play("switch");
-        }
-        else if (Input.GetKeyDown(KeyCode.D))
-        {
-            //Move to the previous option
-            if (currentOption == 0)
-                currentOption = optionSize - 1;
-            else
-                currentOption = (Mathf.Abs(currentOption - 1) % optionSize);
-
-            dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[currentOption].text);
-            audioManager.Play("switch");
-        }
+        currentOption = (currentOption + 1) % optionSize;
+        dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[currentOption].text);
+        audioManager.Play("switch");
     }
 
     void SkipDialogue()
@@ -97,7 +128,7 @@ public class DialogueControls : MonoBehaviour
         {
             dialogueUI.SelectOption(currentOption);
             ResetCurrentOption();
-            audioManager.Play("switch");
+            audioManager.Play("confirm");
         }
     }
 

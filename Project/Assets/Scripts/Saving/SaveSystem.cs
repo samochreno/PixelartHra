@@ -19,7 +19,6 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 
     public void Save() // Saving
     {
-        Debug.Log("Saved");
         PlayerPrefs.SetInt("TimesPlayed", timesPlayed);
 
         // Options
@@ -42,8 +41,6 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 
     public void Load() // Loading 
     {
-        Debug.Log("Loaded");
-
         // Options
         if(PlayerPrefs.GetInt("SprintByDefault") == 1) playerScript.SprintByDefYES(); else playerScript.SprintByDefNO(); // Sprint by default
 
@@ -64,8 +61,6 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 
     public void Reset() // Po resete musi vzdy nasledovat Load();
     {
-        Debug.Log("Reset");
-
         // Loading
         PlayerPrefs.SetInt("SprintByDefault", 0); // Sprint by default
 

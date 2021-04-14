@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     Rigidbody2D body;
     Animator animator;
     float speed, playerX, playerY, playerHorizontal, playerVertical;
-    [HideInInspector] public Vector2 movementDirection, movement;
+    /*[HideInInspector]*/ public Vector2 movementDirection, movement;
     bool SprintByDef, isMovement;
     SaveSystem saveScript;
     [HideInInspector] public bool isInDialogue;
@@ -61,11 +61,6 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         {
             Movement2();
         }
-        
-        if(Input.GetKeyDown(KeyCode.K))
-        {
-            TakeDamage(1);
-        } 
     }
 
     void FixedUpdate()
@@ -90,6 +85,16 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     void Movement2()
     {
         movementDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+
+        if(Input.GetAxisRaw("ControllerHorizontal") > 0f && Input.GetAxisRaw("ControllerHorizontal") <= 0.50f) movementDirection.x = 0.50f;
+        else if(Input.GetAxisRaw("ControllerHorizontal") > 0.50f) movementDirection.x = 1f;
+        else if(Input.GetAxisRaw("ControllerHorizontal") < 0f && Input.GetAxisRaw("ControllerHorizontal") >= -0.50f) movementDirection.x = -0.50f;
+        else if(Input.GetAxisRaw("ControllerHorizontal") < -0.50f) movementDirection.x = -1f;
+
+        if(Input.GetAxisRaw("ControllerVertical") > 0f && Input.GetAxisRaw("ControllerVertical") <= 0.50f) movementDirection.y = 0.50f;
+        else if(Input.GetAxisRaw("ControllerVertical") > 0.50f) movementDirection.y = 1f;
+        else if(Input.GetAxisRaw("ControllerVertical") < 0f && Input.GetAxisRaw("ControllerVertical") >= -0.50f) movementDirection.y = -0.50f;
+        else if(Input.GetAxisRaw("ControllerVertical") < -0.50f) movementDirection.y = -1f;
     }
 
     public void StopMovement()
@@ -188,8 +193,8 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
     public void Reset()
     {
-        PlayerPrefs.SetFloat("playerX", 0); // Position
-        PlayerPrefs.SetFloat("playerY", 0);
+        PlayerPrefs.SetFloat("playerX", 6); // Position
+        PlayerPrefs.SetFloat("playerY", 4);
 
         PlayerPrefs.SetFloat("playerHorizontal", 0); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", 0);
