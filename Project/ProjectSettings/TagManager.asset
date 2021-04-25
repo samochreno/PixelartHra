@@ -22,6 +22,8 @@ TagManager:
   - Ground
   - Enemy
   - NPC
+  - HPBar
+  - Wall
   layers:
   - Default
   - TransparentFX
@@ -29,8 +31,8 @@ TagManager:
   - 
   - Water
   - UI
-  - Enemy
-  - Fight Ground
+  - 
+  - 
   - Collision Layer
   - Post Processing
   - 

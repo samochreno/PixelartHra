@@ -6,6 +6,7 @@ using Yarn.Unity;
 public class SaveSystem : MonoBehaviour // Save / Load system
 {
     [SerializeField] GameObject player, characters, dialogueZones;
+    [SerializeField] CustomVariableStorage variableStorage;
     [HideInInspector] public int doSprintByDefault, timesPlayed;
     PlayerController playerScript;
     GameManager gameManager;
@@ -17,6 +18,7 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         gameManager = gameObject.GetComponent<GameManager>();
     }
 
+    [YarnCommand("save")]
     public void Save() // Saving
     {
         PlayerPrefs.SetInt("TimesPlayed", timesPlayed);
@@ -37,6 +39,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Save();
         }
+
+        variableStorage.Save();
     }
 
     public void Load() // Loading 
@@ -57,6 +61,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Load();
         }
+
+        variableStorage.Load();
     }
 
     public void Reset() // Po resete musi vzdy nasledovat Load();
@@ -77,6 +83,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Reset();
         }
+
+        variableStorage.Reset();
         
         StartCoroutine(CoReset());
     }
@@ -85,11 +93,5 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     {
         yield return null;
         Load();
-    }
-
-    [YarnCommand("save")]
-    public void YarnSave()
-    {
-        Save();
     }
 }

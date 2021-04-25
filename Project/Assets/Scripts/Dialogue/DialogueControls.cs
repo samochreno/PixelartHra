@@ -1,5 +1,6 @@
 using Yarn.Unity;
 using UnityEngine;
+using Febucci.UI;
 
 public class DialogueControls : MonoBehaviour
 {
@@ -12,18 +13,15 @@ public class DialogueControls : MonoBehaviour
     [SerializeField] GameManager gameManager;
     [SerializeField] OptionsDots dot1, dot2;
     AudioManager audioManager;
+    [SerializeField] TextAnimatorPlayer textAnimatorPlayer;
+    public bool isTypeWriting;
 
     void Awake()
     {
-        // Flag needed to check when the Options are displayed to enable the controls for them
         isOptionDisplayed = false;
-        // Save the number of options available
         optionSize = dialogueUI.optionButtons.Count;
-        // Initialize the current index
         currentOption = 0;
-        // Initialize the array size to the number of options
         options = new TMPro.TMP_Text[optionSize];
-        // Get the TextMeshPro Text components from the option buttons in the DialogueUI 
         for (int i = 0; i < optionSize; i++)
         {
             options[i] = dialogueUI.optionButtons[i].GetComponentInChildren<TMPro.TMP_Text>();
@@ -57,7 +55,7 @@ public class DialogueControls : MonoBehaviour
         }
         else
         {
-            SkipDialogue();
+            Typewriter();
         }
     }
 
@@ -67,19 +65,7 @@ public class DialogueControls : MonoBehaviour
 
     void ChangeOptions()
     {
-        if(Input.GetAxisRaw("ControllerHorizontal") != 0)
-        {
-            if(isAxisInUseController == false)
-            {
-                ChangeOption();
-                isAxisInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerHorizontal") == 0)
-        {
-            isAxisInUseController = false;
-        }  
-
+        #region PC Input
         if(Input.GetAxisRaw("Horizontal") != 0)
         {
             if(isAxisInUse == false)
@@ -92,7 +78,24 @@ public class DialogueControls : MonoBehaviour
         {
             isAxisInUse = false;
         }
+        #endregion
+        
+        #region Controller Input 1
+        if(Input.GetAxisRaw("ControllerHorizontal") != 0)
+        {
+            if(isAxisInUseController == false)
+            {
+                ChangeOption();
+                isAxisInUseController = true;
+            }
+        }
+        if(Input.GetAxisRaw("ControllerHorizontal") == 0)
+        {
+            isAxisInUseController = false;
+        } 
+        #endregion
 
+        #region Controller Input 2
         if(Input.GetAxisRaw("DpadX") != 0)
         {
             if(isAxisInUseController2 == false)
@@ -104,31 +107,59 @@ public class DialogueControls : MonoBehaviour
         if(Input.GetAxisRaw("DpadX") == 0)
         {
             isAxisInUseController2 = false;
-        }    
+        }
+        #endregion  
     }
 
     void ChangeOption()
     {
+        TypewriterStart();
         currentOption = (currentOption + 1) % optionSize;
-        dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[currentOption].text);
+        dialogue.SetText(options[currentOption].text);
         audioManager.Play("switch");
     }
 
-    void SkipDialogue()
+    void Typewriter()
     {
-        if (Input.GetButtonDown("Interact"))
+        if(Input.GetButtonDown("Interact"))
         {
-            dialogueUI.MarkLineComplete();
+            if(isTypeWriting == true)
+            {
+                textAnimatorPlayer.SkipTypewriter();
+                isTypeWriting = false;
+            }
+            else if(isTypeWriting == false)
+            {
+                dialogueUI.MarkLineComplete();
+            }
         }
+    }
+
+    public void TypewriterStart()
+    {
+        isTypeWriting = true;
+    }
+    
+    public void TypewriterDone()
+    {
+        isTypeWriting = false;
     }
 
     void SelectOption()
     {
-        if (Input.GetButtonDown("Interact"))
+        if(Input.GetButtonDown("Interact"))
         {
-            dialogueUI.SelectOption(currentOption);
-            ResetCurrentOption();
-            audioManager.Play("confirm");
+            if(isTypeWriting == false)
+            {
+                dialogueUI.SelectOption(currentOption);
+                ResetCurrentOption();
+                audioManager.Play("confirm");
+            }
+            else if(isTypeWriting == true)
+            {
+                textAnimatorPlayer.SkipTypewriter();
+                isTypeWriting = false;
+            }
         }
     }
 
@@ -140,7 +171,7 @@ public class DialogueControls : MonoBehaviour
 
     public void SetStartingOption()
     {
-        dialogue.SetText("<cspace=" + gameManager.optionsTextSpacing + ">" + options[0].text);
+        dialogue.SetText(options[0].text);
         dialogue.color = new Color32(255 , 255, 255, 255); // Tu mozem zmenit farbu options textu
         audioManager.Play("switch");
     }

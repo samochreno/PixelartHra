@@ -1,5 +1,5 @@
 title: NPC2.Start
-tags: 
+tags: <color="red">
 colorID: 0
 position: 354,-510
 ---
@@ -7,9 +7,13 @@ position: 354,-510
 <<setsprite DialogueFace neutral>>
 <<textspeed GameManager 0.1>>
 <<textspacing GameManager 0.5>>
-Cau jak sa mas
+<<set $visitedNPC2 to "true">>
+<<tempsave VariableStorage visitedNPC2_true>>
+Cau jak sa <color="red"><font="HpRed">mas
 [[ Dobre |NPC2.Dobre]]
+<<saveandload NPC2 Dobre>>
 [[ Zle |NPC2.Zle]]
+<<saveandload NPC2 Zle>>
 ===
 title: NPC2.Dobre
 tags: 
@@ -69,14 +73,17 @@ Zas si tu?
 title: NPC2.Estekolko
 tags: 
 colorID: 0
-position: 344,172
+position: 344,171
 ---
 <<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
 <<textspeed GameManager 0.1>>
 <<textspacing GameManager 0.5>>
 Este kolko krat prides?
+Od teraz sa volas Jebo.
 <<saveandload NPC2 Estekolko>>
-<<textspeed GameManager 0.03>>
+<<textspeed GameManager 0.03>> 
 <<textspacing GameManager 0.25>>
+<<set $playerName to "Jebo">> 
+<<tempsave VariableStorage playerName_Jebo>>
 ===

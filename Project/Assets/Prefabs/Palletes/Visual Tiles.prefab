@@ -361,6 +361,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 10, y: -1, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 16
+      m_TileSpriteIndex: 0
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 2, y: 0, z: 0}
     second:
       serializedVersion: 2
@@ -485,8 +495,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 34e046e3d5c193148ade46d0536dcd0b, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 6ceb25f2e60a55e40b7009970d3da798, type: 2}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 453d68dfb1845724eac25b22be868b60, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 62c416250dd4de34eac8fa82b01983a8, type: 2}
   - m_RefCount: 1
@@ -538,8 +548,8 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: d69f25527dd23424e8c96b5dd5c8676f, type: 2}
   m_TileSpriteArray:
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 21300000, guid: 0dcacf9e083062b48ab7738e81cf60bc, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -5419655734191618255, guid: 2017a1b883e033c499ea8c36c820fc96,
       type: 3}
@@ -664,7 +674,7 @@ Tilemap:
     m_Data: {fileID: 8458925382957801079, guid: 2017a1b883e033c499ea8c36c820fc96,
       type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 41
+  - m_RefCount: 42
     m_Data:
       e00: 1
       e01: 0
@@ -683,7 +693,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 41
+  - m_RefCount: 42
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 0
     m_Data: {r: 5.223778e-18, g: 5.223778e-18, b: 5.223778e-18, a: 5.223778e-18}
@@ -804,7 +814,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &5022989762315565503
+--- !u!114 &8208633261306571099
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

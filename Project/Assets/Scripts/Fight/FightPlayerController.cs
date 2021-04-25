@@ -4,110 +4,72 @@ using UnityEngine.UI;
 
 public class FightPlayerController : MonoBehaviour
 {
-	[SerializeField] float JumpForce = 400f;
-	float MovementSmoothing = 0f;
-	[SerializeField] bool AirControl = false;
-	[SerializeField] Collider2D CrouchDisableCollider;
-	public bool Grounded;
-	Rigidbody2D Rigidbody2D;
+	[SerializeField] float jumpForce = 400f;
+	[SerializeField] bool airControl = false;
+	[SerializeField] Collider2D crouchDisableCollider;
+	public bool grounded;
+	Rigidbody2D body;
 	bool FacingRight = true;
-	Vector3 velocity = Vector3.zero;
 	[SerializeField] Animator anim;
 	[SerializeField] FightPlayerMovement fightPlayerMovement;
-	[SerializeField] Transform groundCheck;
 	[SerializeField] BoxCollider2D bodyHitbox;
+	public bool wall;
 
 	void Awake()
 	{
-		Rigidbody2D = GetComponent<Rigidbody2D>();
+		body = GetComponent<Rigidbody2D>();
 	}
 
 	public void Move(float move, bool crouch, bool jump, bool swing)
 	{
-		if (Grounded || AirControl)
+		if(grounded == true || airControl == true)
 		{
-			Vector3 targetVelocity = new Vector2(move * 10f, Rigidbody2D.velocity.y);
-			Rigidbody2D.velocity = Vector3.SmoothDamp(Rigidbody2D.velocity, targetVelocity, ref velocity, MovementSmoothing);
-			if (move > 0 && !FacingRight)
+			body.velocity = new Vector2(move * 10f, body.velocity.y);
+			if(move > 0 && !FacingRight)
 			{
 				Flip();
 			}
-			else if (move < 0 && FacingRight)
+			else if(move < 0 && FacingRight)
 			{
 				Flip();
 			}
 		}
 
-		if (Grounded)
+		if(grounded == true)
 		{
-			if (crouch)
-			{
-				if (CrouchDisableCollider != null)
-					CrouchDisableCollider.enabled = false;
-					CrouchingOn();
-			} else
-			{
-				if (CrouchDisableCollider != null)
-					CrouchDisableCollider.enabled = true;
-					CrouchingOff();
-			}
-		}
-		if (Grounded && jump)
-		{
-			Grounded = false;
-			Rigidbody2D.AddForce(new Vector2(0f, JumpForce));
-		}
-	}
+			if(FacingRight == true && wall == false) anim.SetFloat("AnimSpeed", body.velocity.x);
+			else if(FacingRight == false && wall == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
+			else anim.SetFloat("AnimSpeed", 0);
 
-	public void Animate(float move, bool crouch, bool jump, bool swing)
-	{
-		if (Grounded)
-		{	
-			JumpingOff();
-			FallingOff();
+			anim.SetBool("Grounded", true);
 
-			if(swing == true)
+			if(crouch == true)
 			{
-				SwingingOn();
-				StartCoroutine(SwingOff());
-				fightPlayerMovement.StopMovement();
-				StartCoroutine(StartMovement());
-			}
-			else if(swing == false)
+				if(crouchDisableCollider != null)
+				{
+					crouchDisableCollider.enabled = false;
+				}
+			} 
+			else
 			{
-				SwingingOff();
-			}
-
-			if(move == 0)
-			{
-				MovingOff();
-			}
-			else if(move > 0 || move < 0)
-			{
-				MovingOn();
+				if (crouchDisableCollider != null)
+				{
+					crouchDisableCollider.enabled = true;
+				}
 			}
 		}
 
-		if (AirControl)
+		if(grounded == true && jump == true)
 		{
-			if(swing == true)
-			{
-				SwingingOn();
-			}
-			else if(swing == false)
-			{
-				SwingingOff();
-			}
+			grounded = false;
+			body.AddForce(new Vector2(0f, jumpForce));
+			anim.SetTrigger("Jump");
 		}
 
-		if (Grounded && jump)
+		if(grounded == false)
 		{
-			JumpingOn();
-		}
-
-		if (Grounded == false)
-		{
-			FallingOn();
+			anim.SetFloat("AnimSpeed", 0);
+			anim.SetBool("Grounded", false);
 		}
 	}
 
@@ -120,62 +82,15 @@ public class FightPlayerController : MonoBehaviour
 		transform.localScale = theScale;
 	}
 
-	void MovingOn()
-	{
-
-	}
-
-	void MovingOff()
-	{
-
-	}
-
-	void CrouchingOn()
-	{
-		fightPlayerMovement.crouching = true;
-	}
-
-	void CrouchingOff()
-	{
-
-	}
-
-	void SwingingOn()
-	{
-
-	}
-
-	void SwingingOff()
-	{
-
-	}
-
-	void JumpingOn()
-	{
-	}
-
-	void JumpingOff()
-	{
-	}
-
-	void FallingOn()
-	{
-	}
-
-	void FallingOff()
-	{
-	}
-
 	IEnumerator StartMovement()
 	{
 		yield return new WaitForSeconds(0.5f);
 		fightPlayerMovement.StartMovement();
 	}
 
-	IEnumerator SwingOff()
+	public void ResetDirection()
 	{
-		yield return new WaitForSeconds(0.1f);
-		SwingingOff();
-		fightPlayerMovement.swing = false;
+		transform.localScale = new Vector3(1, 1, 1);
+		FacingRight = true;
 	}
 }

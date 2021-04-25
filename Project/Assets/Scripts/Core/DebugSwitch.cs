@@ -8,6 +8,7 @@ public class DebugSwitch : MonoBehaviour
     [SerializeField] GameObject debugCanvas;
     GameManager gameManager;
     [SerializeField] DisableTilemaps disableTilemaps;
+    public bool doDrawConsole;
 
     void Awake()
     {
@@ -25,14 +26,30 @@ public class DebugSwitch : MonoBehaviour
         {
             debugCanvas.SetActive(true);
             disableTilemaps.TilemapsON();
-            gameObject.GetComponent<ConsoleToGUI>().enabled = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
-
-        if(debugMode == false)
+        else if(debugMode == false)
         {
             debugCanvas.SetActive(false);
             disableTilemaps.TilemapsOFF();
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            doDrawConsole = false;
+        }
+
+        if(doDrawConsole == true)
+        {
+            gameObject.GetComponent<ConsoleToGUI>().enabled = true;
+        }
+        else
+        {
             gameObject.GetComponent<ConsoleToGUI>().enabled = false;
         }
+    }
+
+    public void DrawConsole()
+    {
+        doDrawConsole = !doDrawConsole;
     }
 }

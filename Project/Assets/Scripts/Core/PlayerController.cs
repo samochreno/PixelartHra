@@ -10,22 +10,22 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     Rigidbody2D body;
     Animator animator;
     float speed, playerX, playerY, playerHorizontal, playerVertical;
-    /*[HideInInspector]*/ public Vector2 movementDirection, movement;
+    [HideInInspector] public Vector2 movementDirection, movement;
     bool SprintByDef, isMovement;
-    SaveSystem saveScript;
+    [SerializeField] SaveSystem saveScript;
     [HideInInspector] public bool isInDialogue;
-    [SerializeField] GameObject gameManagerObj;
     [SerializeField] DialogueRunner dialogueRunner;
     [SerializeField] FightPlayerMovement fightPlayerMovement;
     [SerializeField] HealthBar healthBar;
     [HideInInspector] public GameObject lastNpc;
+    [SerializeField] GameManager gameManager;
+    [SerializeField] GameObject interactObject;
 
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
-        animator = gameObject.GetComponent<Animator>();
+        animator = GetComponent<Animator>();
         SprintByDef = false;
-        saveScript = gameManagerObj.GetComponent<SaveSystem>();
         isMovement = true;
     }
     #endregion
@@ -102,13 +102,18 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         movementDirection = new Vector2(0,0);
         body.velocity = new Vector2(0,0);
         isMovement = false;
+        interactObject.SetActive(false);
     }
 
     public void StartMovement()
     {
-        movementDirection = new Vector2(0,0);
-        body.velocity = new Vector2(0,0);
-        isMovement = true;
+        if(gameManager.isInCutscene == false)
+        {
+            movementDirection = new Vector2(0,0);
+            body.velocity = new Vector2(0,0);
+            isMovement = true;
+            interactObject.SetActive(true);
+        }
     }
     #endregion
     
@@ -139,6 +144,12 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
     public void NPCStopTalkingAnimation()
     {
+        StartCoroutine(CoStopTalking());
+    }
+
+    IEnumerator CoStopTalking()
+    {
+        yield return null;
         lastNpc.GetComponent<NPCScript>().StopTalkingAnimation();
     }
 
@@ -151,18 +162,12 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         SprintByDef = true; // Player
         speed = 0f;
 
-        fightPlayerMovement.SprintByDef = true; // Fight player
-        fightPlayerMovement.runSpeed = 0;
-
         saveScript.doSprintByDefault = 1; // Save
     }
     public void SprintByDefNO()
     {
         SprintByDef = false; // Player
         speed = 0f;
-
-        fightPlayerMovement.SprintByDef = false; // Fight player
-        fightPlayerMovement.runSpeed = 0;
 
         saveScript.doSprintByDefault = 0; // Save
     }

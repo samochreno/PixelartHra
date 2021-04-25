@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
+using Febucci.UI;
 
 public class TextSize : MonoBehaviour
 {
     RectTransform text;
     [SerializeField] Transform dialogueBox;
+    TextAnimator textAnimator;
     
     void Awake()
     {

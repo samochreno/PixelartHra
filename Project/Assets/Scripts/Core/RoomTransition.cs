@@ -4,20 +4,21 @@ using UnityEngine;
 
 public class RoomTransition : MonoBehaviour // Room transition
 {
-    [SerializeField] GameObject player, panel, panel2;
-    Animator ScreenFadeIn, ScreenFadeOut, anim;
-    Rigidbody2D body;
-    PlayerController playerMovement;
-    [SerializeField] GameManager gameManagerScript;
     [Header("Transition Positions")]
     public float transX;
     public float transY;
+    [Header("Variables")]
+    [SerializeField] GameObject player; 
+    Animator anim;
+    Rigidbody2D body;
+    PlayerController playerMovement;
+    [SerializeField] GameManager gameManagerScript;
+    [SerializeField] Animator fullscreenPanel;
+    [SerializeField] Animator fullscreenPanel2;
 
 
     void Start()
     {
-        ScreenFadeIn = panel.GetComponent<Animator>();
-        ScreenFadeOut = panel2.GetComponent<Animator>();
         anim = player.GetComponent<Animator>();
         body = player.GetComponent<Rigidbody2D>();
         playerMovement = player.GetComponent<PlayerController>();
@@ -28,18 +29,19 @@ public class RoomTransition : MonoBehaviour // Room transition
         if(other.gameObject.tag == "PlayersHitbox")
         {
             StartCoroutine(SecondHalf());
-            ScreenFadeIn.SetTrigger("FadeIn");
             playerMovement.StopMovement();
             gameManagerScript.isInTransition = true;
+            fullscreenPanel.SetTrigger("fadeInTransition");
         }
     }
+    
     IEnumerator SecondHalf()
     {
         yield return new WaitForSeconds(0.5f);
-        ScreenFadeOut.SetTrigger("FadeOut");
         playerMovement.StartMovement();  
         player.transform.position = new Vector2(transX, transY);
         StartCoroutine(AfterFadeOut());
+        fullscreenPanel2.SetTrigger("fadeOutTransition");
     }
 
     IEnumerator AfterFadeOut()

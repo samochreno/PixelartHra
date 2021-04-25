@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEditor;
 
 public class QualityManager : MonoBehaviour
 {
@@ -11,7 +12,6 @@ public class QualityManager : MonoBehaviour
     {
         fpsLock = 30;
         vSyncCountLock = 0;
-
         QualitySettings.vSyncCount = vSyncCountLock;
         Application.targetFrameRate = fpsLock;
 

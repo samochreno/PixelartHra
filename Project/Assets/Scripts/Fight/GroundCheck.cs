@@ -27,30 +27,30 @@ public class GroundCheck : MonoBehaviour
 			groundCheck.offset = new Vector2(bodyHitbox.offset.x, (bodyHitbox.size.y / 2) * -1);
 		}
 
-        groundCheck.size = new Vector2(bodyHitbox.size.x - 0.035f, 0.005f);
+        groundCheck.size = new Vector2(bodyHitbox.size.x - 0.0f, 0.003f);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground" || other.gameObject.tag == "Enemy")
+        if(other.gameObject.tag == "Ground")
         {
-            fightPlayerController.Grounded = true;
+            fightPlayerController.grounded = true;
         }
     }
 
     void OnTriggerStay2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground" || other.gameObject.tag == "Enemy")
+        if(other.gameObject.tag == "Ground")
         {
-            fightPlayerController.Grounded = true;
+            fightPlayerController.grounded = true;
         }
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground" || other.gameObject.tag == "Enemy")
+        if(other.gameObject.tag == "Ground")
         {
-            fightPlayerController.Grounded = false;
+            fightPlayerController.grounded = false;
         }
     }
 }

@@ -1,15 +1,22 @@
 title: NPC.Start
 tags: 
 colorID: 0
-position: 491,99
+position: -49,-116
 ---
-<<setsprite DialogueFace neutral>>
-<<setsound GameManager typewriter2>>
-Cau, mas dlhy penis?
--> Mam
-    <<setsprite DialogueFace sad>>
-    Tiez by som chcel mat dlhy penis Sadge
--> Nemam
+<<if $visitedNPC2 == "false">>
     <<setsprite DialogueFace neutral>>
-    PagMan Sme dvaja
+    <<setsound GameManager typewriter2>>
+    Cau <font="HpYellow"><color="yellow">{$playerName}</color></font>, jak sa mas?
+    -> Zle
+        <<setsprite DialogueFace sad>>
+        Aha.
+    -> Dobre sa mam dnes dufam ze aj ty sa mas dnes dobre fakt iba netestujem dlhe odpovede
+        <<setsprite DialogueFace neutral>>
+        Sme dvaja
+<<else>>
+    <<setsprite DialogueFace neutral>>
+    <<setsound GameManager typewriter2>>
+    <font="Hp">{$playerName} nebavim sa s tebou ak si hovoril s <font="HpWhite">NPC2
+    <<npcpathstart NPC>>
+<<endif>>
 ===

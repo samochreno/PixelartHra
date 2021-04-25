@@ -25,6 +25,17 @@ public class NPCSave : MonoBehaviour
         PlayerPrefs.SetFloat(characterName + "StartPositionY", transform.position.y);
     }
 
+    void Start()
+    {
+        StartCoroutine(ResetTempSave());
+    }
+
+    IEnumerator ResetTempSave()
+    {
+        yield return null;
+        PlayerPrefs.SetString(characterName + "LoadNode", PlayerPrefs.GetString(characterName + "DialogueSave"));
+    }
+
     public void Save()
     {
         SaveDialogue();
@@ -76,6 +87,7 @@ public class NPCSave : MonoBehaviour
     void ResetDialogue()
     {
         PlayerPrefs.SetString(characterName + "DialogueSave", characterName + ".Start");
+        PlayerPrefs.SetString(characterName + "LoadNode", characterName + ".Start");
     }
     #endregion
 
