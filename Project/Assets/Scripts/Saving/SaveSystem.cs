@@ -7,6 +7,7 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 {
     [SerializeField] GameObject player, characters, dialogueZones;
     [SerializeField] CustomVariableStorage variableStorage;
+    [SerializeField] ActivatorStorage activatorStorage;
     [HideInInspector] public int doSprintByDefault, timesPlayed;
     PlayerController playerScript;
     GameManager gameManager;
@@ -15,13 +16,14 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     {
         timesPlayed = PlayerPrefs.GetInt("TimesPlayed") + 1;
         playerScript = player.GetComponent<PlayerController>();
-        gameManager = gameObject.GetComponent<GameManager>();
+        gameManager = GetComponent<GameManager>();
     }
 
     [YarnCommand("save")]
     public void Save() // Saving
     {
         PlayerPrefs.SetInt("TimesPlayed", timesPlayed);
+        PlayerPrefs.SetInt("Reset", 0);
 
         // Options
         PlayerPrefs.SetInt("SprintByDefault", doSprintByDefault); // Sprint by default
@@ -41,6 +43,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         }
 
         variableStorage.Save();
+
+        activatorStorage.Save();
     }
 
     public void Load() // Loading 
@@ -63,6 +67,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         }
 
         variableStorage.Load();
+
+        activatorStorage.Load();
     }
 
     public void Reset() // Po resete musi vzdy nasledovat Load();
@@ -85,6 +91,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         }
 
         variableStorage.Reset();
+
+        activatorStorage.Reset();
         
         StartCoroutine(CoReset());
     }

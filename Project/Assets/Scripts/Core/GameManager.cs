@@ -4,6 +4,8 @@ using UnityEngine;
 using Yarn.Unity;
 using UnityEngine.UI;
 using Febucci.UI;
+using Febucci.UI.Core;
+using Cinemachine;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,7 +14,6 @@ public class GameManager : MonoBehaviour
     public float defaultTextSpeed = 0.03f;
     public string defaultTextSpacing = "0.25";
     [SerializeField] PlayerController playerMovement;
-    [SerializeField] FightPlayerMovement fightPlayerMovement;
     [SerializeField] FightPlayerController fightPlayerController;
     [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
     [SerializeField] bool isInFight;
@@ -28,16 +29,22 @@ public class GameManager : MonoBehaviour
     [SerializeField] SpriteRenderer playerFace, enemyFace;
     [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] TextAnimator dialogueTextAnimator;
+    [SerializeField] Animator fightTransition;
+    DebugSwitch debugSwitch;
+    public CinemachineVirtualCamera currentCam;
+    float shakeTimer;
 
     void Awake()
     {
+        TAnimBuilder.InitializeGlobalDatabase();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         reset = GameObject.FindWithTag("Reset");
-        saveScript = gameObject.GetComponent<SaveSystem>();
+        saveScript = GetComponent<SaveSystem>();
         fightPlayersHitbox.SetActive(false);
         HPBarsAndFacesOff();
         dialogueTextAnimator.textSpacing = defaultTextSpacing;
+        debugSwitch = GetComponent<DebugSwitch>();
     }
 
     void Start()
@@ -51,8 +58,12 @@ public class GameManager : MonoBehaviour
         else if(PlayerPrefs.GetInt("Reset") == 1)
         {
             saveScript.Reset();
-            PlayerPrefs.SetInt("Reset", 0);
         }
+    }
+
+    void Update()
+    {
+        CamShake();
     }
     #endregion
     
@@ -63,18 +74,15 @@ public class GameManager : MonoBehaviour
         // If player is in: Dialogue, Transition, Fight, Cutscene? -> The fight wont start
         if(playerMovement.isInDialogue == false && isInTransition == false && isInFight == false && isInCutscene == false)
         {
-            StartCoroutine(FightCo1());
-            fullscreenPanel.SetTrigger("fadeFightStart");
+            fightTransition.SetTrigger("Transition");
             playerMovement.StopMovement(); // Stop player's movement
             isInFight = true;
         }
     }
 
-    IEnumerator FightCo1()
+    public void FightCo1()
     {
-        yield return new WaitForSeconds(1f);
-
-        fightPlayerMovement.gameObject.transform.position = new Vector2(fightPlayerSpawnPos, 47.51543f);
+        fightPlayerController.gameObject.transform.position = new Vector2(fightPlayerSpawnPos, 47.51543f);
 
         playersHitbox.SetActive(false); // Turning on / off hitboxes for camera swap
         fightPlayersHitbox.SetActive(true);
@@ -83,16 +91,7 @@ public class GameManager : MonoBehaviour
         fightPlayerController.ResetDirection();
 
         fightManager.SpawnEnemy(publicEnemyID);
-
-        StartCoroutine(FightCo2());
-    }
-
-    IEnumerator FightCo2()
-    {
-        yield return new WaitForSeconds(0.5f);
-
-        countdown.SetTrigger("Countdown");
-        countdownPanel.SetTrigger("Countdown");
+        fightPlayerController.ResetEnemyHealthBar();
     }
 
     public void FightEnd()
@@ -102,7 +101,7 @@ public class GameManager : MonoBehaviour
             isInFight = false;
 
             playerMovement.StartMovement(); // Start player's movement
-            fightPlayerMovement.StopMovement(); // Stop fight player's movement
+            fightPlayerController.StopMovement(); // Stop fight player's movement
 
             playersHitbox.SetActive(true); // Turning on / off hitboxes for camera swap
             fightPlayersHitbox.SetActive(false);
@@ -144,7 +143,7 @@ public class GameManager : MonoBehaviour
         dialogueAnimatorPlayer.waitLong = (float.Parse(textSpeedInput) * 2f);
     }
 
-    public void ResetTextSpeed(string textSpeedInput)
+    public void ResetTextSpeed()
     {
         dialogueAnimatorPlayer.waitForNormalChars = (defaultTextSpeed);
         dialogueAnimatorPlayer.waitMiddle = (defaultTextSpeed * 1.5f);
@@ -155,6 +154,33 @@ public class GameManager : MonoBehaviour
     public void TextSpacing(string textSpacingInput)
     {
         dialogueTextAnimator.textSpacing = textSpacingInput;
+    }
+
+    public void ResetTextSpacing()
+    {
+        dialogueTextAnimator.textSpacing = defaultTextSpacing;
+    }
+    #endregion
+
+    #region Camera Shake
+    public void ShakeCamera(float intensity, float time)
+    {
+        CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+        cinemachineBasicMultiChannelPerlin.m_AmplitudeGain = intensity;
+        shakeTimer = time;
+    }
+
+    void CamShake()
+    {
+        if(shakeTimer > 0)
+        {
+            shakeTimer -= Time.deltaTime;
+            if(shakeTimer <= 0f)
+            {
+                CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+                cinemachineBasicMultiChannelPerlin.m_AmplitudeGain = 0f;
+            }
+        }
     }
     #endregion
 }

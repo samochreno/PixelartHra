@@ -31,15 +31,8 @@ public class QuitButton : MonoBehaviour
                 ButtonHeld();
             }
         }
-            // Odtialto az po koniec funkcie je to iba UI na quitting animaciu.
-         if (Input.GetButtonDown("Quit"))
-            {
-                quitting.SetTrigger("Holding");
-            }
-        if (Input.GetButtonUp("Quit"))
-            {
-                quitting.SetTrigger("Release");
-            }
+
+        quitting.SetBool("Holding", Input.GetButton("Quit"));
     }
     void ButtonHeld()
     {

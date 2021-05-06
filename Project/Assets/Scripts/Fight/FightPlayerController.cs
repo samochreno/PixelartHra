@@ -4,43 +4,68 @@ using UnityEngine.UI;
 
 public class FightPlayerController : MonoBehaviour
 {
-	[SerializeField] float jumpForce = 400f;
-	[SerializeField] bool airControl = false;
+	public int damage = 1;
+	[SerializeField] GameManager gameManager;
+	[SerializeField] float shakeIntensity = 1f, shakeTime = 0.05f, hitFlashDuration = 0.075f;
+	[SerializeField] AudioManager audioManager;
+	[SerializeField] float jumpForce;
+	[SerializeField] bool airControl;
 	[SerializeField] Collider2D crouchDisableCollider;
-	public bool grounded;
+	public bool grounded, wall;
 	Rigidbody2D body;
-	bool FacingRight = true;
-	[SerializeField] Animator anim;
-	[SerializeField] FightPlayerMovement fightPlayerMovement;
+	[SerializeField] bool FacingRight = true, jump, crouch, isMovement, leftPunch, rightPunch, crouching, punchInProgress;
+	[SerializeField] public Animator anim;
 	[SerializeField] BoxCollider2D bodyHitbox;
-	public bool wall;
+	float horizontalMove, move;
+	[SerializeField] float runSpeed = 11f;
+	[SerializeField] Transform attackPoint;
+	[SerializeField] float attackRange = 0.5f;
+	[SerializeField] LayerMask enemyLayers;
+	[SerializeField] HealthBar enemyHealthBar;
 
 	void Awake()
 	{
 		body = GetComponent<Rigidbody2D>();
 	}
 
-	public void Move(float move, bool crouch, bool jump, bool swing)
+	void Update() 
+	{
+		if(isMovement == true)
+		{
+			if(crouch == false)horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
+			else horizontalMove = 0f;
+		}
+	}
+
+	void FixedUpdate()
+	{
+		if(isMovement == true)
+		{
+			crouch = Input.GetButton("Crouch");
+			jump = Input.GetButton("Jump");
+			leftPunch = Input.GetKey(KeyCode.J);
+			rightPunch = Input.GetKey(KeyCode.K);
+			move = horizontalMove * Time.fixedDeltaTime;
+		}
+		Move();
+	}
+
+	public void Move()
 	{
 		if(grounded == true || airControl == true)
-		{
-			body.velocity = new Vector2(move * 10f, body.velocity.y);
-			if(move > 0 && !FacingRight)
-			{
-				Flip();
-			}
-			else if(move < 0 && FacingRight)
-			{
-				Flip();
-			}
-		}
-
-		if(grounded == true)
 		{
 			if(FacingRight == true && wall == false) anim.SetFloat("AnimSpeed", body.velocity.x);
 			else if(FacingRight == false && wall == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
 			else anim.SetFloat("AnimSpeed", 0);
 
+			body.velocity = new Vector2(move * 10f, body.velocity.y);
+
+			if(move > 0 && !FacingRight) Flip();
+			else if(move < 0 && FacingRight) Flip();
+		}
+
+		if(grounded == true)
+		{
 			anim.SetBool("Grounded", true);
 
 			if(crouch == true)
@@ -48,6 +73,8 @@ public class FightPlayerController : MonoBehaviour
 				if(crouchDisableCollider != null)
 				{
 					crouchDisableCollider.enabled = false;
+					crouching = true;
+					anim.SetBool("Crouching", true);
 				}
 			} 
 			else
@@ -55,6 +82,8 @@ public class FightPlayerController : MonoBehaviour
 				if (crouchDisableCollider != null)
 				{
 					crouchDisableCollider.enabled = true;
+					crouching = false;
+					anim.SetBool("Crouching", false);
 				}
 			}
 		}
@@ -68,8 +97,17 @@ public class FightPlayerController : MonoBehaviour
 
 		if(grounded == false)
 		{
-			anim.SetFloat("AnimSpeed", 0);
 			anim.SetBool("Grounded", false);
+		}
+		
+		if(grounded == true)
+		{
+			if(crouching == false && punchInProgress == false)
+			{
+				if(leftPunch == true) LPunch();
+
+				if(rightPunch == true) RPunch();
+			}
 		}
 	}
 
@@ -82,15 +120,86 @@ public class FightPlayerController : MonoBehaviour
 		transform.localScale = theScale;
 	}
 
-	IEnumerator StartMovement()
-	{
-		yield return new WaitForSeconds(0.5f);
-		fightPlayerMovement.StartMovement();
-	}
-
 	public void ResetDirection()
 	{
 		transform.localScale = new Vector3(1, 1, 1);
 		FacingRight = true;
 	}
+
+	public void StartMovement()
+	{
+		isMovement = true;
+		isMovement = true;
+	}
+	
+	public void StopMovement()
+	{
+		isMovement = false;
+		jump = false;
+		crouch = false;
+		horizontalMove = 0f;
+		move = 0f;
+		leftPunch = false;
+		rightPunch = false;
+	}
+
+	#region Punches
+	void LPunch()
+	{
+		StartCoroutine(CoLPunch());
+		StopMovement();
+		punchInProgress = true;
+		anim.SetTrigger("LPunch");
+		StartCoroutine(CoAttack());
+	}
+
+	IEnumerator CoLPunch()
+	{
+		yield return new WaitForSeconds(0.25f);
+		punchInProgress = false;
+		StartMovement();
+	}
+
+	void RPunch()
+	{
+		StartCoroutine(CoRPunch());
+		StopMovement();
+		punchInProgress = true;
+		anim.SetTrigger("RPunch");
+		StartCoroutine(CoAttack());
+	}
+
+	IEnumerator CoRPunch()
+	{
+		yield return new WaitForSeconds(0.25f);
+		punchInProgress = false;
+		StartMovement();
+	}
+
+	IEnumerator CoAttack()
+	{
+		yield return new WaitForSeconds(0.1f);
+		Attack();
+	}
+
+	void Attack()
+	{
+		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers);
+
+		foreach(Collider2D enemy in hitEnemies)
+		{
+			enemy.gameObject.GetComponent<Enemy>().TakeDamage(gameManager, damage, shakeIntensity, shakeTime, hitFlashDuration,enemyHealthBar, audioManager);
+		}
+	}
+
+	public void ResetEnemyHealthBar()
+	{
+		enemyHealthBar.SetHealth(1, 1);
+	}
+
+	void OnDrawGizmosSelected()
+	{
+		Gizmos.DrawWireSphere(attackPoint.position, attackRange);
+	}
+	#endregion
 }

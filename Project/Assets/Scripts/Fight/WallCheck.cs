@@ -11,7 +11,6 @@ public class WallCheck : MonoBehaviour
         if(other.gameObject.tag == "Wall")
         {
             fightPlayerController.wall = true;
-            print("true");
         }
     }
 
@@ -20,7 +19,6 @@ public class WallCheck : MonoBehaviour
         if(other.gameObject.tag == "Wall")
         {
             fightPlayerController.wall = false;
-            print("false");
         }
     }
 }

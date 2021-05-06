@@ -6,7 +6,7 @@ using Yarn.Unity;
 public class NPCScript : MonoBehaviour
 {
     [SerializeField] PlayerController playerMovement; 
-    [SerializeField] bool playerInRange;
+    bool playerInRange;
     
     [Header("Character info")]
     public string characterName = "";
@@ -121,12 +121,20 @@ public class NPCScript : MonoBehaviour
         if(Input.GetButtonDown("Interact"))
         {
             // Check if player is in range and not already in dialogue
-            if(playerInRange && !playerMovement.isInDialogue)
+            if(playerInRange)
             {
-                playerMovement.isInDialogue = true;
-                dialogueRunner.StartDialogue(target.talkToNode);
-                playerMovement.lastNpc = gameObject;
+                StartDialogue();
             }
+        }
+    }
+
+    public void StartDialogue()
+    {
+        if(!playerMovement.isInDialogue)
+        {
+            playerMovement.isInDialogue = true;
+            dialogueRunner.StartDialogue(target.talkToNode);
+            playerMovement.lastNpc = gameObject;
         }
     }
 

@@ -15,11 +15,12 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     [SerializeField] SaveSystem saveScript;
     [HideInInspector] public bool isInDialogue;
     [SerializeField] DialogueRunner dialogueRunner;
-    [SerializeField] FightPlayerMovement fightPlayerMovement;
     [SerializeField] HealthBar healthBar;
     [HideInInspector] public GameObject lastNpc;
     [SerializeField] GameManager gameManager;
     [SerializeField] GameObject interactObject;
+    public Vector2 keyboardRoomPosition;
+    public Vector2 startingPosition;
 
     void Awake()
     {
@@ -198,8 +199,8 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
     public void Reset()
     {
-        PlayerPrefs.SetFloat("playerX", 6); // Position
-        PlayerPrefs.SetFloat("playerY", 4);
+        PlayerPrefs.SetFloat("playerX", keyboardRoomPosition.x); // Position
+        PlayerPrefs.SetFloat("playerY", keyboardRoomPosition.y);
 
         PlayerPrefs.SetFloat("playerHorizontal", 0); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", 0);
@@ -212,12 +213,12 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     #region Fight
     void RefreshHpBar()
     {
-        healthBar.SetHealth(HP);
-        healthBar.SetMaxHealth(maxHP);
+        healthBar.SetHealth(maxHP, HP);
+
     }
     public void TakeDamage(int damage)
     {
-        HP = HP - damage;
+        HP -= damage;
         RefreshHpBar();
     }
     #endregion

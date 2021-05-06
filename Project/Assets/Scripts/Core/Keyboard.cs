@@ -9,7 +9,6 @@ public class Keyboard : MonoBehaviour
     public class Letter
     {
         public string letter;
-        public int iD;
         public string letterLeft, letterRight, letterUp, letterDown;
         public TMPro.TextMeshPro text;
     }
@@ -21,13 +20,14 @@ public class Keyboard : MonoBehaviour
     [SerializeField] int maxLenght;
     public string text;
     [SerializeField] TMP_FontAsset HardpixelUnderlayWhite, HardpixelUnderlayYellow;
+    [SerializeField] OnKeyboardRoom onKeyboardRoom;
     bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
-    [SerializeField] Letter currentLetter;
+    Letter currentLetter;
     public Letter[] letters;
 
     void Awake()
     {
-        currentLetter = letters[0];
+        ResetText();
     }
 
     void Update()
@@ -271,8 +271,8 @@ public class Keyboard : MonoBehaviour
         if(text.Length > 0)
         {
             audioManager.Play("confirm");
-            variableStorage.SetValue("$playerName", text);
             variableStorage.TempSave("playerName_" + text);
+            onKeyboardRoom.Exit();
         }
     }
 
@@ -288,5 +288,11 @@ public class Keyboard : MonoBehaviour
     void RefreshText()
     {
         visibleText.text = textBeforeName + text;
+    }
+
+    public void ResetText()
+    {
+        text = "";
+        currentLetter = letters[0];
     }
 }

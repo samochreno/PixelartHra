@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Yarn.Unity;
 
-public class CustomVariableStorage : VariableStorageBehaviour
+public class CustomVariableStorage : VariableStorageBehaviour // Event manager -> if(defaultVariables[int].currentValue == ...)
 {
     #region Variable storage
 
@@ -12,7 +12,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
 	{
 		public string name;
 		public string defaultValue;
-        [HideInInspector] public string currentValue;
+        public string currentValue;
 	}
 
     Dictionary<string, Yarn.Value> variables = new Dictionary<string, Yarn.Value>();
@@ -35,7 +35,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
 		}
 	}
 
-    public override void SetValue(string variableName, Yarn.Value value) // Callnut po tomto aj TempSave inak to nebude fungovat
+    public override void SetValue(string variableName, Yarn.Value value)
     {
         variables[variableName] = new Yarn.Value(value);
     }
@@ -59,7 +59,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
     public void TempSave(string nameValueString)
     {
         string[] nameValueStrings = nameValueString.Split(char.Parse("_"));
-
+        SetValue("$" + nameValueStrings[0], nameValueStrings[1]);
         foreach(DefaultVariable variable in defaultVariables)
         {
             if(variable.name == nameValueStrings[0])

@@ -20,3 +20,4 @@ MonoBehaviour:
   gold: 2
   spawnX: 2.5
   spawnY: -2.436363
+  hitFlashDuration: 0.1

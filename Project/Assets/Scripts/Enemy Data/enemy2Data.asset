@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: enemy2Data
   m_EditorClassIdentifier: 
   enemyName: Enemy 2
-  HP: 15
-  maxHP: 15
+  HP: 100
+  maxHP: 100
   damage: 3
   xp: 4
   gold: 4

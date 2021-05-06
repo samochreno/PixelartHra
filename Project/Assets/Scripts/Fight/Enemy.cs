@@ -6,13 +6,14 @@ public class Enemy : MonoBehaviour
 {
     public EnemyData enemyData;
     [HideInInspector] public string enemyName;
-    [HideInInspector] public int HP;
-    [HideInInspector] public int maxHP;
+    /*[HideInInspector]*/ public int HP;
+    /*[HideInInspector]*/ public int maxHP;
     [HideInInspector] public int damage;
     [HideInInspector] public int xp;
     [HideInInspector] public int gold;
     [HideInInspector] public float spawnX;
     [HideInInspector] public float spawnY;
+    SimpleFlash flashEffect;
 
     void Awake()
     {
@@ -24,19 +25,32 @@ public class Enemy : MonoBehaviour
         gold = enemyData.gold;
         spawnX = enemyData.spawnX;
         spawnY = enemyData.spawnY;
+
+        flashEffect = GetComponent<SimpleFlash>();
     }
 
-    void Update()
+    public void TakeDamage(GameManager gameManager, int damageToTake, float shakeIntensity, float shakeTime, float hitFlashDuration,HealthBar healthBar, AudioManager audioManager)
     {
+        HP -= damageToTake;
+
         if(HP <= 0)
         {
-            Destroy(gameObject);
+            Die();
         }
+
+        flashEffect.duration = hitFlashDuration;
+        flashEffect.Flash();
+        gameManager.ShakeCamera(shakeIntensity, shakeTime);
+
+        healthBar.SetHealth(maxHP, HP);
+
+        audioManager.Play("hitEnemy");
     }
 
-    public void TakeDamage(int damage)
+    void Die()
     {
-        HP -= damage;
-        Debug.Log("Damage taken");
+        // Die animation
+
+        Destroy(gameObject);
     }
 }

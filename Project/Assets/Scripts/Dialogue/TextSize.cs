@@ -40,10 +40,4 @@ public class TextSize : MonoBehaviour
         text.position = new Vector2(dialogueBox.position.x + 1.45f, dialogueBox.position.y);
         text.sizeDelta = new Vector2(17.1f, 5f);
     }
-
-    public void OptionsStartSize()
-    {
-        text.position = new Vector2(dialogueBox.position.x + 0.5f, dialogueBox.position.y);
-        text.sizeDelta = new Vector2(19f, 5f);
-    }
 }

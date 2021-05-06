@@ -5,15 +5,11 @@ using UnityEditor;
 
 public class QualityManager : MonoBehaviour
 {
-    int fpsLock, vSyncCountLock;
     [SerializeField] Vector2Int[] resolutions;
 
     void Awake()
     {
-        fpsLock = 30;
-        vSyncCountLock = 0;
-        QualitySettings.vSyncCount = vSyncCountLock;
-        Application.targetFrameRate = fpsLock;
+        RefreshFPS();
 
         if(PlayerPrefs.GetInt("Fullscreen") == 0)
         {
@@ -28,8 +24,7 @@ public class QualityManager : MonoBehaviour
     void Update()
     {
         FullscreenToggle();
-        if(Application.targetFrameRate != fpsLock) Application.targetFrameRate = fpsLock;
-        if(QualitySettings.vSyncCount != vSyncCountLock) QualitySettings.vSyncCount = vSyncCountLock;
+        RefreshFPS();
     }
 
     void FullscreenToggle()
@@ -50,8 +45,6 @@ public class QualityManager : MonoBehaviour
     void FullscreenYES()
     {
         PlayerPrefs.SetInt("Fullscreen", 1);
-        QualitySettings.vSyncCount = vSyncCountLock;
-        Application.targetFrameRate = fpsLock;
 
         foreach(Vector2Int res in resolutions)
         {
@@ -66,13 +59,37 @@ public class QualityManager : MonoBehaviour
         {
             Screen.SetResolution(resolutions[7].x, resolutions[7].y, true);
         }
+
+        RefreshFPS();
     }
     void FullscreenNO()
     {
         PlayerPrefs.SetInt("Fullscreen", 0);
-        QualitySettings.vSyncCount = vSyncCountLock;
-        Application.targetFrameRate = fpsLock;
-
         Screen.SetResolution(576, 432, false);
+        RefreshFPS();
+    }
+
+    void RefreshFPS()
+    {
+        if(Screen.currentResolution.refreshRate == 30)
+        {
+            QualitySettings.vSyncCount = 1;
+            Application.targetFrameRate = 0;
+        }
+        else if(Screen.currentResolution.refreshRate == 60)
+        {
+            QualitySettings.vSyncCount = 2;
+            Application.targetFrameRate = 0;
+        }
+        else if(Screen.currentResolution.refreshRate == 120)
+        {
+            QualitySettings.vSyncCount = 4;
+            Application.targetFrameRate = 0;
+        }
+        else
+        {
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 30;
+        }
     }
 }

@@ -7,7 +7,6 @@ position: 354,-510
 <<setsprite DialogueFace neutral>>
 <<textspeed GameManager 0.1>>
 <<textspacing GameManager 0.5>>
-<<set $visitedNPC2 to "true">>
 <<tempsave VariableStorage visitedNPC2_true>>
 Cau jak sa <color="red"><font="HpRed">mas
 [[ Dobre |NPC2.Dobre]]
@@ -84,6 +83,5 @@ Od teraz sa volas Jebo.
 <<saveandload NPC2 Estekolko>>
 <<textspeed GameManager 0.03>> 
 <<textspacing GameManager 0.25>>
-<<set $playerName to "Jebo">> 
 <<tempsave VariableStorage playerName_Jebo>>
 ===

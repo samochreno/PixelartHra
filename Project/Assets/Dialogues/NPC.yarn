@@ -1,12 +1,12 @@
 title: NPC.Start
 tags: 
 colorID: 0
-position: -49,-116
+position: -80,-120
 ---
 <<if $visitedNPC2 == "false">>
     <<setsprite DialogueFace neutral>>
     <<setsound GameManager typewriter2>>
-    Cau <font="HpYellow"><color="yellow">{$playerName}</color></font>, jak sa mas?
+    Cau <rainb><font=hp>{$playerName}</rainb></font>, jak sa mas?
     -> Zle
         <<setsprite DialogueFace sad>>
         Aha.
@@ -19,4 +19,24 @@ position: -49,-116
     <font="Hp">{$playerName} nebavim sa s tebou ak si hovoril s <font="HpWhite">NPC2
     <<npcpathstart NPC>>
 <<endif>>
+===
+title: NPC.ActivatorNode
+tags: 
+colorID: 0
+position: -80,120
+---
+<<setsprite DialogueFace neutral>>
+<<setsound GameManager typewriter2>>
+PagMan event😂
+<<saveandload NPC DobryEvent>>
+===
+title: NPC.DobryEvent
+tags: 
+colorID: 0
+position: -80,360
+---
+<<setsprite DialogueFace neutral>>
+<<setsound GameManager typewriter2>>
+Dobry event cooo
+<<saveandload NPC Start>>
 ===
