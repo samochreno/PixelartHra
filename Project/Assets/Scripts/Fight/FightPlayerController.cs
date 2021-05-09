@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class FightPlayerController : MonoBehaviour
 {
 	public int damage = 1;
+	[SerializeField] float multipleOf;
 	[SerializeField] GameManager gameManager;
 	[SerializeField] float shakeIntensity = 1f, shakeTime = 0.05f, hitFlashDuration = 0.075f;
 	[SerializeField] AudioManager audioManager;
@@ -22,6 +23,7 @@ public class FightPlayerController : MonoBehaviour
 	[SerializeField] float attackRange = 0.5f;
 	[SerializeField] LayerMask enemyLayers;
 	[SerializeField] HealthBar enemyHealthBar;
+	float newPosX, newPosY;
 
 	void Awake()
 	{
@@ -35,6 +37,8 @@ public class FightPlayerController : MonoBehaviour
 			if(crouch == false)horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
 			else horizontalMove = 0f;
 		}
+
+		PixelSnap();
 	}
 
 	void FixedUpdate()
@@ -47,8 +51,19 @@ public class FightPlayerController : MonoBehaviour
 			rightPunch = Input.GetKey(KeyCode.K);
 			move = horizontalMove * Time.fixedDeltaTime;
 		}
+
 		Move();
+
+		PixelSnap();
 	}
+
+    void PixelSnap() // multipleOf = 1 / PPU
+    {
+        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
+        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
+
+        transform.position = (new Vector2(newPosX, newPosY));
+    }
 
 	public void Move()
 	{

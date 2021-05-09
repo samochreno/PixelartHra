@@ -12,9 +12,8 @@ public class DialogueControls : MonoBehaviour
     int currentOption;
     bool isOptionDisplayed;
     [SerializeField] GameManager gameManager;
-    [SerializeField] OptionsDots dot1, dot2;
     AudioManager audioManager;
-    [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer, choiceAnimatorPlayer1, choiceAnimatorPlayer2;
+    [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] TMP_FontAsset HPWhite, HPYellow;
     bool isAxisInUseController, isAxisInUse, isAxisInUseController2;
     bool DialogueIsTyping;
@@ -22,9 +21,6 @@ public class DialogueControls : MonoBehaviour
 
     void Awake()
     {
-        dot1.gameObject.SetActive(false);
-        dot2.gameObject.SetActive(false);
-
         isOptionDisplayed = false;
         optionSize = dialogueUI.optionButtons.Count;
         currentOption = 0;
@@ -43,6 +39,7 @@ public class DialogueControls : MonoBehaviour
             if(isOptionDisplayed)
             {
                 SelectCurrentOption();
+
             }
             else
             {
@@ -143,8 +140,8 @@ public class DialogueControls : MonoBehaviour
     {
         dialogue.text = "";
         Choice1();
-        choiceText1.SetText("<cspace=" + gameManager.defaultTextSpacing + ">" + option1.text);
-        choiceText2.SetText("<cspace=" + gameManager.defaultTextSpacing + ">" + option2.text);
+        choiceText1.SetText("<cspace=" + Global.defaultTextSpacing + ">" + option1.text);
+        choiceText2.SetText("<cspace=" + Global.defaultTextSpacing + ">" + option2.text);
         audioManager.Play("switch");
     }
 
@@ -155,20 +152,16 @@ public class DialogueControls : MonoBehaviour
 
     void Choice1()
     {
-        dot1.SpriteSelected();
         choiceText1.font = HPYellow;
         choiceText1.color = Color.yellow;
-        dot2.SpriteNotSelected();
         choiceText2.font = HPWhite;
         choiceText2.color = Color.white;
     }
 
     void Choice2()
     {
-        dot2.SpriteSelected();
         choiceText1.font = HPWhite;
         choiceText1.color = Color.white;
-        dot1.SpriteNotSelected();
         choiceText2.font = HPYellow;
         choiceText2.color = Color.yellow;
     }
@@ -189,6 +182,7 @@ public class DialogueControls : MonoBehaviour
     {
         DialogueIsTyping = true;
     }
+
     public void DialogueIsTypingFalse()
     {
         DialogueIsTyping = false;

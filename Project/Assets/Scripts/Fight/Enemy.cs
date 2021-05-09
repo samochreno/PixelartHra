@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
     [HideInInspector] public float spawnX;
     [HideInInspector] public float spawnY;
     SimpleFlash flashEffect;
+    float newPosX, newPosY;
 
     void Awake()
     {
@@ -27,6 +28,24 @@ public class Enemy : MonoBehaviour
         spawnY = enemyData.spawnY;
 
         flashEffect = GetComponent<SimpleFlash>();
+    }
+
+    void Update()
+    {
+        PixelSnap();
+    }
+
+    void FixedUpdate()
+    {
+        PixelSnap();
+    }
+
+    void PixelSnap() // multipleOf = 1 / PPU
+    {
+        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
+        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
+
+        transform.position = (new Vector2(newPosX, newPosY));
     }
 
     public void TakeDamage(GameManager gameManager, int damageToTake, float shakeIntensity, float shakeTime, float hitFlashDuration,HealthBar healthBar, AudioManager audioManager)

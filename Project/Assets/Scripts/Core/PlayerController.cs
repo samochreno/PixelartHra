@@ -6,7 +6,6 @@ using Yarn.Unity;
 public class PlayerController : MonoBehaviour // Movement, animacia, sprint by default, dialogue manager
 {
     #region Variables
-    public int HP = 10, maxHP = 10, level = 1, damage = 3;
     Rigidbody2D body;
     Animator animator;
     float speed, playerX, playerY, playerHorizontal, playerVertical;
@@ -21,6 +20,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     [SerializeField] GameObject interactObject;
     public Vector2 keyboardRoomPosition;
     public Vector2 startingPosition;
+    float newPosX, newPosY;
 
     void Awake()
     {
@@ -62,6 +62,8 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         {
             Movement2();
         }
+
+        PixelSnap();
     }
 
     void FixedUpdate()
@@ -70,13 +72,14 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
         {
             Movement1();
         }
+        PixelSnap();
     }
 
     void Movement1()
     {
         body.velocity = movementDirection * speed; // Cela dlzka animacie (7 framov) = 3,375 / speed a vynasobit cisla za desatinnou ciarkou 60kou
 
-        if (movementDirection != Vector2.zero)
+        if(movementDirection != Vector2.zero)
         {
            animator.SetFloat("Horizontal", body.velocity.x);
            animator.SetFloat("Vertical", body.velocity.y);
@@ -87,15 +90,19 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
     {
         movementDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
-        if(Input.GetAxisRaw("ControllerHorizontal") > 0f && Input.GetAxisRaw("ControllerHorizontal") <= 0.50f) movementDirection.x = 0.50f;
-        else if(Input.GetAxisRaw("ControllerHorizontal") > 0.50f) movementDirection.x = 1f;
-        else if(Input.GetAxisRaw("ControllerHorizontal") < 0f && Input.GetAxisRaw("ControllerHorizontal") >= -0.50f) movementDirection.x = -0.50f;
-        else if(Input.GetAxisRaw("ControllerHorizontal") < -0.50f) movementDirection.x = -1f;
+        if(Input.GetAxisRaw("ControllerHorizontal") > 0f) movementDirection.x = 1;
+        else if(Input.GetAxisRaw("ControllerHorizontal") < 0f) movementDirection.x = -1f;
 
-        if(Input.GetAxisRaw("ControllerVertical") > 0f && Input.GetAxisRaw("ControllerVertical") <= 0.50f) movementDirection.y = 0.50f;
-        else if(Input.GetAxisRaw("ControllerVertical") > 0.50f) movementDirection.y = 1f;
-        else if(Input.GetAxisRaw("ControllerVertical") < 0f && Input.GetAxisRaw("ControllerVertical") >= -0.50f) movementDirection.y = -0.50f;
-        else if(Input.GetAxisRaw("ControllerVertical") < -0.50f) movementDirection.y = -1f;
+        if(Input.GetAxisRaw("ControllerVertical") > 0f) movementDirection.y = 1f;
+        else if(Input.GetAxisRaw("ControllerVertical") < 0f) movementDirection.y = -1;
+    }
+
+    void PixelSnap() // multipleOf = 1 / PPU
+    {
+        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
+        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
+
+        transform.position = (new Vector2(newPosX, newPosY));
     }
 
     public void StopMovement()
@@ -108,7 +115,7 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
     public void StartMovement()
     {
-        if(gameManager.isInCutscene == false)
+        if(Global.isInCutscene == false)
         {
             movementDirection = new Vector2(0,0);
             body.velocity = new Vector2(0,0);
@@ -180,9 +187,6 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
         PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal")); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", animator.GetFloat("Vertical"));
-
-        PlayerPrefs.SetInt("playerHP", HP); // HP
-        PlayerPrefs.SetInt("playerMaxHP", maxHP);
     }
 
     public void Load()
@@ -191,10 +195,6 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
         animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("playerHorizontal")); // Facing direction
         animator.SetFloat("Vertical", PlayerPrefs.GetFloat("playerVertical"));
-
-        HP = PlayerPrefs.GetInt("playerHP"); // HP
-        maxHP = PlayerPrefs.GetInt("playerMaxHP");
-        RefreshHpBar();
     }
 
     public void Reset()
@@ -204,22 +204,6 @@ public class PlayerController : MonoBehaviour // Movement, animacia, sprint by d
 
         PlayerPrefs.SetFloat("playerHorizontal", 0); // Facing direction
         PlayerPrefs.SetFloat("playerVertical", 0);
-
-        PlayerPrefs.SetInt("playerHP", 10); // HP
-        PlayerPrefs.SetInt("playerMaxHP", 10);
-    }
-    #endregion
-
-    #region Fight
-    void RefreshHpBar()
-    {
-        healthBar.SetHealth(maxHP, HP);
-
-    }
-    public void TakeDamage(int damage)
-    {
-        HP -= damage;
-        RefreshHpBar();
     }
     #endregion
 }

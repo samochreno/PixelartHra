@@ -3,14 +3,11 @@ tags:
 colorID: 0
 position: 157,-51
 ---
-<<setsound GameManager typewriter1>>
-<<setsprite DialogueFace invis>>
 Do you wanna save your progress?
 -> Yes
     <<save GameManager>>
-    <<saveandload SavepointDialogue Start>>
     Progress has been saved.
 -> No
-    <<saveandload SavepointDialogue Start>>
     Progress has not been saved.
+<<saveandload SavepointDialogue Start>>
 ===

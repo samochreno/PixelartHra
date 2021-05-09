@@ -5,7 +5,8 @@ using Yarn.Unity;
 
 public class NPCScript : MonoBehaviour
 {
-    [SerializeField] PlayerController playerMovement; 
+    [SerializeField] PlayerController playerMovement;
+    [SerializeField] GameManager gameManager;
     bool playerInRange;
     
     [Header("Character info")]
@@ -15,6 +16,9 @@ public class NPCScript : MonoBehaviour
     DialogueRunner dialogueRunner;
     NPCScript target;
     Animator anim;
+    public string letterSound;
+    public string textSpacing;
+    public string textSpeed;
 
     [Header("Saving stuff (0 = Up, 1 = Down, 2 = Right, 3 = Left)")]
     public bool isNPC = false;
@@ -123,19 +127,29 @@ public class NPCScript : MonoBehaviour
             // Check if player is in range and not already in dialogue
             if(playerInRange)
             {
-                StartDialogue();
+                if(!playerMovement.isInDialogue)
+                {
+                    StartDialogue();
+                }
             }
         }
     }
 
     public void StartDialogue()
     {
-        if(!playerMovement.isInDialogue)
-        {
-            playerMovement.isInDialogue = true;
-            dialogueRunner.StartDialogue(target.talkToNode);
-            playerMovement.lastNpc = gameObject;
-        }
+        playerMovement.isInDialogue = true;
+        dialogueRunner.StartDialogue(target.talkToNode);
+        playerMovement.lastNpc = gameObject;
+
+        if(letterSound != "") Global.currentLetterSound = letterSound;
+        else Global.currentLetterSound = Global.defaultLetterSound;
+
+        if(textSpacing != "") gameManager.TextSpacing(textSpacing);
+        else gameManager.TextSpacing(Global.defaultTextSpacing);
+
+        if(textSpeed != "") gameManager.TextSpeed(textSpeed);
+        else gameManager.TextSpeed(Global.defaultTextSpeed.ToString());
+        
     }
 
     public void Face()

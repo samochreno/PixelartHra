@@ -11,18 +11,12 @@ public class GameManager : MonoBehaviour
 {
     #region Variables
     SaveSystem saveScript;
-    public float defaultTextSpeed = 0.03f;
-    public string defaultTextSpacing = "0.25";
+    GameObject reset;
     [SerializeField] PlayerController playerMovement;
     [SerializeField] FightPlayerController fightPlayerController;
     [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
-    [SerializeField] bool isInFight;
-    public bool isInTransition;
-    public bool isInCutscene;
-    GameObject reset;
     [SerializeField] FightManager fightManager;
     public float fightPlayerSpawnPos;
-    public int publicEnemyID;
     [SerializeField] DialogueUI dialogueUI;
     [SerializeField] Animator countdown, countdownPanel, fullscreenPanel;
     [SerializeField] Image[] hpBarImages;
@@ -30,21 +24,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] TextAnimator dialogueTextAnimator;
     [SerializeField] Animator fightTransition;
-    DebugSwitch debugSwitch;
-    public CinemachineVirtualCamera currentCam;
     float shakeTimer;
 
     void Awake()
     {
         TAnimBuilder.InitializeGlobalDatabase();
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
         reset = GameObject.FindWithTag("Reset");
         saveScript = GetComponent<SaveSystem>();
         fightPlayersHitbox.SetActive(false);
         HPBarsAndFacesOff();
-        dialogueTextAnimator.textSpacing = defaultTextSpacing;
-        debugSwitch = GetComponent<DebugSwitch>();
+        dialogueTextAnimator.textSpacing = Global.defaultTextSpacing;
     }
 
     void Start()
@@ -72,11 +63,11 @@ public class GameManager : MonoBehaviour
     public void FightStart()
     {
         // If player is in: Dialogue, Transition, Fight, Cutscene? -> The fight wont start
-        if(playerMovement.isInDialogue == false && isInTransition == false && isInFight == false && isInCutscene == false)
+        if(playerMovement.isInDialogue == false && Global.isInTransition == false && Global.isInFight == false && Global.isInCutscene == false)
         {
             fightTransition.SetTrigger("Transition");
             playerMovement.StopMovement(); // Stop player's movement
-            isInFight = true;
+            Global.isInFight = true;
         }
     }
 
@@ -90,15 +81,15 @@ public class GameManager : MonoBehaviour
 
         fightPlayerController.ResetDirection();
 
-        fightManager.SpawnEnemy(publicEnemyID);
+        fightManager.SpawnEnemy(Global.publicEnemyID);
         fightPlayerController.ResetEnemyHealthBar();
     }
 
     public void FightEnd()
     {
-        if(isInFight == true)
+        if(Global.isInFight == true)
         {
-            isInFight = false;
+            Global.isInFight = false;
 
             playerMovement.StartMovement(); // Start player's movement
             fightPlayerController.StopMovement(); // Stop fight player's movement
@@ -145,27 +136,21 @@ public class GameManager : MonoBehaviour
 
     public void ResetTextSpeed()
     {
-        dialogueAnimatorPlayer.waitForNormalChars = (defaultTextSpeed);
-        dialogueAnimatorPlayer.waitMiddle = (defaultTextSpeed * 1.5f);
-        dialogueAnimatorPlayer.waitLong = (defaultTextSpeed * 2f);
+        dialogueAnimatorPlayer.waitForNormalChars = (Global.defaultTextSpeed);
+        dialogueAnimatorPlayer.waitMiddle = (Global.defaultTextSpeed * 1.5f);
+        dialogueAnimatorPlayer.waitLong = (Global.defaultTextSpeed * 2f);
     }
 
-    [YarnCommand("textspacing")]
     public void TextSpacing(string textSpacingInput)
     {
         dialogueTextAnimator.textSpacing = textSpacingInput;
-    }
-
-    public void ResetTextSpacing()
-    {
-        dialogueTextAnimator.textSpacing = defaultTextSpacing;
     }
     #endregion
 
     #region Camera Shake
     public void ShakeCamera(float intensity, float time)
     {
-        CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+        CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = Global.currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
         cinemachineBasicMultiChannelPerlin.m_AmplitudeGain = intensity;
         shakeTimer = time;
     }
@@ -177,7 +162,7 @@ public class GameManager : MonoBehaviour
             shakeTimer -= Time.deltaTime;
             if(shakeTimer <= 0f)
             {
-                CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+                CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = Global.currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
                 cinemachineBasicMultiChannelPerlin.m_AmplitudeGain = 0f;
             }
         }

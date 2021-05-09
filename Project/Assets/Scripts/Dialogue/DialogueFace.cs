@@ -17,6 +17,7 @@ public class DialogueFace : MonoBehaviour
         public string TextSize;
     }
     public SpriteInfo[] sprites;
+
     /// Create a command to use on a sprite
     [YarnCommand("setsprite")]
     public void UseSprite(string spriteName) 
@@ -39,14 +40,16 @@ public class DialogueFace : MonoBehaviour
                 break;
             }
         }
+
         if (s == null) {
             Debug.LogErrorFormat("Can't find sprite named {0}!", spriteName);
             return;
         }
         GetComponent<SpriteRenderer>().sprite = s;
     }
-    public void OptionsStartFace()
+
+    public void InvisibleDialogueFace()
     {
-        GetComponent<SpriteRenderer>().sprite = dialogueOptionsSprite;
+        UseSprite("invis");
     }
 }

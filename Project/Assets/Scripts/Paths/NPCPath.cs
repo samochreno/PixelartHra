@@ -41,7 +41,7 @@ public class NPCPath : MonoBehaviour
             {
                 anim.SetBool("isMoving", false);
                 point2 = false;
-                gameManager.isInCutscene = false;
+                Global.isInCutscene = false;
                 playerController.StartMovement();
             }
             else
@@ -60,6 +60,6 @@ public class NPCPath : MonoBehaviour
         anim.SetFloat("Vertical", dirNormalized1.y);
         anim.SetBool("isMoving", true);
         playerController.StopMovement();
-        gameManager.isInCutscene = true;
+        Global.isInCutscene = true;
     }
 }

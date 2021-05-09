@@ -5,18 +5,17 @@ position: -80,-120
 ---
 <<if $visitedNPC2 == "false">>
     <<setsprite DialogueFace neutral>>
-    <<setsound GameManager typewriter2>>
-    Cau <rainb><font=hp>{$playerName}</rainb></font>, jak sa mas?
+    Cau <shake a=0.005 d=0.3><cspace=0.3>{$playerName}</cspace></shake>, jak sa mas?
     -> Zle
         <<setsprite DialogueFace sad>>
         Aha.
-    -> Dobre sa mam dnes dufam ze aj ty sa mas dnes dobre fakt iba netestujem dlhe odpovede
+    -> Dobre
         <<setsprite DialogueFace neutral>>
         Sme dvaja
 <<else>>
     <<setsprite DialogueFace neutral>>
-    <<setsound GameManager typewriter2>>
-    <font="Hp">{$playerName} nebavim sa s tebou ak si hovoril s <font="HpWhite">NPC2
+    <<setsound GameManager silence>>
+    <font=hp>{$playerName} nebavim sa s tebou ak si hovoril s <color=red>NPC2
     <<npcpathstart NPC>>
 <<endif>>
 ===
@@ -26,7 +25,6 @@ colorID: 0
 position: -80,120
 ---
 <<setsprite DialogueFace neutral>>
-<<setsound GameManager typewriter2>>
 PagMan event😂
 <<saveandload NPC DobryEvent>>
 ===
@@ -36,7 +34,6 @@ colorID: 0
 position: -80,360
 ---
 <<setsprite DialogueFace neutral>>
-<<setsound GameManager typewriter2>>
 Dobry event cooo
 <<saveandload NPC Start>>
 ===

@@ -3,38 +3,30 @@ tags:
 colorID: 0
 position: 505,-489
 ---
-<<setsound GameManager typewriter1>>
-<<setsprite DialogueFace invis>>
-<<saveandload PalmDialogue Two>>
 Just a palm dud.
+<<saveandload PalmDialogue Two>>
 ===
 title: Palm.Two
 tags: 
 colorID: 0
 position: 505,-276
 ---
-<<setsound GameManager typewriter1>>
-<<setsprite DialogueFace invis>>
-<<saveandload PalmDialogue Three>>
 Its just a palm.
+<<saveandload PalmDialogue Three>>
 ===
 title: Palm.Three
 tags: 
 colorID: 0
-position: 720,-490
+position: 720,-480
 ---
-<<setsound GameManager typewriter1>>
-<<setsprite DialogueFace invis>>
-<<saveandload PalmDialogue Four>>
 Totally just a palm.
+<<saveandload PalmDialogue Four>>
 ===
 title: Palm.Four
 tags: 
 colorID: 0
-position: 722,-276
+position: 720,-280
 ---
-<<setsound GameManager typewriter1>>
-<<setsprite DialogueFace invis>>
-<<saveandload PalmDialogue Start>>
 A palm it is.
+<<saveandload PalmDialogue Start>>
 ===

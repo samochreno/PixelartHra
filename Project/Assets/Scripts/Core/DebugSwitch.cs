@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class DebugSwitch : MonoBehaviour
 {
-    public bool debugMode;
     [SerializeField] GameObject debugCanvas;
     GameManager gameManager;
     [SerializeField] DisableTilemaps disableTilemaps;
@@ -19,17 +18,17 @@ public class DebugSwitch : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Tab))
         {
-            debugMode = !debugMode;
+            Global.debugMode = !Global.debugMode;
         }
 
-        if(debugMode == true)
+        if(Global.debugMode == true)
         {
             debugCanvas.SetActive(true);
             disableTilemaps.TilemapsON();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
-        else if(debugMode == false)
+        else if(Global.debugMode == false)
         {
             debugCanvas.SetActive(false);
             disableTilemaps.TilemapsOFF();

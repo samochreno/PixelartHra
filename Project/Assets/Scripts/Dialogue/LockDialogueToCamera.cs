@@ -10,6 +10,6 @@ public class LockDialogueToCamera : MonoBehaviour
     void LateUpdate()
     {
         if(isOnTop == false) dialogue.position = new Vector2(0f, 35f);
-        else if(isOnTop == true) dialogue.position = new Vector2(0f, 42.75f);
+        else if(isOnTop == true) dialogue.position = new Vector2(0f, 42.77778f);
     }
 }

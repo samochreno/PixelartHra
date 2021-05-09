@@ -10,7 +10,7 @@ public class DisableTilemaps : MonoBehaviour
 
     void Awake()
     {
-        if(debugSwitch.debugMode == true)
+        if(Global.debugMode == true)
         {
             TilemapsON();
         }

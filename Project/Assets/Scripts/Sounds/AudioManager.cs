@@ -24,11 +24,28 @@ public class AudioManager : MonoBehaviour
     public void Play(string soundName)
     {
         Sound s = Array.Find(sounds, sound => sound.soundName == soundName);
+
         if(s == null)
         {
             Debug.LogError("Sound: " + soundName + " not found!");
             return;
         }
+
         s.source.Play();
+    }
+
+    public void StopOtherLetterSounds(string soundName)
+    {
+        foreach(Sound s in sounds)
+        {
+            if(s.isLetterSound == true)
+            {
+                if(s.soundName != soundName)
+                {
+                    s.source.Stop();
+                    print("Stopped " + s.soundName);
+                }
+            }
+        }
     }
 }

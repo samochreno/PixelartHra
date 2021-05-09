@@ -3,11 +3,9 @@ tags:
 colorID: 0
 position: -40,-40
 ---
-<<setsprite DialogueFace invis>>
-<<setsound GameManager typewriter3>>
 neviem co dat do tohto dialogu iba skusam dialog choicy chod dopice 😤😤😤😤
-[[ hahjasjdjasdjajsdhasdasjmdahinsdahindasn |Gorilla.OKCAU]]
-[[ realrealrealrealrealrealrealrealrealreal |Gorilla.OKCAU]]
+[[ co |Gorilla.OKCAU]]
+[[ aha ok |Gorilla.OKCAU]]
 <<saveandload Gorilla Start>>
 ===
 title: Gorilla.OKCAU
@@ -15,8 +13,6 @@ tags:
 colorID: 0
 position: -40,200
 ---
-<<setsprite DialogueFace invis>>
-<<setsound GameManager typewriter3>>
 OKCAU
 <<saveandload Gorilla OKCAU>>
 ===

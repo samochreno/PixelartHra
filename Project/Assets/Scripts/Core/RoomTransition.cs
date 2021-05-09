@@ -12,7 +12,6 @@ public class RoomTransition : MonoBehaviour // Room transition
     Animator anim;
     Rigidbody2D body;
     PlayerController playerMovement;
-    [SerializeField] GameManager gameManagerScript;
     [SerializeField] Animator fullscreenPanel;
     [SerializeField] Animator fullscreenPanel2;
 
@@ -30,7 +29,7 @@ public class RoomTransition : MonoBehaviour // Room transition
         {
             StartCoroutine(SecondHalf());
             playerMovement.StopMovement();
-            gameManagerScript.isInTransition = true;
+            Global.isInTransition = true;
             fullscreenPanel.SetTrigger("fadeInTransition");
         }
     }
@@ -47,6 +46,6 @@ public class RoomTransition : MonoBehaviour // Room transition
     IEnumerator AfterFadeOut()
     {
         yield return new WaitForSeconds(0.5f);
-        gameManagerScript.isInTransition = false;
+        Global.isInTransition = false;
     }
 }

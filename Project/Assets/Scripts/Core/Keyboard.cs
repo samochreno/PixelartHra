@@ -15,11 +15,10 @@ public class Keyboard : MonoBehaviour
 
     [SerializeField] CustomVariableStorage variableStorage;
     [SerializeField] TMPro.TextMeshPro visibleText;
-    [SerializeField] string textBeforeName = "Your name is: ";
+    [SerializeField] string textBeforeName;
     [SerializeField] AudioManager audioManager;
     [SerializeField] int maxLenght;
     public string text;
-    [SerializeField] TMP_FontAsset HardpixelUnderlayWhite, HardpixelUnderlayYellow;
     [SerializeField] OnKeyboardRoom onKeyboardRoom;
     bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
     Letter currentLetter;
@@ -194,12 +193,10 @@ public class Keyboard : MonoBehaviour
         {
             if(currentLetter.letter == s.text.text)
             {
-                s.text.font = HardpixelUnderlayYellow;
                 s.text.color = Color.yellow;
             }
             else
             {
-                s.text.font = HardpixelUnderlayWhite;
                 s.text.color = Color.white;
             }
         }

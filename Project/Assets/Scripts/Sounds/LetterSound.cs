@@ -6,27 +6,31 @@ using Yarn.Unity;
 public class LetterSound : MonoBehaviour
 {
     AudioManager audioManager;
-    [HideInInspector] public string letterSoundName;
-    [SerializeField] string defaultLetterSound;
 
     void Awake()
     {
         audioManager = GetComponent<AudioManager>();
     }
-
+    
     public void PlayLetterSound()
     {
-        audioManager.Play(letterSoundName);
+        audioManager.Play(Global.currentLetterSound);
     }
 
     [YarnCommand("setsound")]
-    public void SetSound(string letterSound) 
+    public void SetSound(string letterSoundInput) 
     {
-        letterSoundName = letterSound;
+        StartCoroutine(CoSetSound(letterSoundInput));
+    }
+
+    IEnumerator CoSetSound(string letterSoundInput)
+    {
+        yield return null;
+        Global.currentLetterSound = letterSoundInput;
     }
 
     public void ResetSound() 
     {
-        letterSoundName = defaultLetterSound;
+        Global.currentLetterSound = Global.defaultLetterSound;
     }
 }

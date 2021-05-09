@@ -5,8 +5,6 @@ using Cinemachine;
 
 public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room collideru
 {
-    [SerializeField] GameManager gameManager;
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
@@ -16,7 +14,7 @@ public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room
                 if(child.tag == "VCam")
                 {
                     (child.gameObject).GetComponent<CinemachineVirtualCamera>().enabled = true;
-                    gameManager.currentCam = child.GetComponent<CinemachineVirtualCamera>();
+                    Global.currentCam = child.GetComponent<CinemachineVirtualCamera>();
                 }
             }
         }

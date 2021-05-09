@@ -1,73 +1,52 @@
 title: NPC2.Start
 tags: <color="red">
 colorID: 0
-position: 354,-510
+position: 360,-520
 ---
-<<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
-<<textspeed GameManager 0.1>>
-<<textspacing GameManager 0.5>>
-<<tempsave VariableStorage visitedNPC2_true>>
-Cau jak sa <color="red"><font="HpRed">mas
+Cau jak sa <color=red><font=hpred>mas
 [[ Dobre |NPC2.Dobre]]
-<<saveandload NPC2 Dobre>>
 [[ Zle |NPC2.Zle]]
-<<saveandload NPC2 Zle>>
+<<tempsave VariableStorage visitedNPC2_true>>
 ===
 title: NPC2.Dobre
 tags: 
 colorID: 0
-position: 135,-289
+position: 160,-280
 ---
 <<setsprite DialogueFace elegiggle>>
 Preco EleGiggle
 -> Lebo
     <<setsprite DialogueFace elegiggle>>
     OK!
-    <<saveandload NPC2 Zas>>
-    <<textspeed GameManager 0.03>>
-    <<textspacing GameManager 0.25>>
-    
 -> Preco ne
     <<setsprite DialogueFace neutral>>
     Pochopitelne..
-    <<saveandload NPC2 Zas>>
-    <<textspeed GameManager 0.03>>
-    <<textspacing GameManager 0.25>>
+<<saveandload NPC2 Zas>>
 ===
 title: NPC2.Zle
 tags: 
 colorID: 0
-position: 562,-284
+position: 560,-280
 ---
 <<setsprite DialogueFace sad>>
 Preco
 -> Chod do pice
     <<setsprite DialogueFace neutral>>
     Idem
-    <<saveandload NPC2 Zas>>
-    <<textspeed GameManager 0.03>>
-    <<textspacing GameManager 0.25>>
 -> Pojeb sa
     <<setsprite DialogueFace neutral>>
     Dobre.. (aj tak si kokot)
-    <<saveandload NPC2 Zas>>
-    <<textspeed GameManager 0.03>>
-    <<textspacing GameManager 0.25>>
+<<saveandload NPC2 Zas>>
 ===
 title: NPC2.Zas
 tags: 
 colorID: 0
 position: 344,-51
 ---
-<<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
-<<textspeed GameManager 0.1>>
-<<textspacing GameManager 0.5>>
 Zas si tu?
 <<saveandload NPC2 Estekolko>>
-<<textspeed GameManager 0.03>>
-<<textspacing GameManager 0.25>>
 ===
 title: NPC2.Estekolko
 tags: 
