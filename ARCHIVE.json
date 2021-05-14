@@ -1,16 +1,16 @@
 {
   "reconstructed_at": "2026-11-30T00:40:45.161460+00:00",
-  "backup": "Game 9.5.2021 (Pixel perfect movement, yarn command cleanup).zip",
-  "backup_sha256": "31c23b729211e3243e53e78eee0b1800617dd7f3dc12aa21997aa47172d144af",
-  "snapshot_date": "2021-05-09T12:00:00+02:00",
+  "backup": "Game 14.5.2021 (Fightplayer done, Enemy AI zaciatok).zip",
+  "backup_sha256": "9dca21e1987f446b067bbe9996b3d9e2d94b55b397a6ed3ee3dc9af4470fcc1e",
+  "snapshot_date": "2021-05-14T12:00:00+02:00",
   "date_basis": "Date from backup filename; unknown time represented as 12:00 Europe/Bratislava.",
   "source_in_this_backup": true,
-  "source_snapshot": "Game 9.5.2021 (Pixel perfect movement, yarn command cleanup).zip",
-  "source_file_count": 1176,
+  "source_snapshot": "Game 14.5.2021 (Fightplayer done, Enemy AI zaciatok).zip",
+  "source_file_count": 1462,
   "original_project_prefix": "Game/Project/",
   "windows_executables_in_backup": [
     "Game/App/Game.exe",
     "Game/App/UnityCrashHandler32.exe"
   ],
-  "release_tag": "snapshot-2021-05-09"
+  "release_tag": "snapshot-2021-05-14"
 }

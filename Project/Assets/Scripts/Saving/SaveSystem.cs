@@ -8,7 +8,7 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     [SerializeField] GameObject player, characters, dialogueZones;
     [SerializeField] CustomVariableStorage variableStorage;
     [SerializeField] ActivatorStorage activatorStorage;
-    [HideInInspector] public int doSprintByDefault, timesPlayed;
+    [HideInInspector] public int timesPlayed;
     PlayerController playerScript;
     GameManager gameManager;
 
@@ -24,9 +24,6 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     {
         PlayerPrefs.SetInt("TimesPlayed", timesPlayed);
         PlayerPrefs.SetInt("Reset", 0);
-
-        // Options
-        PlayerPrefs.SetInt("SprintByDefault", doSprintByDefault); // Sprint by default
 
         playerScript.Save(); // Player
 
@@ -49,8 +46,6 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 
     public void Load() // Loading 
     {
-        // Options
-        if(PlayerPrefs.GetInt("SprintByDefault") == 1) playerScript.SprintByDefYES(); else playerScript.SprintByDefNO(); // Sprint by default
 
         playerScript.Load(); // Player
 
@@ -73,9 +68,6 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 
     public void Reset() // Po resete musi vzdy nasledovat Load();
     {
-        // Loading
-        PlayerPrefs.SetInt("SprintByDefault", 0); // Sprint by default
-
         playerScript.Reset(); // Player
 
         foreach(Transform child in characters.transform) // NPCs

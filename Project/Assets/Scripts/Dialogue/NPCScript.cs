@@ -148,7 +148,7 @@ public class NPCScript : MonoBehaviour
         else gameManager.TextSpacing(Global.defaultTextSpacing);
 
         if(textSpeed != "") gameManager.TextSpeed(textSpeed);
-        else gameManager.TextSpeed(Global.defaultTextSpeed.ToString());
+        else gameManager.TextSpeed("1");
         
     }
 
@@ -205,5 +205,15 @@ public class NPCScript : MonoBehaviour
         {
             anim.SetBool("isTalking", false);
         }
+    }
+
+    float newPosX, newPosY;
+
+    public void PixelSnap()
+    {
+        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
+        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
+
+        transform.position = (new Vector2(newPosX, newPosY));
     }
 }

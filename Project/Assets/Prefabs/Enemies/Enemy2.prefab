@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 1531482268146742204}
   - component: {fileID: 1531482268146742192}
   - component: {fileID: 1531482268146742145}
-  - component: {fileID: 1531482268146742206}
-  - component: {fileID: 8402587362134667276}
   - component: {fileID: 107501659279853702}
+  - component: {fileID: 1531482268146742206}
+  - component: {fileID: 6329679653990107578}
   m_Layer: 10
   m_Name: Enemy2
   m_TagString: Enemy
@@ -56,7 +56,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 8b283b21a8767ed4e9a4e55804859310, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101,16 +101,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7587fa382ce478e44ac6ec9c2fed838d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyData: {fileID: 11400000, guid: 1fc465e7abb128b4795088593e432601, type: 2}
-  enemyName: 
-  HP: 0
-  maxHP: 0
-  damage: 0
-  xp: 0
-  gold: 0
-  spawnX: 0
-  spawnY: 0
-  hitFlashDuration: 0
+  enemyName: Enemy2
+  currentHP: 0
+  maxHP: 100
+  damage: 3
+  xp: 20
+  goldDrop: 4
+  spawnX: 2
+  spawnY: -51.66667
+--- !u!114 &107501659279853702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531482268146742202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ad37a34eca1a324c86c3f456b447bed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashMaterial: {fileID: 2100000, guid: 8b283b21a8767ed4e9a4e55804859310, type: 2}
+  duration: 0
 --- !u!50 &1531482268146742206
 Rigidbody2D:
   serializedVersion: 4
@@ -132,8 +144,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!61 &8402587362134667276
-BoxCollider2D:
+--- !u!60 &6329679653990107578
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -149,29 +161,92 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 2.0555556}
+    oldSize: {x: 1, y: 2.1111112}
     newSize: {x: 1, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 2.0555556}
-  m_EdgeRadius: 0
---- !u!114 &107501659279853702
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531482268146742202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ad37a34eca1a324c86c3f456b447bed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flashMaterial: {fileID: 2100000, guid: 8b283b21a8767ed4e9a4e55804859310, type: 2}
-  duration: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.22151929, y: 0.887995}
+      - {x: 0.22184241, y: 0.9441223}
+      - {x: 0.16670835, y: 0.94444275}
+      - {x: 0.16574848, y: 0.99963}
+      - {x: 0.1120404, y: 1.0005951}
+      - {x: 0.11167431, y: 0.9440193}
+      - {x: 0.055629015, y: 0.94493866}
+      - {x: 0.054631233, y: 0.99943924}
+      - {x: -0.056092262, y: 1.0005798}
+      - {x: -0.05588627, y: 0.94403076}
+      - {x: -0.16653669, y: 0.94424057}
+      - {x: -0.16652358, y: 0.8887634}
+      - {x: -0.27719426, y: 0.88756776}
+      - {x: -0.27803868, y: 0.77880096}
+      - {x: -0.333458, y: 0.77822876}
+      - {x: -0.3340252, y: 0.6669502}
+      - {x: -0.38833243, y: 0.66874695}
+      - {x: -0.38861728, y: 0.5568161}
+      - {x: -0.33335525, y: 0.5556488}
+      - {x: -0.3327973, y: 0.44564438}
+      - {x: -0.22180116, y: 0.44451904}
+      - {x: -0.22174895, y: 0.38872528}
+      - {x: -0.16628087, y: 0.3893547}
+      - {x: -0.16567838, y: 0.33428574}
+      - {x: -0.22157079, y: 0.3330078}
+      - {x: -0.22213972, y: 0.27771378}
+      - {x: -0.33297843, y: 0.27731705}
+      - {x: -0.3332098, y: 0.22280884}
+      - {x: -0.38880008, y: 0.2226181}
+      - {x: -0.3883344, y: 0.11144638}
+      - {x: -0.44276196, y: 0.11123657}
+      - {x: -0.44409716, y: -0.0005760193}
+      - {x: -0.5004311, y: 0.0004348755}
+      - {x: -0.50002486, y: -0.2779914}
+      - {x: -0.44442868, y: -0.27804184}
+      - {x: -0.44414568, y: -0.33329773}
+      - {x: -0.3892033, y: -0.33290482}
+      - {x: -0.38893664, y: -0.38859177}
+      - {x: -0.2782042, y: -0.38907456}
+      - {x: -0.2766863, y: -0.8895798}
+      - {x: -0.33356583, y: -0.889843}
+      - {x: -0.33289367, y: -0.9446144}
+      - {x: -0.2770269, y: -0.94443893}
+      - {x: -0.2769636, y: -0.9994583}
+      - {x: 0.27711657, y: -1.0002692}
+      - {x: 0.27748597, y: -0.94447327}
+      - {x: 0.3331641, y: -0.9441028}
+      - {x: 0.3331585, y: -0.8894882}
+      - {x: 0.2776829, y: -0.8879776}
+      - {x: 0.2777964, y: -0.38637924}
+      - {x: 0.3873824, y: -0.3884163}
+      - {x: 0.3883977, y: -0.33418655}
+      - {x: 0.44473243, y: -0.33442307}
+      - {x: 0.44364452, y: -0.27787018}
+      - {x: 0.50075185, y: -0.27812958}
+      - {x: 0.4996127, y: -0.0011978149}
+      - {x: 0.4436072, y: -0.0011978149}
+      - {x: 0.4432938, y: 0.10896301}
+      - {x: 0.38756573, y: 0.10983658}
+      - {x: 0.38725865, y: 0.22315216}
+      - {x: 0.33280826, y: 0.22171783}
+      - {x: 0.33324754, y: 0.27843857}
+      - {x: 0.22218406, y: 0.2782402}
+      - {x: 0.22090673, y: 0.3336258}
+      - {x: 0.16563118, y: 0.33379745}
+      - {x: 0.16716063, y: 0.38829422}
+      - {x: 0.22107244, y: 0.38821793}
+      - {x: 0.22169673, y: 0.4448204}
+      - {x: 0.27859855, y: 0.4445877}
+      - {x: 0.27781355, y: 0.50064087}
+      - {x: 0.33318484, y: 0.500721}
+      - {x: 0.3327042, y: 0.5546799}
+      - {x: 0.3885169, y: 0.55683136}
+      - {x: 0.38869703, y: 0.66514206}
+      - {x: 0.33329153, y: 0.6663933}
+      - {x: 0.3329867, y: 0.7774124}
+      - {x: 0.27781367, y: 0.77754974}
+      - {x: 0.2783481, y: 0.88938904}
 --- !u!1 &6597859334950559525
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,9 +16,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] FightPlayerController fightPlayerController;
     [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
     [SerializeField] FightManager fightManager;
-    public float fightPlayerSpawnPos;
     [SerializeField] DialogueUI dialogueUI;
-    [SerializeField] Animator countdown, countdownPanel, fullscreenPanel;
+    [SerializeField] Animator countdown, countdownPanel, fullscreenPanel, fullscreenPanel2;
     [SerializeField] Image[] hpBarImages;
     [SerializeField] SpriteRenderer playerFace, enemyFace;
     [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
@@ -28,9 +27,9 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
+        Global.fullscreenPanel = fullscreenPanel;
+        Global.fullscreenPanel2 = fullscreenPanel2;
         TAnimBuilder.InitializeGlobalDatabase();
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = false;
         reset = GameObject.FindWithTag("Reset");
         saveScript = GetComponent<SaveSystem>();
         fightPlayersHitbox.SetActive(false);
@@ -73,7 +72,7 @@ public class GameManager : MonoBehaviour
 
     public void FightCo1()
     {
-        fightPlayerController.gameObject.transform.position = new Vector2(fightPlayerSpawnPos, 47.51543f);
+        fightPlayerController.gameObject.transform.position = Global.fightPlayerSpawnPos;
 
         playersHitbox.SetActive(false); // Turning on / off hitboxes for camera swap
         fightPlayersHitbox.SetActive(true);
@@ -126,12 +125,14 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Text stuff
+    float textSpeed;
     [YarnCommand("textspeed")]
     public void TextSpeed(string textSpeedInput)
     {
-        dialogueAnimatorPlayer.waitForNormalChars = (float.Parse(textSpeedInput));
-        dialogueAnimatorPlayer.waitMiddle = (float.Parse(textSpeedInput) * 1.5f);
-        dialogueAnimatorPlayer.waitLong = (float.Parse(textSpeedInput) * 2f);
+        textSpeed = float.Parse(textSpeedInput);
+        dialogueAnimatorPlayer.waitForNormalChars = (Global.defaultTextSpeed * 1 / textSpeed);
+        dialogueAnimatorPlayer.waitMiddle = (Global.defaultTextSpeed * 1 / textSpeed * 1.5f);
+        dialogueAnimatorPlayer.waitLong = (Global.defaultTextSpeed * 1 / textSpeed * 2f);
     }
 
     public void ResetTextSpeed()
@@ -150,9 +151,16 @@ public class GameManager : MonoBehaviour
     #region Camera Shake
     public void ShakeCamera(float intensity, float time)
     {
-        CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = Global.currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
-        cinemachineBasicMultiChannelPerlin.m_AmplitudeGain = intensity;
-        shakeTimer = time;
+        try
+        {
+            CinemachineBasicMultiChannelPerlin cinemachineBasicMultiChannelPerlin = Global.currentCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+            cinemachineBasicMultiChannelPerlin.m_AmplitudeGain = intensity;
+            shakeTimer = time;
+        }
+        catch
+        {
+            Debug.LogError("Camera shake error");
+        }
     }
 
     void CamShake()

@@ -30,6 +30,14 @@ public class GroundCheck : MonoBehaviour
         groundCheck.size = new Vector2(bodyHitbox.size.x - 0.0f, 0.003f);
     }
 
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.tag == "Ground")
+        {
+            fightPlayerController.Landed();
+        } 
+    }
+
     void OnTriggerStay2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")

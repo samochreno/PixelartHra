@@ -27,6 +27,7 @@ public class LetterSound : MonoBehaviour
     {
         yield return null;
         Global.currentLetterSound = letterSoundInput;
+        audioManager.StopOtherLetterSounds(letterSoundInput);
     }
 
     public void ResetSound() 

@@ -5,15 +5,20 @@ using Cinemachine;
 
 public class Global : MonoBehaviour
 {
+    public static GameObject player;
+    public static GameObject fightPlayer;
     public static float defaultTextSpeed = 0.03f;
     public static string defaultTextSpacing = "0.25";
     public static bool isInFight;
     public static bool isInTransition;
     public static bool isInCutscene;
-    public static int publicEnemyID;
+    public static int publicEnemyID = 0;
     public static CinemachineVirtualCamera currentCam;
     public static float pixelSnap = 0.05555556f;
     public static bool debugMode = true;
     public static string defaultLetterSound = "typewriter2";
     public static string currentLetterSound;
+    public static Vector2 fightPlayerSpawnPos = new Vector2(-2f, -51.777782f);
+    public static Animator fullscreenPanel;
+    public static Animator fullscreenPanel2;
 }

@@ -25,15 +25,11 @@ public class DebugSwitch : MonoBehaviour
         {
             debugCanvas.SetActive(true);
             disableTilemaps.TilemapsON();
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
         }
         else if(Global.debugMode == false)
         {
             debugCanvas.SetActive(false);
             disableTilemaps.TilemapsOFF();
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
             doDrawConsole = false;
         }
 

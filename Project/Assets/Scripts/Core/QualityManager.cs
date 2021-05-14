@@ -24,7 +24,6 @@ public class QualityManager : MonoBehaviour
     void Update()
     {
         FullscreenToggle();
-        RefreshFPS();
     }
 
     void FullscreenToggle()
@@ -71,25 +70,7 @@ public class QualityManager : MonoBehaviour
 
     void RefreshFPS()
     {
-        if(Screen.currentResolution.refreshRate == 30)
-        {
-            QualitySettings.vSyncCount = 1;
-            Application.targetFrameRate = 0;
-        }
-        else if(Screen.currentResolution.refreshRate == 60)
-        {
-            QualitySettings.vSyncCount = 2;
-            Application.targetFrameRate = 0;
-        }
-        else if(Screen.currentResolution.refreshRate == 120)
-        {
-            QualitySettings.vSyncCount = 4;
-            Application.targetFrameRate = 0;
-        }
-        else
-        {
-            QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 30;
-        }
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = 30;
     }
 }

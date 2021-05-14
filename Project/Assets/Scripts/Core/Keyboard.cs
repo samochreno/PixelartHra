@@ -13,6 +13,26 @@ public class Keyboard : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
 
+    [System.Serializable]
+    public class Hovno
+    {
+        public string menoHovna;
+        public int smradlavostHovna;
+    }
+
+    public Hovno[] hovna;
+
+    void Start()
+    {
+        foreach(Hovno h in hovna)
+        {
+            if(h.smradlavostHovna > 5)
+            {
+                Debug.Log(h.menoHovna + " je veľmi smradlavé hovno");
+            }
+        }
+    }
+
     [SerializeField] CustomVariableStorage variableStorage;
     [SerializeField] TMPro.TextMeshPro visibleText;
     [SerializeField] string textBeforeName;

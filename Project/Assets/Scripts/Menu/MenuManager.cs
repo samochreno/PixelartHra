@@ -21,16 +21,16 @@ public class MenuManager : MonoBehaviour
     [SerializeField] AudioManager audioManager;
     [SerializeField] TMP_FontAsset HardpixelUnderlayWhite, HardpixelUnderlayYellow, Hardpixel;
     bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
-    /*[HideInInspector]*/ public Button currentButton;
+    [HideInInspector] public Button currentButton;
     public Button[] buttons;
-    /*[HideInInspector]*/ public Button currentChoice;
+    [HideInInspector] public Button currentChoice;
     public Button[] choices;
     bool isInMenu = true, isInControls, isInResetConfirm;
 
     void Awake()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         PlayerPrefs.SetInt("Reset", 0);
         currentButton = buttons[0];
         currentChoice = choices[1];

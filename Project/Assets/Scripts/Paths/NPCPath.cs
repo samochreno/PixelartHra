@@ -39,10 +39,8 @@ public class NPCPath : MonoBehaviour
         {
             if(Vector3.Distance(target2, transform.position) <= 0.1)
             {
-                anim.SetBool("isMoving", false);
                 point2 = false;
-                Global.isInCutscene = false;
-                playerController.StartMovement();
+                EndPath();
             }
             else
             {
@@ -61,5 +59,13 @@ public class NPCPath : MonoBehaviour
         anim.SetBool("isMoving", true);
         playerController.StopMovement();
         Global.isInCutscene = true;
+    }
+
+    void EndPath()
+    {
+        anim.SetBool("isMoving", false);
+        Global.isInCutscene = false;
+        playerController.StartMovement();
+        GetComponent<NPCScript>().PixelSnap();
     }
 }
