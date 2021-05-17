@@ -6,7 +6,6 @@ using Yarn.Unity;
 public class NPCScript : MonoBehaviour
 {
     [SerializeField] PlayerController playerMovement;
-    [SerializeField] GameManager gameManager;
     bool playerInRange;
     
     [Header("Character info")]
@@ -33,7 +32,7 @@ public class NPCScript : MonoBehaviour
     {
         talkToNode = characterName + ".Start";
         anim = GetComponent<Animator>();
-        if (scriptToLoad != null)
+        if(scriptToLoad != null)
         {
             Yarn.Unity.DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
             dialogueRunner.Add(scriptToLoad);
@@ -144,11 +143,11 @@ public class NPCScript : MonoBehaviour
         if(letterSound != "") Global.currentLetterSound = letterSound;
         else Global.currentLetterSound = Global.defaultLetterSound;
 
-        if(textSpacing != "") gameManager.TextSpacing(textSpacing);
-        else gameManager.TextSpacing(Global.defaultTextSpacing);
+        if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
+        else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
 
-        if(textSpeed != "") gameManager.TextSpeed(textSpeed);
-        else gameManager.TextSpeed("1");
+        if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
+        else Global.gameManager.TextSpeed("1");
         
     }
 

@@ -5,16 +5,9 @@ using Yarn.Unity;
 
 public class LetterSound : MonoBehaviour
 {
-    AudioManager audioManager;
-
-    void Awake()
-    {
-        audioManager = GetComponent<AudioManager>();
-    }
-    
     public void PlayLetterSound()
     {
-        audioManager.Play(Global.currentLetterSound);
+        Global.audioManager.Play(Global.currentLetterSound);
     }
 
     [YarnCommand("setsound")]
@@ -27,7 +20,7 @@ public class LetterSound : MonoBehaviour
     {
         yield return null;
         Global.currentLetterSound = letterSoundInput;
-        audioManager.StopOtherLetterSounds(letterSoundInput);
+        Global.audioManager.StopOtherLetterSounds(letterSoundInput);
     }
 
     public void ResetSound() 

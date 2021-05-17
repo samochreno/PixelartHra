@@ -8,10 +8,10 @@ public class SimpleFlash : MonoBehaviour
     #region Editor Settings
 
     [Tooltip("Material to switch to during the flash.")]
-    [SerializeField] private Material flashMaterial;
+    private Material flashMaterial;
 
     [Tooltip("Duration of the flash.")]
-    public float duration;
+    [HideInInspector] public float duration;
 
     #endregion
     #region Private Fields
@@ -43,6 +43,8 @@ public class SimpleFlash : MonoBehaviour
         // Get the material that the SpriteRenderer uses, 
         // so we can switch back to it after the flash ended.
         originalMaterial = spriteRenderer.material;
+
+        flashMaterial = Global.flashMaterial;
     }
 
     #endregion

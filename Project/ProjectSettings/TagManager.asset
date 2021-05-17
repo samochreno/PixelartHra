@@ -23,7 +23,6 @@ TagManager:
   - Enemy
   - NPC
   - HPBar
-  - Wall
   layers:
   - Default
   - TransparentFX

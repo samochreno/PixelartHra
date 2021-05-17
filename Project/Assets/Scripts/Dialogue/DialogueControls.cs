@@ -11,8 +11,6 @@ public class DialogueControls : MonoBehaviour
     int optionSize;
     int currentOption;
     bool isOptionDisplayed;
-    [SerializeField] GameManager gameManager;
-    AudioManager audioManager;
     [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] TMP_FontAsset HPWhite, HPYellow;
     bool isAxisInUseController, isAxisInUse, isAxisInUseController2;
@@ -24,7 +22,6 @@ public class DialogueControls : MonoBehaviour
         isOptionDisplayed = false;
         optionSize = dialogueUI.optionButtons.Count;
         currentOption = 0;
-        audioManager = gameManager.gameObject.GetComponent<AudioManager>();
     }
 
     void Update()
@@ -105,7 +102,7 @@ public class DialogueControls : MonoBehaviour
 
     void ChangeOption()
     {
-        audioManager.Play("switch");
+        Global.audioManager.Play("switch");
 
         if(currentOption == 0) currentOption = 1;
         else if(currentOption == 1) currentOption = 0;
@@ -126,7 +123,7 @@ public class DialogueControls : MonoBehaviour
     {
         dialogueUI.SelectOption(currentOption);
         ResetCurrentOption();
-        audioManager.Play("confirm");
+        Global.audioManager.Play("confirm");
     }
 
     void ResetCurrentOption()
@@ -142,7 +139,7 @@ public class DialogueControls : MonoBehaviour
         Choice1();
         choiceText1.SetText("<cspace=" + Global.defaultTextSpacing + ">" + option1.text);
         choiceText2.SetText("<cspace=" + Global.defaultTextSpacing + ">" + option2.text);
-        audioManager.Play("switch");
+        Global.audioManager.Play("switch");
     }
 
     public void SetOptionDisplayed(bool flag)

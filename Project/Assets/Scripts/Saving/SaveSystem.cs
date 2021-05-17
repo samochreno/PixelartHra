@@ -10,13 +10,11 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     [SerializeField] ActivatorStorage activatorStorage;
     [HideInInspector] public int timesPlayed;
     PlayerController playerScript;
-    GameManager gameManager;
 
     void Awake() 
     {
         timesPlayed = PlayerPrefs.GetInt("TimesPlayed") + 1;
         playerScript = player.GetComponent<PlayerController>();
-        gameManager = GetComponent<GameManager>();
     }
 
     [YarnCommand("save")]

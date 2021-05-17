@@ -5,14 +5,9 @@ using UnityEngine;
 public class DebugSwitch : MonoBehaviour
 {
     [SerializeField] GameObject debugCanvas;
-    GameManager gameManager;
     [SerializeField] DisableTilemaps disableTilemaps;
-    public bool doDrawConsole;
-
-    void Awake()
-    {
-        gameManager = GetComponent<GameManager>();
-    }
+    bool doDrawConsole;
+    [SerializeField] ConsoleToGUI consoleToGUI;
 
     void Update()
     {
@@ -35,11 +30,11 @@ public class DebugSwitch : MonoBehaviour
 
         if(doDrawConsole == true)
         {
-            gameObject.GetComponent<ConsoleToGUI>().enabled = true;
+            consoleToGUI.enabled = true;
         }
         else
         {
-            gameObject.GetComponent<ConsoleToGUI>().enabled = false;
+            consoleToGUI.enabled = false;
         }
     }
 

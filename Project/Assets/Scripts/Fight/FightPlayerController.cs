@@ -1,34 +1,41 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class FightPlayerController : MonoBehaviour
 {
 	#region Variables
-	public int damage = 1;
-	[SerializeField] GameManager gameManager;
+	[SerializeField] int currentHP, maxHP, damage;
 	[SerializeField] float shakeIntensity = 1f, shakeTime = 0.05f, hitFlashDuration = 0.075f;
-	[SerializeField] AudioManager audioManager;
 	[SerializeField] float jumpForce;
 	[SerializeField] bool airControl;
-	public bool grounded, wall;
+	public bool grounded;
 	Rigidbody2D body;
 	[SerializeField] bool facingRight = true, jump, block, isMovement, punch, kick, blocking, punchInProgress;
 	[SerializeField] public Animator anim;
-	[SerializeField] BoxCollider2D bodyHitbox;
 	float horizontalMove, move;
 	[SerializeField] float runSpeed = 11f;
 	public Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, 
 	jumpLPunchAttackPoint, jumpRPunchAttackPoint;
 	[SerializeField] float attackRange = 0.5f;
 	[SerializeField] LayerMask enemyLayers;
-	[SerializeField] HealthBar enemyHealthBar;
 	int punchInt, kickInt;
+	[SerializeField] BoxCollider2D fullHitbox;
+	SimpleFlash flashEffect;
+
 
 	void Awake()
 	{
 		Global.fightPlayer = gameObject;
 		body = GetComponent<Rigidbody2D>();
+		Global.fightPlayerController = this;
+		flashEffect = GetComponent<SimpleFlash>();
+	}
+	
+	void Start()
+	{
+		RefreshHealthBar();
 	}
 
 	void Update() 
@@ -51,8 +58,8 @@ public class FightPlayerController : MonoBehaviour
 		{
 			block = Input.GetButton("Block");
 			jump = Input.GetButton("Jump");
-			punch = Input.GetButton("Attack1");
-			kick = Input.GetButton("Attack2");
+			punch = Input.GetButtonDown("Attack1");
+			kick = Input.GetButtonDown("Attack2");
 			move = horizontalMove * Time.fixedDeltaTime;
 
 			if(block == false) horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
@@ -74,8 +81,8 @@ public class FightPlayerController : MonoBehaviour
 	{
 		if(grounded == true || airControl == true)
 		{
-			if(facingRight == true && wall == false) anim.SetFloat("AnimSpeed", body.velocity.x);
-			else if(facingRight == false && wall == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
+			if(facingRight == true) anim.SetFloat("AnimSpeed", body.velocity.x);
+			else if(facingRight == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
 			else anim.SetFloat("AnimSpeed", 0);
 
 			body.velocity = new Vector2(move * 10f, body.velocity.y);
@@ -92,7 +99,7 @@ public class FightPlayerController : MonoBehaviour
 			{
 				blocking = true;
 				anim.SetBool("Blocking", true);
-			} 
+			}
 			else
 			{
 				blocking = false;
@@ -102,9 +109,7 @@ public class FightPlayerController : MonoBehaviour
 
 		if(grounded == true && jump == true)
 		{
-			grounded = false;
-			body.AddForce(new Vector2(0f, jumpForce * 100));
-			anim.SetTrigger("Jump");
+			Jump();
 		}
 
 		if(grounded == false)
@@ -173,15 +178,31 @@ public class FightPlayerController : MonoBehaviour
 		airControl = false;
 	}
 
-	public void PauseAirMovement()
+	void PauseAirMovement()
 	{
 		isMovement = false;
 		airControl = false;
-		isMovement = false;
 		jump = false;
 		block = false;
 		kick = false;
 		punch = false;
+	}
+
+	void Jump()
+	{
+		grounded = false;
+		body.AddForce(new Vector2(0f, jumpForce * 100));
+		anim.SetTrigger("Jump");
+	}
+
+	void BlockOn()
+	{
+		fullHitbox.enabled = false;
+	}
+
+	void BlockOff()
+	{
+		fullHitbox.enabled = true;
 	}
 	#endregion
 
@@ -289,19 +310,18 @@ public class FightPlayerController : MonoBehaviour
 
 		foreach(Collider2D enemy in hitEnemies)
 		{
-			if(enemy.gameObject.GetComponent<Enemy>() != null)
+			if(enemy.transform.parent.gameObject.GetComponent<Enemy>() != null)
 			{
-				enemy.gameObject.GetComponent<Enemy>().TakeDamage(gameManager, damage, shakeIntensity, shakeTime, hitFlashDuration, enemyHealthBar, audioManager);
+				enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration);
 			}
 		}
 	}
 
 	public void ResetEnemyHealthBar()
 	{
-		enemyHealthBar.SetHealth(1, 1);
+		Global.enemyHealthBar.SetHealth(1, 1);
 	}
 
-	/*
 	void OnDrawGizmosSelected()
 	{
 		Gizmos.DrawWireSphere(lPunchAttackPoint.position, attackRange);
@@ -311,13 +331,36 @@ public class FightPlayerController : MonoBehaviour
 		Gizmos.DrawWireSphere(jumpLPunchAttackPoint.position, attackRange);
 		Gizmos.DrawWireSphere(jumpRPunchAttackPoint.position, attackRange);
 	}
-	*/
+
 	#endregion
 
 	#region Damage
-	public void TakeDamage(float damage, float shakeIntensity, float shakeTime, float hitFlashDuration)
+	public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration)
 	{
+        currentHP -= damageToTake;
 
+        if(currentHP <= 0)
+        {
+            Die();
+        }
+
+        flashEffect.duration = inputHitFlashDuration;
+        flashEffect.Flash();
+        Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
+        RefreshHealthBar();
+        Global.audioManager.Play("hitEnemy");
+	}
+
+	void Die()
+	{
+		RefreshHealthBar();
+		Global.ResetTemp();
+		SceneManager.LoadScene("GameOver");
+	}
+
+	public void RefreshHealthBar()
+	{
+		Global.playerHealthBar.SetHealth(maxHP, currentHP);
 	}
 	#endregion
 }

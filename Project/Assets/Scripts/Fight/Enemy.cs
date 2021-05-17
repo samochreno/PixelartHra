@@ -13,17 +13,17 @@ public class Enemy : MonoBehaviour
     public int goldDrop;
     public float spawnX;
     public float spawnY;
+	LayerMask fightPlayerLayers;
     SimpleFlash flashEffect;
-    [SerializeField] LayerMask fightPlayerLayers;
-    [SerializeField] float runSpeed, distance;
-    [SerializeField] bool punchInProgress, blocking, facingRight, playerInRange;
-    [SerializeField] float shakeIntensity, shakeTime, hitFlashDuration, attackRange;
-    Vector2 targetPosition;
+    [SerializeField] float runSpeed, range;
+    [SerializeField] bool punchInProgress, blocking, playerInRange, isMovement;
+	public bool grounded;
+    [SerializeField] float shakeIntensity, shakeTime, hitFlashDuration, attackPointRange, jumpForce;
     Animator anim;
     int punchInt, kickInt;
     [SerializeField] Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
     Rigidbody2D body;
-    float move, horizontalMove;
+    float move, horizontalMove, moveValue;
 
     void Awake()
     {
@@ -32,22 +32,23 @@ public class Enemy : MonoBehaviour
         transform.position = new Vector2(spawnX, spawnY);
         anim = GetComponent<Animator>();
         body = GetComponent<Rigidbody2D>();
+		fightPlayerLayers = Global.fightPlayerLayers;
+		Global.enemyHealthBar.SetHealth(maxHP, currentHP);
     }
 
-    void Update()
-    {
-        // PixelSnap();
-        AI();
-    }
+	void Update()
+	{
+		AI();
+	}
 
-    void FixedUpdate()
-    {
-        // PixelSnap();
-    }
+	void FixedUpdate()
+	{
+		RandomAI();
+	}
     #endregion
 
     #region Damage
-    public void TakeDamage(GameManager gameManager, int damageToTake, float shakeIntensity, float shakeTime, float hitFlashDuration,HealthBar healthBar, AudioManager audioManager)
+    public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration)
     {
         currentHP -= damageToTake;
 
@@ -56,48 +57,55 @@ public class Enemy : MonoBehaviour
             Die();
         }
 
-        flashEffect.duration = hitFlashDuration;
+        flashEffect.duration = inputHitFlashDuration;
         flashEffect.Flash();
-        gameManager.ShakeCamera(shakeIntensity, shakeTime);
-
-        healthBar.SetHealth(maxHP, currentHP);
-
-        audioManager.Play("hitEnemy");
+        Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
+        Global.enemyHealthBar.SetHealth(maxHP, currentHP);
+        Global.audioManager.Play("hitEnemy");
     }
 
     void Die()
     {
         // Die animation
+		// Droping xp and gold
 
         Destroy(gameObject);
     }
     #endregion
 
-    float value;
-
     #region Movement and AI
     void AI()
     {
-        if(Vector2.Distance(Global.fightPlayer.transform.position, transform.position) < distance) playerInRange = true;
-        else playerInRange = false;
-        
-        if(punchInProgress == false && blocking == false)
-        {
-            if(Global.fightPlayer.transform.position.x - transform.position.x >= distance * -1 && Global.fightPlayer.transform.position.x - transform.position.x <= distance) value = 0;
-            else if(Global.fightPlayer.transform.position.x - transform.position.x > distance) value = 1;
-            else if(Global.fightPlayer.transform.position.x - transform.position.x < distance) value = -1;
-            
-            horizontalMove = value * runSpeed;
-            move = horizontalMove * Time.fixedDeltaTime;
-            body.velocity = new Vector2(move * 10f, body.velocity.y);
-            PixelSnap();
-        }
+		if(Vector2.Distance(Global.fightPlayer.transform.position, transform.position) < range) playerInRange = true;
+		else playerInRange = false;
+			
+		if(punchInProgress == false && blocking == false && isMovement == true)
+		{
+			if(Global.fightPlayer.transform.position.x - transform.position.x >= range * -1 && Global.fightPlayer.transform.position.x - transform.position.x <= range) moveValue = 0;
+			else if(Global.fightPlayer.transform.position.x - transform.position.x > range) moveValue = 1;
+			else if(Global.fightPlayer.transform.position.x - transform.position.x < range) moveValue = -1;
 
-        if(body.velocity.x > 0.1) FlipToRight();
-        else if(body.velocity.x < -0.1) FlipToLeft();
+			if(Global.fightPlayer.transform.position.x - transform.position.x > 0) FlipToRight();
+			else FlipToLeft();
+				
+			horizontalMove = moveValue * runSpeed;
+			move = horizontalMove * Time.fixedDeltaTime;
+			body.velocity = new Vector2(move * 10f, body.velocity.y);
+		}
 
-        // anim.SetFloat("Random", Random.value); Toto budem pouzivat na state machine v animatore ako tu https://www.youtube.com/watch?v=IR437gsoG-M
+		anim.SetBool("Grounded", grounded);
+		anim.SetBool("PlayerGrounded", Global.fightPlayerController.grounded);
+		anim.SetBool("PlayerInRange", playerInRange);
+
+		PixelSnap();
+
+		if(body.velocity.x != 0) anim.SetFloat("AnimSpeed", 1);
     }
+
+	void RandomAI()
+	{
+		anim.SetFloat("Random", Random.value); // Toto budem pouzivat na state machine v animatore ako tu https://www.youtube.com/watch?v=IR437gsoG-M
+	}
 
     float newPosX, newPosY;
 
@@ -111,24 +119,52 @@ public class Enemy : MonoBehaviour
 
 	void FlipToRight()
 	{
-		facingRight = true;
-		Vector3 theScale = new Vector3(1f, 1f, 1f);
-		transform.localScale = theScale;
+		transform.localScale = new Vector3(1f, 1f, 1f);
 	}
 
 	void FlipToLeft()
 	{
-		facingRight = false;
-		Vector3 theScale = new Vector3(-1f, 1f, 1f);
-		transform.localScale = theScale;
+		transform.localScale = new Vector3(-1f, 1f, 1f);
 	}
 
-    public void StartMovement(){}
+	public void ResetDirection()
+	{
+		FlipToLeft();
+	}
 
-    public void StopMovement(){}
+    public void StartMovement()
+	{
+		isMovement = true;
+	}
 
-    public void PauseAirMovement(){}
+    public void StopMovement()
+	{
+		isMovement = false;
+		horizontalMove = 0f;
+		move = 0f;
+	}
 
+    void PauseAirMovement()
+	{
+		isMovement = false;
+	}
+
+	void Jump()
+	{
+		if(grounded == true)
+		{
+			grounded = false;
+			body.AddForce(new Vector2(0f, jumpForce * 100));
+		}
+	}
+
+	public void Landed()
+	{
+		if(punchInProgress == true)
+		{
+			move = 0;
+		}
+	}
     #endregion
 
 	#region Attack
@@ -137,7 +173,6 @@ public class Enemy : MonoBehaviour
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
 		punchInProgress = true;
-		anim.SetTrigger("LPunch");
 		punchInt = punchInt + 1;
 	}
 
@@ -146,7 +181,6 @@ public class Enemy : MonoBehaviour
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
 		punchInProgress = true;
-		anim.SetTrigger("RPunch");
 		punchInt = punchInt + 1;
 	}
 
@@ -155,7 +189,6 @@ public class Enemy : MonoBehaviour
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
 		punchInProgress = true;
-		anim.SetTrigger("LKick");
 		kickInt = kickInt + 1;
 	}
 
@@ -164,42 +197,41 @@ public class Enemy : MonoBehaviour
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
 		punchInProgress = true;
-		anim.SetTrigger("RKick");
 		kickInt = kickInt + 1;
 	}
 
 	void JumpLPunch()
 	{
+		Jump();
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
-		anim.SetTrigger("JumpLPunch");
 		punchInt = punchInt + 1;
 		PauseAirMovement();
 	}
 
 	void JumpRPunch()
 	{
+		Jump();
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
-		anim.SetTrigger("JumpRPunch");
 		punchInt = punchInt + 1;
 		PauseAirMovement();
 	}
 
 	void JumpLKick()
 	{
+		Jump();
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
-		anim.SetTrigger("JumpLKick");
 		kickInt = kickInt + 1;
 		PauseAirMovement();
 	}
 	
 	void JumpRKick()
 	{
+		Jump();
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
-		anim.SetTrigger("JumpRKick");
 		kickInt = kickInt + 1;
 		PauseAirMovement();
 	}
@@ -231,21 +263,21 @@ public class Enemy : MonoBehaviour
 
 	void Attack(Transform attackPoint)
 	{
-		Collider2D[] players = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, fightPlayerLayers);
+		Collider2D[] players = Physics2D.OverlapCircleAll(attackPoint.position, attackPointRange, fightPlayerLayers);
         foreach(Collider2D player in players) 
         {
-            player.gameObject.GetComponent<FightPlayerController>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration);
+            player.transform.parent.gameObject.GetComponent<FightPlayerController>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration);
         }
 	}
 
 	void OnDrawGizmosSelected()
 	{
-		Gizmos.DrawWireSphere(lPunchAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(rPunchAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(lKickAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(rKickAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(jumpLPunchAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(jumpRPunchAttackPoint.position, attackRange);
+		Gizmos.DrawWireSphere(lPunchAttackPoint.position, attackPointRange);
+		Gizmos.DrawWireSphere(rPunchAttackPoint.position, attackPointRange);
+		Gizmos.DrawWireSphere(lKickAttackPoint.position, attackPointRange);
+		Gizmos.DrawWireSphere(rKickAttackPoint.position, attackPointRange);
+		Gizmos.DrawWireSphere(jumpLPunchAttackPoint.position, attackPointRange);
+		Gizmos.DrawWireSphere(jumpRPunchAttackPoint.position, attackPointRange);
 	}
     #endregion
 }

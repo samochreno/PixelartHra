@@ -13,30 +13,9 @@ public class Keyboard : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
 
-    [System.Serializable]
-    public class Hovno
-    {
-        public string menoHovna;
-        public int smradlavostHovna;
-    }
-
-    public Hovno[] hovna;
-
-    void Start()
-    {
-        foreach(Hovno h in hovna)
-        {
-            if(h.smradlavostHovna > 5)
-            {
-                Debug.Log(h.menoHovna + " je veľmi smradlavé hovno");
-            }
-        }
-    }
-
     [SerializeField] CustomVariableStorage variableStorage;
     [SerializeField] TMPro.TextMeshPro visibleText;
     [SerializeField] string textBeforeName;
-    [SerializeField] AudioManager audioManager;
     [SerializeField] int maxLenght;
     public string text;
     [SerializeField] OnKeyboardRoom onKeyboardRoom;
@@ -224,7 +203,7 @@ public class Keyboard : MonoBehaviour
 
     void Left()
     {
-        audioManager.Play("switch");
+        Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
             if(s.letter == currentLetter.letterLeft)
@@ -237,7 +216,7 @@ public class Keyboard : MonoBehaviour
 
     void Right()
     {
-        audioManager.Play("switch");
+        Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
             if(s.letter == currentLetter.letterRight)
@@ -250,7 +229,7 @@ public class Keyboard : MonoBehaviour
 
     void Up()
     {
-        audioManager.Play("switch");
+        Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
             if(s.letter == currentLetter.letterUp)
@@ -263,7 +242,7 @@ public class Keyboard : MonoBehaviour
 
     void Down()
     {
-        audioManager.Play("switch");
+        Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
             if(s.letter == currentLetter.letterDown)
@@ -278,7 +257,7 @@ public class Keyboard : MonoBehaviour
     {
         if(text.Length > 0)
         {
-            audioManager.Play("confirm");
+            Global.audioManager.Play("confirm");
             text = text.Substring(0, text.Length - 1);
         }
     }
@@ -287,7 +266,7 @@ public class Keyboard : MonoBehaviour
     {
         if(text.Length > 0)
         {
-            audioManager.Play("confirm");
+            Global.audioManager.Play("confirm");
             variableStorage.TempSave("playerName_" + text);
             onKeyboardRoom.Exit();
         }
@@ -298,7 +277,7 @@ public class Keyboard : MonoBehaviour
         if(text.Length < maxLenght)
         {
             text = text + currentLetter.letter;
-            audioManager.Play("confirm");
+            Global.audioManager.Play("confirm");
         }
     }
 

@@ -15,10 +15,25 @@ public class Global : MonoBehaviour
     public static int publicEnemyID = 0;
     public static CinemachineVirtualCamera currentCam;
     public static float pixelSnap = 0.05555556f;
-    public static bool debugMode = true;
+    public static bool debugMode = false;
     public static string defaultLetterSound = "typewriter2";
     public static string currentLetterSound;
     public static Vector2 fightPlayerSpawnPos = new Vector2(-2f, -51.777782f);
     public static Animator fullscreenPanel;
     public static Animator fullscreenPanel2;
+    public static FightManager fightManager;
+    public static Material flashMaterial;
+    public static LayerMask fightPlayerLayers;
+    public static FightPlayerController fightPlayerController;
+    public static HealthBar enemyHealthBar;
+    public static HealthBar playerHealthBar;
+    public static AudioManager audioManager;
+    public static GameManager gameManager;
+
+    public static void ResetTemp()
+    {
+        isInFight = false;
+        isInTransition = false;
+        isInCutscene = false;
+    }
 }

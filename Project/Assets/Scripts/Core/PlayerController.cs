@@ -16,7 +16,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] DialogueRunner dialogueRunner;
     [SerializeField] HealthBar healthBar;
     [HideInInspector] public GameObject lastNpc;
-    [SerializeField] GameManager gameManager;
     [SerializeField] GameObject interactObject;
     public Vector2 keyboardRoomPosition;
     public Vector2 startingPosition;

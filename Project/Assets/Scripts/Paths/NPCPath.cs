@@ -6,7 +6,6 @@ using Yarn.Unity;
 public class NPCPath : MonoBehaviour 
 {
     Animator anim;
-    [SerializeField] GameManager gameManager;
     [SerializeField] PlayerController playerController;
     [SerializeField] float speed;
     [SerializeField] Vector3 target1, target2;

@@ -5,20 +5,13 @@ using UnityEngine;
 public class FightManager : MonoBehaviour
 {
     [SerializeField] GameObject parentEnemyObj;
-    GameManager gameManager;
     public GameObject[] enemyList;
-
-    void Awake()
-    {
-        gameManager = gameObject.GetComponent<GameManager>();
-    }
 
     public void SpawnEnemy(int enemyID)
     {
         GameObject enemyInstance = Instantiate(enemyList[enemyID]) as GameObject;
         enemyInstance.transform.position = new Vector2(enemyInstance.GetComponent<Enemy>().spawnX, enemyInstance.GetComponent<Enemy>().spawnY);
         enemyInstance.transform.parent = parentEnemyObj.transform;
-        Debug.Log("Spawned " + enemyInstance.GetComponent<Enemy>().enemyName);
     }
 
     public void DestroyEnemies()
@@ -26,6 +19,14 @@ public class FightManager : MonoBehaviour
         foreach(Transform enemy in parentEnemyObj.transform)
         {
             Destroy(enemy.gameObject);
+        }
+    }
+
+    public void StartEnemyMovement()
+    {
+        foreach(Transform enemy in parentEnemyObj.transform)
+        {
+            if(enemy.GetComponent<Enemy>() != null) enemy.GetComponent<Enemy>().StartMovement();
         }
     }
 }
