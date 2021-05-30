@@ -6,6 +6,7 @@ using UnityEditor;
 public class QualityManager : MonoBehaviour
 {
     [SerializeField] Vector2Int[] resolutions;
+    int targetFps = 30;
 
     void Awake()
     {
@@ -68,9 +69,23 @@ public class QualityManager : MonoBehaviour
         RefreshFPS();
     }
 
+    public void FPSLockToggle()
+    {
+        if(targetFps == 30)
+        {
+            targetFps = 0;
+            RefreshFPS();
+        }
+        else if(targetFps == 0)
+        {
+            targetFps = 30;
+            RefreshFPS();
+        }
+    }
+
     void RefreshFPS()
     {
         QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = 30;
+        Application.targetFrameRate = targetFps;
     }
 }

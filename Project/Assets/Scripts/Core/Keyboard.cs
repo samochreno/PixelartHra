@@ -81,51 +81,7 @@ public class Keyboard : MonoBehaviour
         }
         #endregion
 
-        #region Controller Input 1
-        if(Input.GetAxisRaw("ControllerHorizontal") > 0)
-        {
-            if(isAxisXInUseController == false)
-            {
-                Right();
-                isAxisXInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerHorizontal") < 0)
-        {
-            if(isAxisXInUseController == false)
-            {
-                Left();
-                isAxisXInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerHorizontal") == 0)
-        {
-            isAxisXInUseController = false;
-        }
-
-        if(Input.GetAxisRaw("ControllerVertical") > 0)
-        {
-            if(isAxisYInUseController == false)
-            {
-                Up();
-                isAxisYInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerVertical") < 0)
-        {
-            if(isAxisYInUseController == false)
-            {
-                Down();
-                isAxisYInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerVertical") == 0)
-        {
-            isAxisYInUseController = false;
-        }
-        #endregion
-
-        #region Controller Input 2
+        #region Controller Input
         if(Input.GetAxisRaw("DpadX") > 0)
         {
             if(isAxisXInUseController2 == false)

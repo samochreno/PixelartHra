@@ -12,13 +12,16 @@ public class Global : MonoBehaviour
     public static bool isInFight;
     public static bool isInTransition;
     public static bool isInCutscene;
+    public static bool isInDialogue;
+    public static bool isInTab;
+    public static bool isInKeyboardRoom;
     public static int publicEnemyID = 0;
     public static CinemachineVirtualCamera currentCam;
     public static float pixelSnap = 0.05555556f;
     public static bool debugMode = false;
     public static string defaultLetterSound = "typewriter2";
     public static string currentLetterSound;
-    public static Vector2 fightPlayerSpawnPos = new Vector2(-2f, -51.777782f);
+    public static Vector2 fightPlayerSpawnPos = new Vector2(-2f, -71.777782f);
     public static Animator fullscreenPanel;
     public static Animator fullscreenPanel2;
     public static FightManager fightManager;
@@ -29,11 +32,23 @@ public class Global : MonoBehaviour
     public static HealthBar playerHealthBar;
     public static AudioManager audioManager;
     public static GameManager gameManager;
+    public static Transform particleParentObject;
+    public static Transform damageParticlePlayerPos;
+    public static Transform damageParticleEnemyPos;
+    public static GameObject fightCameraFollowParticles;
+    public static GameObject currentEnemy;
+    public static PlayerController playerController;
+    public static StatsManager statsManager;
+    public static GameObject damageParticle;
+    public static Inventory inventory;
 
     public static void ResetTemp()
     {
         isInFight = false;
         isInTransition = false;
         isInCutscene = false;
+        isInDialogue = false;
+        isInTab = false;
+        isInKeyboardRoom = false;
     }
 }

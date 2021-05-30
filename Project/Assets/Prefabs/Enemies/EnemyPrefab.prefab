@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2851258030569861675}
   m_Layer: 10
   m_Name: FullHitbox
-  m_TagString: FightPlayersHitbox
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -357,7 +357,7 @@ GameObject:
   - component: {fileID: 667617472841941848}
   m_Layer: 10
   m_Name: SmallHitbox
-  m_TagString: FightPlayersHitbox
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -389,7 +389,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.47274762, y: -0.1252251}
+  m_Offset: {x: -0.5533136, y: -0.1252251}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -400,7 +400,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.058577657, y: 2.121918}
+  m_Size: {x: 0.003998339, y: 2.121918}
   m_EdgeRadius: 0
 --- !u!1 &6683179789092334337
 GameObject:
@@ -416,9 +416,10 @@ GameObject:
   - component: {fileID: 4573288829974854223}
   - component: {fileID: 2480075341083670940}
   - component: {fileID: 1347468001704911916}
-  m_Layer: 10
+  - component: {fileID: 4668221511199278331}
+  m_Layer: 0
   m_Name: EnemyPrefab
-  m_TagString: FightPlayer
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -506,25 +507,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyName: EnemyPrefab
-  currentHP: 0
-  maxHP: 20
-  damage: 1
+  currentHP: 1000
+  maxHP: 1000
+  damage: 20
   xp: 10
   goldDrop: 2
   spawnX: 2
-  spawnY: -51.61111
+  spawnY: -71.61111
+  hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
+    type: 3}
+  damageParticle: {fileID: 3709272914892494654, guid: 6a2c839b17f927348a5b6ecb39a222da,
+    type: 3}
   runSpeed: 11
   range: 1.1
-  punchInProgress: 0
-  blocking: 0
-  playerInRange: 0
-  isMovement: 0
   grounded: 0
   shakeIntensity: 1
   shakeTime: 0.05
   hitFlashDuration: 0.075
   attackPointRange: 0.3
-  jumpForce: 6
+  jumpVelocity: 10.25
   lPunchAttackPoint: {fileID: 2274571995820024870}
   rPunchAttackPoint: {fileID: 4114484557442842806}
   lKickAttackPoint: {fileID: 1918375343426429024}
@@ -584,3 +585,15 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!114 &4668221511199278331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6683179789092334337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcdcb71c38603864eab18e729d5386bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

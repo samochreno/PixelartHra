@@ -94,51 +94,7 @@ public class MenuManager : MonoBehaviour
         }
         #endregion
 
-        #region Controller Input 1
-        if(Input.GetAxisRaw("ControllerVertical") > 0)
-        {
-            if(isAxisYInUseController == false)
-            {
-                Up();
-                isAxisYInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerVertical") < 0)
-        {
-            if(isAxisYInUseController == false)
-            {
-                Down();
-                isAxisYInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerVertical") == 0)
-        {
-            isAxisYInUseController = false;
-        }
-
-        if(Input.GetAxisRaw("ControllerHorizontal") > 0)
-        {
-            if(isAxisXInUseController == false)
-            {
-                Right();
-                isAxisXInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerHorizontal") < 0)
-        {
-            if(isAxisXInUseController == false)
-            {
-                Left();
-                isAxisXInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerHorizontal") == 0)
-        {
-            isAxisXInUseController = false;
-        }
-        #endregion
-
-        #region Controller Input 2
+        #region Controller Input 
         if(Input.GetAxisRaw("DpadY") > 0)
         {
             if(isAxisYInUseController2 == false)

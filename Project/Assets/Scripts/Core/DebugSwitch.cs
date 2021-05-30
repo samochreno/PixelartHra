@@ -11,7 +11,7 @@ public class DebugSwitch : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Tab))
+        if(Input.GetKeyDown(KeyCode.CapsLock))
         {
             Global.debugMode = !Global.debugMode;
         }

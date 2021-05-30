@@ -27,6 +27,7 @@ public class NPCScript : MonoBehaviour
     public int startFacingSide;
     Vector2 facingDirection;
     [HideInInspector] public bool isOnScreen;
+    PixelSnapper pixelSnapper;
 
     void Awake()
     {
@@ -39,6 +40,7 @@ public class NPCScript : MonoBehaviour
         }
         dialogueRunner = FindObjectOfType<DialogueRunner>();
         target = GetComponent<NPCScript>();
+        pixelSnapper = GetComponent<PixelSnapper>();
     }
 
     public void Update()
@@ -58,6 +60,11 @@ public class NPCScript : MonoBehaviour
                 {
                     Face();
                 }
+            }
+
+            if(isNPC == true)
+            {
+                pixelSnapper.PixelSnap();
             }
         }
     }
@@ -126,7 +133,7 @@ public class NPCScript : MonoBehaviour
             // Check if player is in range and not already in dialogue
             if(playerInRange)
             {
-                if(!playerMovement.isInDialogue)
+                if(!Global.isInDialogue)
                 {
                     StartDialogue();
                 }
@@ -136,19 +143,21 @@ public class NPCScript : MonoBehaviour
 
     public void StartDialogue()
     {
-        playerMovement.isInDialogue = true;
-        dialogueRunner.StartDialogue(target.talkToNode);
-        playerMovement.lastNpc = gameObject;
+        if(Global.isInTab == false && Global.isInDialogue == false && Global.isInCutscene == false && Global.isInFight == false && Global.isInTransition == false)
+        {
+            Global.isInDialogue = true;
+            dialogueRunner.StartDialogue(target.talkToNode);
+            playerMovement.lastNpc = gameObject;
 
-        if(letterSound != "") Global.currentLetterSound = letterSound;
-        else Global.currentLetterSound = Global.defaultLetterSound;
+            if(letterSound != "") Global.currentLetterSound = letterSound;
+            else Global.currentLetterSound = Global.defaultLetterSound;
 
-        if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
-        else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
+            if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
+            else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
 
-        if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
-        else Global.gameManager.TextSpeed("1");
-        
+            if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
+            else Global.gameManager.TextSpeed("1");
+        }
     }
 
     public void Face()
@@ -204,15 +213,5 @@ public class NPCScript : MonoBehaviour
         {
             anim.SetBool("isTalking", false);
         }
-    }
-
-    float newPosX, newPosY;
-
-    public void PixelSnap()
-    {
-        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
-        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
-
-        transform.position = (new Vector2(newPosX, newPosY));
     }
 }

@@ -6,7 +6,6 @@ using Yarn.Unity;
 public class NPCPath : MonoBehaviour 
 {
     Animator anim;
-    [SerializeField] PlayerController playerController;
     [SerializeField] float speed;
     [SerializeField] Vector3 target1, target2;
     Vector3 dirNormalized1, dirNormalized2;
@@ -56,7 +55,7 @@ public class NPCPath : MonoBehaviour
         anim.SetFloat("Horizontal", dirNormalized1.x);
         anim.SetFloat("Vertical", dirNormalized1.y);
         anim.SetBool("isMoving", true);
-        playerController.StopMovement();
+        Global.playerController.StopMovement();
         Global.isInCutscene = true;
     }
 
@@ -64,7 +63,6 @@ public class NPCPath : MonoBehaviour
     {
         anim.SetBool("isMoving", false);
         Global.isInCutscene = false;
-        playerController.StartMovement();
-        GetComponent<NPCScript>().PixelSnap();
+        Global.playerController.StartMovement();
     }
 }

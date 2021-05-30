@@ -6,24 +6,29 @@ public class Enemy : MonoBehaviour
 {
     #region Variables
     public string enemyName;
-    [HideInInspector] public int currentHP;
+    public int currentHP;
     public int maxHP;
     public int damage;
     public int xp;
     public int goldDrop;
     public float spawnX;
     public float spawnY;
+	[SerializeField] GameObject hitParticle;
 	LayerMask fightPlayerLayers;
     SimpleFlash flashEffect;
     [SerializeField] float runSpeed, range;
-    [SerializeField] bool punchInProgress, blocking, playerInRange, isMovement;
-	public bool grounded;
-    [SerializeField] float shakeIntensity, shakeTime, hitFlashDuration, attackPointRange, jumpForce;
+    bool punchInProgress, blocking, playerInRange, isMovement;
+	[HideInInspector] public bool grounded;
+    [SerializeField] float shakeIntensity, shakeTime, hitFlashDuration, attackPointRange, jumpVelocity;
     Animator anim;
     int punchInt, kickInt;
     [SerializeField] Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
     Rigidbody2D body;
     float move, horizontalMove, moveValue;
+	PixelSnapper pixelSnapper;
+	Transform playerPos;
+	FightPlayerController fightPlayerController;
+	bool facingRight;
 
     void Awake()
     {
@@ -34,6 +39,9 @@ public class Enemy : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
 		fightPlayerLayers = Global.fightPlayerLayers;
 		Global.enemyHealthBar.SetHealth(maxHP, currentHP);
+		pixelSnapper = GetComponent<PixelSnapper>();
+		playerPos = Global.fightPlayer.transform;
+		fightPlayerController = Global.fightPlayerController;
     }
 
 	void Update()
@@ -48,20 +56,37 @@ public class Enemy : MonoBehaviour
     #endregion
 
     #region Damage
-    public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration)
+    public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle)
     {
-        currentHP -= damageToTake;
+		if(blocking == false)
+		{
+			// HP
+			currentHP -= damageToTake;
+			if(currentHP <= 0) Die();
 
-        if(currentHP <= 0)
-        {
-            Die();
-        }
+			// Flash, shake, sound...
+			flashEffect.duration = inputHitFlashDuration;
+			flashEffect.Flash();
+			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
+			Global.enemyHealthBar.SetHealth(maxHP, currentHP);
+			Global.audioManager.Play("hit");
+			
+			// Hit particle
+			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
+			hitParticleInstance.transform.parent = Global.particleParentObject.transform;
+			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
 
-        flashEffect.duration = inputHitFlashDuration;
-        flashEffect.Flash();
-        Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
-        Global.enemyHealthBar.SetHealth(maxHP, currentHP);
-        Global.audioManager.Play("hitEnemy");
+			// Damage text
+			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticleEnemyPos) as GameObject;
+			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
+			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
+			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
+			"<cspace=" + Global.defaultTextSpacing + "><font=hpyellow><color=yellow>" + damageToTake.ToString();
+		}
+		else if(blocking == true)
+		{
+			Global.audioManager.Play("blockhit");
+		}
     }
 
     void Die()
@@ -76,55 +101,58 @@ public class Enemy : MonoBehaviour
     #region Movement and AI
     void AI()
     {
-		if(Vector2.Distance(Global.fightPlayer.transform.position, transform.position) < range) playerInRange = true;
+		if(Vector2.Distance(playerPos.position, transform.position) < range) playerInRange = true;
 		else playerInRange = false;
-			
-		if(punchInProgress == false && blocking == false && isMovement == true)
-		{
-			if(Global.fightPlayer.transform.position.x - transform.position.x >= range * -1 && Global.fightPlayer.transform.position.x - transform.position.x <= range) moveValue = 0;
-			else if(Global.fightPlayer.transform.position.x - transform.position.x > range) moveValue = 1;
-			else if(Global.fightPlayer.transform.position.x - transform.position.x < range) moveValue = -1;
 
-			if(Global.fightPlayer.transform.position.x - transform.position.x > 0) FlipToRight();
-			else FlipToLeft();
-				
+		if(punchInProgress == false && blocking == false && isMovement == true)
+		{	
+			if(playerPos.position.x - transform.position.x >= range * -1 && playerPos.position.x - transform.position.x <= range) moveValue = 0;
+			else if(playerPos.position.x - transform.position.x > range) moveValue = 1;
+			else if(playerPos.position.x - transform.position.x < range) moveValue = -1;
+
+			if(blocking == false)
+			{
+				if(playerPos.position.x - transform.position.x > 0) FlipToRight();
+				else FlipToLeft();
+			}
+			
 			horizontalMove = moveValue * runSpeed;
 			move = horizontalMove * Time.fixedDeltaTime;
 			body.velocity = new Vector2(move * 10f, body.velocity.y);
 		}
 
+		if(punchInProgress == true && grounded == true)
+		{
+			moveValue = 0;
+		}
+
 		anim.SetBool("Grounded", grounded);
-		anim.SetBool("PlayerGrounded", Global.fightPlayerController.grounded);
+		anim.SetBool("PlayerGrounded", fightPlayerController.grounded);
 		anim.SetBool("PlayerInRange", playerInRange);
+		anim.SetBool("Movement", isMovement);
+		anim.SetBool("PlayerPunchInProgress", fightPlayerController.punchInProgress);
 
-		PixelSnap();
+		pixelSnapper.PixelSnap();
 
-		if(body.velocity.x != 0) anim.SetFloat("AnimSpeed", 1);
+		if(moveValue != 0 && punchInProgress == false && blocking == false && isMovement == true) anim.SetFloat("AnimSpeed", 1);
+		else anim.SetFloat("AnimSpeed", 0);
     }
 
 	void RandomAI()
 	{
-		anim.SetFloat("Random", Random.value); // Toto budem pouzivat na state machine v animatore ako tu https://www.youtube.com/watch?v=IR437gsoG-M
+		anim.SetFloat("Random", Random.value);
 	}
-
-    float newPosX, newPosY;
-
-    void PixelSnap()
-    {
-        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
-        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
-
-        transform.position = (new Vector2(newPosX, newPosY));
-    }
 
 	void FlipToRight()
 	{
 		transform.localScale = new Vector3(1f, 1f, 1f);
+		facingRight = true;
 	}
 
 	void FlipToLeft()
 	{
 		transform.localScale = new Vector3(-1f, 1f, 1f);
+		facingRight = false;
 	}
 
 	public void ResetDirection()
@@ -154,7 +182,7 @@ public class Enemy : MonoBehaviour
 		if(grounded == true)
 		{
 			grounded = false;
-			body.AddForce(new Vector2(0f, jumpForce * 100));
+			body.velocity = Vector2.up * jumpVelocity;
 		}
 	}
 
@@ -164,6 +192,22 @@ public class Enemy : MonoBehaviour
 		{
 			move = 0;
 		}
+	}
+
+	void BlockOn()
+	{
+		StopMovement();
+		blocking = true;
+	}
+
+	void BlockOff()
+	{
+		blocking = false;
+	}
+
+	void Block()
+	{
+		anim.SetTrigger("Block");
 	}
     #endregion
 
@@ -256,7 +300,6 @@ public class Enemy : MonoBehaviour
 		else if(attackPoint == "rPunch") Attack(rPunchAttackPoint);
 		else if(attackPoint == "lKick") Attack(lKickAttackPoint);
 		else if(attackPoint == "rKick") Attack(rKickAttackPoint);
-		
 		else if(attackPoint == "jumpLPunch") Attack(jumpLPunchAttackPoint);
 		else if(attackPoint == "jumpRPunch") Attack(jumpRPunchAttackPoint);
 	}
@@ -266,7 +309,7 @@ public class Enemy : MonoBehaviour
 		Collider2D[] players = Physics2D.OverlapCircleAll(attackPoint.position, attackPointRange, fightPlayerLayers);
         foreach(Collider2D player in players) 
         {
-            player.transform.parent.gameObject.GetComponent<FightPlayerController>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration);
+            player.transform.parent.gameObject.GetComponent<FightPlayerController>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration, attackPoint, hitParticle);
         }
 	}
 

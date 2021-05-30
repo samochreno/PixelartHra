@@ -5,16 +5,17 @@ using Yarn.Unity;
 
 public class SaveSystem : MonoBehaviour // Save / Load system
 {
-    [SerializeField] GameObject player, characters, dialogueZones;
+    [SerializeField] GameObject characters, dialogueZones;
     [SerializeField] CustomVariableStorage variableStorage;
     [SerializeField] ActivatorStorage activatorStorage;
+    [SerializeField] Inventory inventory;
     [HideInInspector] public int timesPlayed;
-    PlayerController playerScript;
+    StatsManager statsManager;
 
     void Awake() 
     {
+        statsManager = GetComponent<StatsManager>();
         timesPlayed = PlayerPrefs.GetInt("TimesPlayed") + 1;
-        playerScript = player.GetComponent<PlayerController>();
     }
 
     [YarnCommand("save")]
@@ -22,8 +23,10 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     {
         PlayerPrefs.SetInt("TimesPlayed", timesPlayed);
         PlayerPrefs.SetInt("Reset", 0);
+        
+        statsManager.MaxOutHP();
 
-        playerScript.Save(); // Player
+        Global.playerController.Save(); // Player
 
         foreach(Transform child in characters.transform) // NPCs
         {
@@ -40,12 +43,14 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         variableStorage.Save();
 
         activatorStorage.Save();
+
+        inventory.Save();
     }
 
     public void Load() // Loading 
     {
 
-        playerScript.Load(); // Player
+        Global.playerController.Load(); // Player
 
         foreach(Transform child in characters.transform) // NPCs
         {
@@ -62,11 +67,13 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         variableStorage.Load();
 
         activatorStorage.Load();
+
+        inventory.Load();
     }
 
     public void Reset() // Po resete musi vzdy nasledovat Load();
     {
-        playerScript.Reset(); // Player
+        Global.playerController.Reset(); // Player
 
         foreach(Transform child in characters.transform) // NPCs
         {
@@ -83,6 +90,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         variableStorage.Reset();
 
         activatorStorage.Reset();
+
+        inventory.Reset();
         
         StartCoroutine(CoReset());
     }

@@ -31,7 +31,7 @@ public class DialogueControls : MonoBehaviour
             ChangeOptions();
         }
 
-        if(Input.GetButtonDown("Interact"))
+        if(Input.GetButtonDown("Interact") || Input.GetButtonDown("Cancel"))
         {
             if(isOptionDisplayed)
             {
@@ -54,7 +54,7 @@ public class DialogueControls : MonoBehaviour
 
     void ChangeOptions()
     {
-        #region PC Input
+        #region Input
         if(Input.GetAxisRaw("Horizontal") != 0)
         {
             if(isAxisInUse == false)
@@ -67,24 +67,7 @@ public class DialogueControls : MonoBehaviour
         {
             isAxisInUse = false;
         }
-        #endregion
-        
-        #region Controller Input 1
-        if(Input.GetAxisRaw("ControllerHorizontal") != 0)
-        {
-            if(isAxisInUseController == false)
-            {
-                ChangeOption();
-                isAxisInUseController = true;
-            }
-        }
-        if(Input.GetAxisRaw("ControllerHorizontal") == 0)
-        {
-            isAxisInUseController = false;
-        } 
-        #endregion
 
-        #region Controller Input 2
         if(Input.GetAxisRaw("DpadX") != 0)
         {
             if(isAxisInUseController2 == false)

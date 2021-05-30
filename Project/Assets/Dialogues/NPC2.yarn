@@ -42,7 +42,7 @@ Preco
 title: NPC2.Zas
 tags: 
 colorID: 0
-position: 344,-51
+position: 360,-40
 ---
 <<setsprite DialogueFace neutral>>
 Zas si tu?
@@ -51,16 +51,11 @@ Zas si tu?
 title: NPC2.Estekolko
 tags: 
 colorID: 0
-position: 344,171
+position: 360,200
 ---
-<<setsound GameManager typewriter3>>
 <<setsprite DialogueFace neutral>>
-<<textspeed GameManager 0.1>>
-<<textspacing GameManager 0.5>>
 Este kolko krat prides?
 Od teraz sa volas Jebo.
 <<saveandload NPC2 Estekolko>>
-<<textspeed GameManager 0.03>> 
-<<textspacing GameManager 0.25>>
 <<tempsave VariableStorage playerName_Jebo>>
 ===

@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
     GameObject reset;
     [SerializeField] PlayerController playerMovement;
     [SerializeField] FightPlayerController fightPlayerController;
-    [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHitbox2, fightPlayersHolder;
+    [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
     [SerializeField] FightManager fightManager;
     [SerializeField] DialogueUI dialogueUI;
     [SerializeField] Animator countdownPanel, fullscreenPanel, fullscreenPanel2;
@@ -26,10 +26,25 @@ public class GameManager : MonoBehaviour
     [SerializeField] Material flashMaterial;
     [SerializeField] LayerMask fightPlayerLayers;
     [SerializeField] HealthBar playerHealthBar, enemyHealthBar;
+    [SerializeField] Transform particleParentObject;
+    [SerializeField] Transform damageParticlePlayerPos, damageParticleEnemyPos;
+    public SpriteRenderer fightForeground;
+    [SerializeField] GameObject fightCameraFollowParticles;
+    [SerializeField] StatsManager statsManager;
+    [SerializeField] GameObject damageParticle;
     float shakeTimer;
+    [SerializeField] Inventory inventory;
 
     void Awake()
     {
+        Global.inventory = inventory;
+        Global.damageParticle = damageParticle;
+        Global.statsManager = statsManager;
+        Global.playerController = playerMovement;
+        Global.fightCameraFollowParticles = fightCameraFollowParticles;
+        Global.damageParticleEnemyPos = damageParticleEnemyPos;
+        Global.damageParticlePlayerPos = damageParticlePlayerPos;
+        Global.particleParentObject = particleParentObject;
         Global.gameManager = this;
         Global.audioManager = GetComponent<AudioManager>();
         Global.enemyHealthBar = enemyHealthBar;
@@ -43,9 +58,9 @@ public class GameManager : MonoBehaviour
         reset = GameObject.FindWithTag("Reset");
         saveScript = GetComponent<SaveSystem>();
         fightPlayersHitbox.SetActive(false);
-        fightPlayersHitbox2.SetActive(false);
         HPBarsAndFacesOff();
         dialogueTextAnimator.textSpacing = Global.defaultTextSpacing;
+        fightForeground.enabled = false;
     }
 
     void Start()
@@ -72,13 +87,12 @@ public class GameManager : MonoBehaviour
 
     public void FightStart()
     {
-        // If player is in: Dialogue, Transition, Fight, Cutscene? -> The fight wont start
-        if(playerMovement.isInDialogue == false && Global.isInTransition == false && Global.isInFight == false && Global.isInCutscene == false)
+        if(Global.isInFight == false)
         {
             fightTransition.SetTrigger("Transition");
             playerMovement.StopMovement(); // Stop player's movement
             Global.isInFight = true;
-            fightPlayerController.RefreshHealthBar();
+            fightPlayerController.RefreshHPBar();
         }
     }
 
@@ -88,12 +102,17 @@ public class GameManager : MonoBehaviour
 
         playersHitbox.SetActive(false); // Turning on / off hitboxes for camera swap
         fightPlayersHitbox.SetActive(true);
-        fightPlayersHitbox2.SetActive(true);
         fightPlayersHolder.SetActive(false);
 
         fightPlayerController.ResetDirection();
 
         fightManager.SpawnEnemy(Global.publicEnemyID);
+    }
+
+    public void ActualFightStart()
+    {
+        fightPlayerController.StartMovement();
+        Global.fightManager.StartEnemyMovement();
     }
 
     public void FightEnd()
@@ -107,12 +126,12 @@ public class GameManager : MonoBehaviour
 
             playersHitbox.SetActive(true); // Turning on / off hitboxes for camera swap
             fightPlayersHitbox.SetActive(false);
-            fightPlayersHitbox2.SetActive(false);
             fightPlayersHolder.SetActive(true);
 
             fightManager.DestroyEnemies();
 
             HPBarsAndFacesOff();
+            fightForeground.enabled = false;
         }
     }
 

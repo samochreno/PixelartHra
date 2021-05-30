@@ -6,24 +6,19 @@ using UnityEngine.SceneManagement;
 public class FightPlayerController : MonoBehaviour
 {
 	#region Variables
-	[SerializeField] int currentHP, maxHP, damage;
-	[SerializeField] float shakeIntensity = 1f, shakeTime = 0.05f, hitFlashDuration = 0.075f;
-	[SerializeField] float jumpForce;
-	[SerializeField] bool airControl;
-	public bool grounded;
+	[SerializeField] float jumpVelocity;
+	bool airControl = true;
+	[HideInInspector] public bool grounded, blocking, facingRight, punchInProgress;
 	Rigidbody2D body;
-	[SerializeField] bool facingRight = true, jump, block, isMovement, punch, kick, blocking, punchInProgress;
-	[SerializeField] public Animator anim;
+	bool jump, block, isMovement, punch, kick;
+	Animator anim;
 	float horizontalMove, move;
-	[SerializeField] float runSpeed = 11f;
-	public Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, 
-	jumpLPunchAttackPoint, jumpRPunchAttackPoint;
-	[SerializeField] float attackRange = 0.5f;
+	public Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
 	[SerializeField] LayerMask enemyLayers;
 	int punchInt, kickInt;
-	[SerializeField] BoxCollider2D fullHitbox;
 	SimpleFlash flashEffect;
-
+	PixelSnapper pixelSnapper;
+	int moveValue;
 
 	void Awake()
 	{
@@ -31,23 +26,19 @@ public class FightPlayerController : MonoBehaviour
 		body = GetComponent<Rigidbody2D>();
 		Global.fightPlayerController = this;
 		flashEffect = GetComponent<SimpleFlash>();
+		pixelSnapper = GetComponent<PixelSnapper>();
+		anim = GetComponent<Animator>();
 	}
-	
+
 	void Start()
 	{
-		RefreshHealthBar();
+		Global.playerHealthBar.SetHealth(1, 1);
 	}
 
 	void Update() 
 	{
 		RefreshInput();
-		PixelSnap();
-	}
-
-	void FixedUpdate()
-	{
 		Move();
-		PixelSnap();
 	}
 	#endregion
 
@@ -56,29 +47,40 @@ public class FightPlayerController : MonoBehaviour
 	{
 		if(isMovement == true)
 		{
-			block = Input.GetButton("Block");
-			jump = Input.GetButton("Jump");
-			punch = Input.GetButtonDown("Attack1");
-			kick = Input.GetButtonDown("Attack2");
+			if(Input.GetButtonDown("Block") == true) block = true;
+			else block = false;
+
+			if(Input.GetButtonDown("Attack1") == true) punch = true;
+			else punch = false;
+
+			if(Input.GetButtonDown("Attack2") == true) kick = true;
+			else kick = false;
+
+			if(block == false)
+			{
+				if(Input.GetAxisRaw("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed;
+				else if(Input.GetAxisRaw("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed;
+				else horizontalMove = 0f;
+			}
+			else
+			{
+				horizontalMove = 0f;
+			}
+
 			move = horizontalMove * Time.fixedDeltaTime;
 
-			if(block == false) horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
-			else horizontalMove = 0f;
+			if(block == false && Input.GetButton("Jump") == true && grounded == true || block == false && Input.GetButtonDown("Jump"))
+			{
+				jump = true;
+			}
+			else jump = false;
 		}
 	}
 
-    float newPosX, newPosY;
-
-    void PixelSnap()
-    {
-        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
-        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
-
-        transform.position = (new Vector2(newPosX, newPosY));
-    }
-
 	public void Move()
 	{
+		pixelSnapper.PixelSnap();
+
 		if(grounded == true || airControl == true)
 		{
 			if(facingRight == true) anim.SetFloat("AnimSpeed", body.velocity.x);
@@ -91,34 +93,13 @@ public class FightPlayerController : MonoBehaviour
 			else if(move < 0 && facingRight) Flip();
 		}
 
-		if(grounded == true)
-		{
-			anim.SetBool("Grounded", true);
-
-			if(block == true)
-			{
-				blocking = true;
-				anim.SetBool("Blocking", true);
-			}
-			else
-			{
-				blocking = false;
-				anim.SetBool("Blocking", false);
-			}
-		}
-
-		if(grounded == true && jump == true)
-		{
-			Jump();
-		}
-
 		if(grounded == false)
 		{
 			anim.SetBool("Grounded", false);
 			
 			if(blocking == false && punchInProgress == false)
 			{
-				if(punch == true && punchInt % 2 == 0) JumpLPunch();
+				if(punch == true && punchInt % 2 == 0) JumpLPunch(); 
 				else if(punch == true && punchInt % 2 == 1) JumpRPunch();
 				else if(kick == true && kickInt % 2 == 0) JumpLKick();
 				else if(kick == true && kickInt % 2 == 1) JumpRKick();
@@ -127,12 +108,40 @@ public class FightPlayerController : MonoBehaviour
 		
 		if(grounded == true)
 		{
+			anim.SetBool("Grounded", true);
+
+			if(block == true && blocking == false)
+			{
+				Block();
+			}
+
 			if(blocking == false && punchInProgress == false)
 			{
 				if(punch == true && punchInt % 2 == 0) LPunch();
 				else if(punch == true && punchInt % 2 == 1) RPunch();
 				else if(kick == true && kickInt % 2 == 0) LKick();
 				else if(kick == true && kickInt % 2 == 1) RKick();
+			}
+
+			if(punchInProgress == true)
+			{
+				move = 0;
+				grounded = true;
+			}
+
+			Global.statsManager.canDoubleJump = true;
+		}
+
+		if(jump == true)
+		{
+			if(grounded == true)
+			{
+				Jump();
+			}
+			else if(Global.statsManager.canDoubleJump == true)
+			{
+				Jump();
+				Global.statsManager.canDoubleJump = false;
 			}
 		}
 	}
@@ -142,6 +151,7 @@ public class FightPlayerController : MonoBehaviour
 		if(punchInProgress == true)
 		{
 			move = 0;
+			grounded = true;
 		}
 	}
 
@@ -191,18 +201,24 @@ public class FightPlayerController : MonoBehaviour
 	void Jump()
 	{
 		grounded = false;
-		body.AddForce(new Vector2(0f, jumpForce * 100));
 		anim.SetTrigger("Jump");
+		body.velocity = Vector2.up * jumpVelocity;
 	}
 
 	void BlockOn()
 	{
-		fullHitbox.enabled = false;
+		StopMovement();
+		blocking = true;
 	}
 
 	void BlockOff()
 	{
-		fullHitbox.enabled = true;
+		blocking = false;
+	}
+
+	void Block()
+	{
+		anim.SetTrigger("Block");
 	}
 	#endregion
 
@@ -299,20 +315,20 @@ public class FightPlayerController : MonoBehaviour
 		else if(attackPoint == "rPunch") Attack(rPunchAttackPoint);
 		else if(attackPoint == "lKick") Attack(lKickAttackPoint);
 		else if(attackPoint == "rKick") Attack(rKickAttackPoint);
-		
 		else if(attackPoint == "jumpLPunch") Attack(jumpLPunchAttackPoint);
 		else if(attackPoint == "jumpRPunch") Attack(jumpRPunchAttackPoint);
 	}
 
 	void Attack(Transform attackPoint)
 	{
-		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers);
+		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.attackRange, enemyLayers);
 
 		foreach(Collider2D enemy in hitEnemies)
 		{
 			if(enemy.transform.parent.gameObject.GetComponent<Enemy>() != null)
 			{
-				enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration);
+				enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(Global.statsManager.damage, Global.statsManager.shakeIntensity, 
+				Global.statsManager.shakeTime, Global.statsManager.hitFlashDuration, attackPoint, Global.statsManager.hitParticle);
 			}
 		}
 	}
@@ -321,46 +337,62 @@ public class FightPlayerController : MonoBehaviour
 	{
 		Global.enemyHealthBar.SetHealth(1, 1);
 	}
-
+	/*
 	void OnDrawGizmosSelected()
 	{
-		Gizmos.DrawWireSphere(lPunchAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(rPunchAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(lKickAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(rKickAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(jumpLPunchAttackPoint.position, attackRange);
-		Gizmos.DrawWireSphere(jumpRPunchAttackPoint.position, attackRange);
-	}
-
+		Gizmos.DrawWireSphere(lPunchAttackPoint.position, Global.statsManager.attackRange);
+		Gizmos.DrawWireSphere(rPunchAttackPoint.position, Global.statsManager.attackRange);
+		Gizmos.DrawWireSphere(lKickAttackPoint.position, Global.statsManager.attackRange);
+		Gizmos.DrawWireSphere(rKickAttackPoint.position, Global.statsManager.attackRange);
+		Gizmos.DrawWireSphere(jumpLPunchAttackPoint.position, Global.statsManager.attackRange);
+		Gizmos.DrawWireSphere(jumpRPunchAttackPoint.position, Global.statsManager.attackRange);
+	}*/
 	#endregion
 
 	#region Damage
-	public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration)
+	public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle)
 	{
-        currentHP -= damageToTake;
+		if(blocking == false)
+		{
+			// HP
+			Global.statsManager.currentHP -= damageToTake;
+			if(Global.statsManager.currentHP <= 0) Die();
 
-        if(currentHP <= 0)
-        {
-            Die();
-        }
+			// Flash, shake, sound...
+			flashEffect.duration = inputHitFlashDuration;
+			flashEffect.Flash();
+			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
+			RefreshHPBar();
+			Global.audioManager.Play("hit");
 
-        flashEffect.duration = inputHitFlashDuration;
-        flashEffect.Flash();
-        Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
-        RefreshHealthBar();
-        Global.audioManager.Play("hitEnemy");
+			// Hit particle
+			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
+			hitParticleInstance.transform.parent = Global.particleParentObject;
+			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
+
+			// Damage text
+			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticlePlayerPos) as GameObject;
+			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
+			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
+			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
+			"<cspace=" + Global.defaultTextSpacing + "><font=hpyellow><color=yellow>" + damageToTake.ToString();
+		}
+		else if(blocking == true)
+		{
+			Global.audioManager.Play("blockhit");
+		}
 	}
 
 	void Die()
 	{
-		RefreshHealthBar();
+		RefreshHPBar();
 		Global.ResetTemp();
 		SceneManager.LoadScene("GameOver");
 	}
 
-	public void RefreshHealthBar()
+	public void RefreshHPBar()
 	{
-		Global.playerHealthBar.SetHealth(maxHP, currentHP);
+		Global.playerHealthBar.SetHealth(Global.statsManager.maxHP, Global.statsManager.currentHP);
 	}
 	#endregion
 }

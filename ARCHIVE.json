@@ -1,16 +1,16 @@
 {
   "reconstructed_at": "2026-11-30T00:40:45.161460+00:00",
-  "backup": "Game 17.5.2021 (Core AI Done).zip",
-  "backup_sha256": "e6e7ec8ecc5f9404c0e6ad0d60ae2d238650e2935561e7fb960ae06ae946b9de",
-  "snapshot_date": "2021-05-17T12:00:00+02:00",
+  "backup": "Game 30.5.2021 (Inventory skoro done).zip",
+  "backup_sha256": "3742b18deec10f93f5688cd81991a519068746783eab33f7c70526d4b3afcf6d",
+  "snapshot_date": "2021-05-30T12:00:00+02:00",
   "date_basis": "Date from backup filename; unknown time represented as 12:00 Europe/Bratislava.",
   "source_in_this_backup": true,
-  "source_snapshot": "Game 17.5.2021 (Core AI Done).zip",
-  "source_file_count": 1437,
+  "source_snapshot": "Game 30.5.2021 (Inventory skoro done).zip",
+  "source_file_count": 1261,
   "original_project_prefix": "Game/Project/",
   "windows_executables_in_backup": [
     "Game/App/Game.exe",
     "Game/App/UnityCrashHandler32.exe"
   ],
-  "release_tag": "snapshot-2021-05-17"
+  "release_tag": "snapshot-2021-05-30"
 }

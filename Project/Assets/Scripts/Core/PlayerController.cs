@@ -11,14 +11,13 @@ public class PlayerController : MonoBehaviour
     float speed = 4.75f, playerX, playerY, playerHorizontal, playerVertical;
     [HideInInspector] public Vector2 movementDirection, movement;
     bool isMovement;
-    [SerializeField] SaveSystem saveScript;
-    [HideInInspector] public bool isInDialogue;
     [SerializeField] DialogueRunner dialogueRunner;
     [SerializeField] HealthBar healthBar;
     [HideInInspector] public GameObject lastNpc;
     [SerializeField] GameObject interactObject;
     public Vector2 keyboardRoomPosition;
     public Vector2 startingPosition;
+    PixelSnapper pixelSnapper;
 
     void Awake()
     {
@@ -26,6 +25,7 @@ public class PlayerController : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         isMovement = true;
+        pixelSnapper = GetComponent<PixelSnapper>();
     }
     #endregion
 
@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
             Movement2();
         }
 
-        PixelSnap();
+        pixelSnapper.PixelSnap();
     }
 
     void FixedUpdate()
@@ -49,12 +49,12 @@ public class PlayerController : MonoBehaviour
             Movement1();
         }
         
-        PixelSnap();
+        pixelSnapper.PixelSnap();
     }
 
     void Movement1()
     {
-        body.velocity = movementDirection * speed; // Cela dlzka animacie (7 framov) = 3,375 / speed a vynasobit cisla za desatinnou ciarkou 60kou
+        body.velocity = movementDirection * speed;
 
         if(movementDirection != Vector2.zero)
         {
@@ -65,23 +65,13 @@ public class PlayerController : MonoBehaviour
 
     void Movement2()
     {
-        movementDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        if(Input.GetAxisRaw("Horizontal") > 0f) movementDirection.x = 1;
+        else if(Input.GetAxisRaw("Horizontal") < 0f) movementDirection.x = -1f;
+        else movementDirection.x = 0f;
 
-        if(Input.GetAxisRaw("ControllerHorizontal") > 0f) movementDirection.x = 1;
-        else if(Input.GetAxisRaw("ControllerHorizontal") < 0f) movementDirection.x = -1f;
-
-        if(Input.GetAxisRaw("ControllerVertical") > 0f) movementDirection.y = 1f;
-        else if(Input.GetAxisRaw("ControllerVertical") < 0f) movementDirection.y = -1;
-    }
-
-    float newPosX, newPosY;
-
-    void PixelSnap()
-    {
-        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
-        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
-
-        transform.position = (new Vector2(newPosX, newPosY));
+        if(Input.GetAxisRaw("Vertical") > 0f) movementDirection.y = 1f;
+        else if(Input.GetAxisRaw("Vertical") < 0f) movementDirection.y = -1;
+        else movementDirection.y = 0f;
     }
 
     public void StopMovement()
@@ -107,13 +97,13 @@ public class PlayerController : MonoBehaviour
     #region Dialogue
     public void DialogueStart()
     {
-        isInDialogue = true;
+        Global.isInDialogue = true;
         StopMovement();
     }
 
     public void DialogueEnd()
     {
-        isInDialogue = false;
+        Global.isInDialogue = false;
         StartMovement();
         NPCStopTalkingAnimation();
     }
