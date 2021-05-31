@@ -19,6 +19,7 @@ public class FightPlayerController : MonoBehaviour
 	SimpleFlash flashEffect;
 	PixelSnapper pixelSnapper;
 	int moveValue;
+	bool canDoubleJump;
 
 	void Awake()
 	{
@@ -58,8 +59,8 @@ public class FightPlayerController : MonoBehaviour
 
 			if(block == false)
 			{
-				if(Input.GetAxisRaw("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed;
-				else if(Input.GetAxisRaw("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed;
+				if(Input.GetAxisRaw("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed();
+				else if(Input.GetAxisRaw("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed();
 				else horizontalMove = 0f;
 			}
 			else
@@ -129,7 +130,7 @@ public class FightPlayerController : MonoBehaviour
 				grounded = true;
 			}
 
-			Global.statsManager.canDoubleJump = true;
+			if(Global.statsManager.canDoubleJump() == true) canDoubleJump = true;
 		}
 
 		if(jump == true)
@@ -138,10 +139,10 @@ public class FightPlayerController : MonoBehaviour
 			{
 				Jump();
 			}
-			else if(Global.statsManager.canDoubleJump == true)
+			else if(canDoubleJump == true)
 			{
 				Jump();
-				Global.statsManager.canDoubleJump = false;
+				canDoubleJump = false;
 			}
 		}
 	}
@@ -321,14 +322,14 @@ public class FightPlayerController : MonoBehaviour
 
 	void Attack(Transform attackPoint)
 	{
-		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.attackRange, enemyLayers);
+		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.attackRange(), enemyLayers);
 
 		foreach(Collider2D enemy in hitEnemies)
 		{
 			if(enemy.transform.parent.gameObject.GetComponent<Enemy>() != null)
 			{
-				enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(Global.statsManager.damage, Global.statsManager.shakeIntensity, 
-				Global.statsManager.shakeTime, Global.statsManager.hitFlashDuration, attackPoint, Global.statsManager.hitParticle);
+				enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(Global.statsManager.damage(), Global.statsManager.shakeIntensity(), 
+				Global.statsManager.shakeTime(), Global.statsManager.hitFlashDuration(), attackPoint, Global.statsManager.hitParticle());
 			}
 		}
 	}
@@ -392,7 +393,7 @@ public class FightPlayerController : MonoBehaviour
 
 	public void RefreshHPBar()
 	{
-		Global.playerHealthBar.SetHealth(Global.statsManager.maxHP, Global.statsManager.currentHP);
+		Global.playerHealthBar.SetHealth(Global.statsManager.maxHP(), Global.statsManager.currentHP);
 	}
 	#endregion
 }

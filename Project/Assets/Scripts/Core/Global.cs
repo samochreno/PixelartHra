@@ -5,16 +5,17 @@ using Cinemachine;
 
 public class Global : MonoBehaviour
 {
-    public static GameObject player;
-    public static GameObject fightPlayer;
-    public static float defaultTextSpeed = 0.03f;
-    public static string defaultTextSpacing = "0.25";
     public static bool isInFight;
     public static bool isInTransition;
     public static bool isInCutscene;
     public static bool isInDialogue;
     public static bool isInTab;
     public static bool isInKeyboardRoom;
+    
+    public static GameObject player;
+    public static GameObject fightPlayer;
+    public static float defaultTextSpeed = 0.03f;
+    public static string defaultTextSpacing = "0.25";
     public static int publicEnemyID = 0;
     public static CinemachineVirtualCamera currentCam;
     public static float pixelSnap = 0.05555556f;

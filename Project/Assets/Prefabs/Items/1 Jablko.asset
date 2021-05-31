@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemID: 1
   itemName: Jablko
-  description: Vyjebane ujebane jablko. Dava 5000 bonus hp.
+  description: Vyjebane ujebane jablko. Dava 500 bonus hp.
   isEmpty: 0
   isWeapon: 0
   damage: 0
@@ -24,7 +24,9 @@ MonoBehaviour:
   shakeTime: 0
   hitFlashDuration: 0
   isArmor: 1
-  armorHP: 5000
+  armor: 500
   isBoots: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
+  isConsumable: 0
+  hpHeal: 0

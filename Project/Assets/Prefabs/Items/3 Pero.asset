@@ -25,7 +25,9 @@ MonoBehaviour:
   shakeTime: 0.35
   hitFlashDuration: 0.5
   isArmor: 0
-  armorHP: 0
+  armor: 0
   isBoots: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
+  isConsumable: 0
+  hpHeal: 0

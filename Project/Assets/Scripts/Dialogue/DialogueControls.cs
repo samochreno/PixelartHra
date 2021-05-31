@@ -35,8 +35,7 @@ public class DialogueControls : MonoBehaviour
         {
             if(isOptionDisplayed)
             {
-                SelectCurrentOption();
-
+                if(Input.GetButtonDown("Interact")) SelectCurrentOption();
             }
             else
             {
@@ -46,7 +45,7 @@ public class DialogueControls : MonoBehaviour
                 }
                 else
                 {
-                    dialogueUI.MarkLineComplete();
+                    if(Input.GetButtonDown("Interact")) dialogueUI.MarkLineComplete();
                 }
             }
         }

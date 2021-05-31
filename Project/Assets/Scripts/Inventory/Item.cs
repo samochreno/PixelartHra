@@ -21,4 +21,6 @@ public class Item : ScriptableObject
     public bool isBoots;
         public float bonusRunSpeed;
         public bool canDoubleJump;
+    public bool isConsumable;
+        public int hpHeal;
 }

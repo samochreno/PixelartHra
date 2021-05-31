@@ -6,15 +6,14 @@ using Febucci.UI;
 public class Inventory : MonoBehaviour
 {
     #region Variables
-    [SerializeField] GameObject box, statsBox, inventoryBox, quitGameBox, controlsBox;
-
+    [SerializeField] GameObject box, statsBox, inventoryBox, quitGameBox, controlsBox, usingItemObject, infoBox;
+    [SerializeField] Item emptyItem;
     [System.Serializable]
     public class PlaceAndItem
     {
         public Item item;
         public int placeInList;
     }
-
     public Item currentWeapon, currentArmor, currentBoots;
     public Item[] globalItems;
     public PlaceAndItem[] currentItems;
@@ -26,7 +25,6 @@ public class Inventory : MonoBehaviour
         foreach(PlaceAndItem thisItem in currentItems) if(thisItem.item.itemID == 0) emptySlotCounter += 1;
         return emptySlotCounter;
     }
-
     [System.Serializable]
     public class UIItem
     {
@@ -41,7 +39,6 @@ public class Inventory : MonoBehaviour
     bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
     [SerializeField] TMPro.TMP_FontAsset hpYellow, hpWhite, hp;
     bool isInBox, isInStatsBox, isInInventoryBox, isInQuitGameBox, isInControlsBox;
-
     [System.Serializable]
     public class BoxButton
     {
@@ -54,9 +51,22 @@ public class Inventory : MonoBehaviour
     public BoxButton[] boxButtons;
     public int quitChoiceInt;
     [SerializeField] TMPro.TextMeshPro quitChoice1, quitChoice2;
+    bool isInUsingItem;
+    [SerializeField] TMPro.TextMeshPro usingItem1, usingItem2, usingItem3;
+    int usingItemInt;
+    bool isInInfoBox;
+    bool infoIsTyping;
+    [SerializeField] TextAnimator infoAnimator;
+    [SerializeField] TextAnimatorPlayer infoAnimatorPlayer;
+    [SerializeField] TMPro.TextMeshPro infoText;
+    bool droppedItem;
+    [SerializeField] TMPro.TextMeshPro weaponText, damageText, armorText, healthText, bootsText, runspeedText, levelText, xpText;
 
     void Awake()
     {
+        infoAnimator.textSpacing = Global.defaultTextSpacing;
+        infoBox.SetActive(false);
+        usingItemObject.SetActive(false);
         box.SetActive(false);
         statsBox.SetActive(false);
         inventoryBox.SetActive(false);
@@ -150,97 +160,97 @@ public class Inventory : MonoBehaviour
     {
         if(Input.GetButtonDown("Inventory")) ToggleTab();
 
+        #region PC Input
+        if(Input.GetAxisRaw("Horizontal") > 0)
+        {
+            if(isAxisXInUse == false)
+            {
+                Right();
+                isAxisXInUse = true;
+            }
+        }
+        if(Input.GetAxisRaw("Horizontal") < 0)
+        {
+            if(isAxisXInUse == false)
+            {
+                Left();
+                isAxisXInUse = true;
+            }
+        }
+        if(Input.GetAxisRaw("Horizontal") == 0)
+        {
+            isAxisXInUse = false;
+        }
+
+        if(Input.GetAxisRaw("Vertical") > 0)
+        {
+            if(isAxisYInUse == false)
+            {
+                Up();
+                isAxisYInUse = true;
+            }
+        }
+        if(Input.GetAxisRaw("Vertical") < 0)
+        {
+            if(isAxisYInUse == false)
+            {
+                Down();
+                isAxisYInUse = true;
+            }
+        }
+        if(Input.GetAxisRaw("Vertical") == 0)
+        {
+            isAxisYInUse = false;
+        }
+        #endregion
+
+        #region Controller Input
+        if(Input.GetAxisRaw("DpadX") > 0)
+        {
+            if(isAxisXInUseController2 == false)
+            {
+                Right();
+                isAxisXInUseController2 = true;
+            }
+        }
+        if(Input.GetAxisRaw("DpadX") < 0)
+        {
+            if(isAxisXInUseController2 == false)
+            {
+                Left();
+                isAxisXInUseController2 = true;
+            }
+        }
+        if(Input.GetAxisRaw("DpadX") == 0)
+        {
+            isAxisXInUseController2 = false;
+        }
+
+        if(Input.GetAxisRaw("DpadY") > 0)
+        {
+            if(isAxisYInUseController2 == false)
+            {
+                Up();
+                isAxisYInUseController2 = true;
+            }
+        }
+        if(Input.GetAxisRaw("DpadY") < 0)
+        {
+            if(isAxisYInUseController2 == false)
+            {
+                Down();
+                isAxisYInUseController2 = true;
+            }
+        }
+        if(Input.GetAxisRaw("DpadY") == 0)
+        {
+            isAxisYInUseController2 = false;
+        }
+        #endregion
+
         if(Global.isInTab == true)
         {
             ColorLetters();
-
-            #region PC Input
-            if(Input.GetAxisRaw("Horizontal") > 0)
-            {
-                if(isAxisXInUse == false)
-                {
-                    Right();
-                    isAxisXInUse = true;
-                }
-            }
-            if(Input.GetAxisRaw("Horizontal") < 0)
-            {
-                if(isAxisXInUse == false)
-                {
-                    Left();
-                    isAxisXInUse = true;
-                }
-            }
-            if(Input.GetAxisRaw("Horizontal") == 0)
-            {
-                isAxisXInUse = false;
-            }
-
-            if(Input.GetAxisRaw("Vertical") > 0)
-            {
-                if(isAxisYInUse == false)
-                {
-                    Up();
-                    isAxisYInUse = true;
-                }
-            }
-            if(Input.GetAxisRaw("Vertical") < 0)
-            {
-                if(isAxisYInUse == false)
-                {
-                    Down();
-                    isAxisYInUse = true;
-                }
-            }
-            if(Input.GetAxisRaw("Vertical") == 0)
-            {
-                isAxisYInUse = false;
-            }
-            #endregion
-
-            #region Controller Input
-            if(Input.GetAxisRaw("DpadX") > 0)
-            {
-                if(isAxisXInUseController2 == false)
-                {
-                    Right();
-                    isAxisXInUseController2 = true;
-                }
-            }
-            if(Input.GetAxisRaw("DpadX") < 0)
-            {
-                if(isAxisXInUseController2 == false)
-                {
-                    Left();
-                    isAxisXInUseController2 = true;
-                }
-            }
-            if(Input.GetAxisRaw("DpadX") == 0)
-            {
-                isAxisXInUseController2 = false;
-            }
-
-            if(Input.GetAxisRaw("DpadY") > 0)
-            {
-                if(isAxisYInUseController2 == false)
-                {
-                    Up();
-                    isAxisYInUseController2 = true;
-                }
-            }
-            if(Input.GetAxisRaw("DpadY") < 0)
-            {
-                if(isAxisYInUseController2 == false)
-                {
-                    Down();
-                    isAxisYInUseController2 = true;
-                }
-            }
-            if(Input.GetAxisRaw("DpadY") == 0)
-            {
-                isAxisYInUseController2 = false;
-            }
-            #endregion
         
             if(Input.GetButtonDown("Interact"))
             {
@@ -277,25 +287,70 @@ public class Inventory : MonoBehaviour
                     }
                     else
                     {
-                        BackToBox();
                         Global.audioManager.Play("confirm");
+                        BackToBox();
                     }
                 }
                 else if(isInStatsBox == true)
                 {
-                    BackToBox();
                     Global.audioManager.Play("confirm");
+                    BackToBox();
                 }
                 else if(isInControlsBox == true)
                 {
-                    BackToBox();
                     Global.audioManager.Play("confirm");
+                    BackToBox();
+                }
+                else if(isInInventoryBox == true)
+                {
+                    if(currentUIItem.item.itemID != 0 && isInUsingItem == false)
+                    {
+                        Global.audioManager.Play("confirm");
+                        OpenUsingItem();
+                    }
+                    else if(isInUsingItem == true && isInInfoBox == false)
+                    {
+                        Global.audioManager.Play("confirm");
+
+                        if(usingItemInt == 1)
+                        {
+                            OpenInfoBox();
+                        }
+                        else if(usingItemInt == 2)
+                        {
+                            UseItem(currentUIItem.ID);
+                        }
+                        else if(usingItemInt == 3)
+                        {
+                            DropItem(currentUIItem.ID);
+                        }
+                    }
+                    else if(isInUsingItem == true && isInInfoBox == true && infoIsTyping == false)
+                    {
+                        infoText.ClearMesh(true);
+                        infoBox.SetActive(false);
+                        isInInfoBox = false;
+                        Global.audioManager.Play("confirm");
+
+                        if(droppedItem == true)
+                        {
+                            droppedItem = false;
+                            isInUsingItem = false;
+                            usingItemObject.SetActive(false);
+                            Global.audioManager.Play("confirm");
+                        }
+                    }
+                    else if(isInUsingItem == true && isInInfoBox == true && infoIsTyping == true)
+                    {
+                        infoAnimatorPlayer.SkipTypewriter();
+                        infoIsTyping = false;
+                    }
                 }
             }
 
             if(Input.GetButtonDown("Cancel"))
             {
-                if(isInInventoryBox == true || isInStatsBox == true || isInQuitGameBox == true || isInControlsBox == true)
+                if(isInInventoryBox == true && isInUsingItem == false && isInInfoBox == false || isInStatsBox == true || isInQuitGameBox == true || isInControlsBox == true)
                 {
                     BackToBox();
                     Global.audioManager.Play("confirm");
@@ -303,6 +358,32 @@ public class Inventory : MonoBehaviour
                 else if(isInBox == true)
                 {
                     TabOff();
+                }
+                else if(isInUsingItem == true && isInInfoBox == false)
+                {
+                    isInUsingItem = false;
+                    usingItemObject.SetActive(false);
+                    Global.audioManager.Play("confirm");
+                }
+                else if(isInUsingItem == true && isInInfoBox == true && infoIsTyping == false)
+                {
+                    infoText.ClearMesh(true);
+                    infoBox.SetActive(false);
+                    isInInfoBox = false;
+                    Global.audioManager.Play("confirm");
+
+                    if(droppedItem == true)
+                    {
+                        droppedItem = false;
+                        isInUsingItem = false;
+                        usingItemObject.SetActive(false);
+                        Global.audioManager.Play("confirm");
+                    }
+                }
+                else if(isInUsingItem == true && isInInfoBox == true && infoIsTyping == true)
+                {
+                    infoAnimatorPlayer.SkipTypewriter();
+                    infoIsTyping = false;
                 }
             }
         }
@@ -312,31 +393,99 @@ public class Inventory : MonoBehaviour
     {
         if(isInInventoryBox == true)
         {
-            foreach(UIItem thisItem in uiItems)
+            if(isInUsingItem == false)
             {
-                if(thisItem.item.itemID != 0)
+                foreach(UIItem thisItem in uiItems)
                 {
-                    if(currentUIItem.ID == thisItem.ID)
+                    if(thisItem.item.itemID != 0)
                     {
-                        thisItem.text.color = Color.yellow;
-                        thisItem.text.font = hpYellow;
+                        if(currentUIItem.ID == thisItem.ID)
+                        {
+                            thisItem.text.color = Color.yellow;
+                            thisItem.text.font = hpYellow;
+                        }
+                        else if(currentUIItem.ID != thisItem.ID)
+                        {
+                            thisItem.text.color = Color.white;
+                            thisItem.text.font = hpWhite;
+                        }
                     }
-                    else if(currentUIItem.ID != thisItem.ID)
+                    else if(thisItem.item.itemID == 0)
                     {
-                        thisItem.text.color = Color.white;
-                        thisItem.text.font = hpWhite;
+                        if(currentUIItem.ID == thisItem.ID)
+                        {
+                            thisItem.text.color = Color.yellow;
+                            thisItem.text.font = hp;
+                        }
+                        else if(currentUIItem.ID != thisItem.ID)
+                        {
+                            thisItem.text.color = new Color32(168, 168, 168, 255);
+                            thisItem.text.font = hp;
+                        }
                     }
                 }
-                else if(thisItem.item.itemID == 0)
+            }
+            else if(isInUsingItem == true && isInInfoBox == false)
+            {
+                if(usingItemInt == 1)
+                {
+                    usingItem1.color = Color.yellow;
+                    usingItem1.font = hpYellow;
+
+                    usingItem2.color = Color.white;
+                    usingItem2.font = hpWhite;
+                    
+                    usingItem3.color = Color.white;
+                    usingItem3.font = hpWhite;
+                }
+                else if(usingItemInt == 2)
+                {
+                    usingItem1.color = Color.white;
+                    usingItem1.font = hpWhite;
+
+                    usingItem2.color = Color.yellow;
+                    usingItem2.font = hpYellow;
+                    
+                    usingItem3.color = Color.white;
+                    usingItem3.font = hpWhite;
+                }
+                else if(usingItemInt == 3)
+                {
+                    usingItem1.color = Color.white;
+                    usingItem1.font = hpWhite;
+
+                    usingItem2.color = Color.white;
+                    usingItem2.font = hpWhite;
+                    
+                    usingItem3.color = Color.yellow;
+                    usingItem3.font = hpYellow;
+                }
+
+                foreach(UIItem thisItem in uiItems)
                 {
                     if(currentUIItem.ID == thisItem.ID)
                     {
                         thisItem.text.color = Color.yellow;
                         thisItem.text.font = hp;
                     }
-                    else if(currentUIItem.ID != thisItem.ID)
+                }
+            }
+            else if(isInUsingItem == true && isInInfoBox == true)
+            {
+                usingItem1.color = Color.white;
+                usingItem1.font = hpWhite;
+
+                usingItem2.color = Color.white;
+                usingItem2.font = hpWhite;
+                    
+                usingItem3.color = Color.white;
+                usingItem3.font = hpWhite;
+
+                foreach(UIItem thisItem in uiItems)
+                {
+                    if(currentUIItem.ID == thisItem.ID)
                     {
-                        thisItem.text.color = new Color32(168, 168, 168, 255);
+                        thisItem.text.color = Color.yellow;
                         thisItem.text.font = hp;
                     }
                 }
@@ -347,6 +496,7 @@ public class Inventory : MonoBehaviour
                 thisButton.text.color = Color.white;
                 thisButton.text.font = hpWhite;
             }
+
         }
 
         if(isInBox == true)
@@ -367,6 +517,15 @@ public class Inventory : MonoBehaviour
         }
         
         if(isInStatsBox == true)
+        {
+            foreach(BoxButton thisButton in boxButtons)
+            {
+                thisButton.text.color = Color.white;
+                thisButton.text.font = hpWhite;
+            }
+        }
+
+        if(isInControlsBox == true)
         {
             foreach(BoxButton thisButton in boxButtons)
             {
@@ -445,6 +604,16 @@ public class Inventory : MonoBehaviour
         isInQuitGameBox = false;
         controlsBox.SetActive(false);
         isInControlsBox = false;
+        usingItemObject.SetActive(false);
+        isInUsingItem = false;
+        infoText.ClearMesh(true);
+        infoBox.SetActive(false);
+        isInInfoBox = false;
+    }
+
+    public void PlayDefaultLetterSound()
+    {
+        Global.audioManager.Play(Global.defaultLetterSound);
     }
 
     void RefreshInventory()
@@ -462,6 +631,8 @@ public class Inventory : MonoBehaviour
         isInInventoryBox = true;
         currentUIItem = defaultUIItem;
         inventoryBox.SetActive(true);
+
+        defaultUIItem.item = currentItems[0].item;
     }
 
     void OpenQuitGame()
@@ -484,6 +655,83 @@ public class Inventory : MonoBehaviour
         isInBox = false;
         isInStatsBox = true;
         statsBox.SetActive(true);
+        // weaponText, damageText, armorText, defenseText, bootsText, runspeedText;
+        weaponText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentWeapon.itemName;
+        damageText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.baseDamage().ToString() + "(+" + currentWeapon.damage.ToString() + ")";
+        armorText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentArmor.itemName;
+        healthText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.currentHP + "/" + Global.statsManager.maxHP();
+        bootsText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentBoots.itemName;
+        runspeedText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.defaultRunSpeed.ToString() + "(+" + currentBoots.bonusRunSpeed.ToString() + ")";
+        levelText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.level().ToString();
+        xpText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.xp.ToString() + "/" + Global.statsManager.nextLevel();
+    }
+
+    void OpenUsingItem()
+    {
+        usingItemObject.SetActive(true);
+        isInUsingItem = true;
+        usingItemInt = 1;
+    }
+
+    void OpenInfoBox()
+    {
+        isInInfoBox = true;
+        infoBox.SetActive(true);
+        infoText.text = currentUIItem.item.description;
+    }
+
+    void DropItem(int placeInInventoryInput)
+    {
+        isInInfoBox = true;
+        infoBox.SetActive(true);
+        infoText.text = "You dropped " + currentItems[placeInInventoryInput].item.itemName + ".";
+        currentItems[placeInInventoryInput].item = emptyItem;
+        RefreshInventory();
+        droppedItem = true;
+    }
+
+    Item storageItem;
+
+    void UseItem(int placeInInventoryInput)
+    {
+        if(currentUIItem.item.isArmor == true)
+        {
+            if(currentArmor.itemID == 0) droppedItem = true;
+            infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
+            storageItem = currentArmor;
+            currentArmor = currentItems[placeInInventoryInput].item;
+            currentItems[placeInInventoryInput].item = storageItem;
+            if(Global.statsManager.currentHP > Global.statsManager.maxHP()) Global.statsManager.currentHP = Global.statsManager.maxHP();
+        }
+        else if(currentUIItem.item.isBoots)
+        {
+            if(currentBoots.itemID == 0) droppedItem = true;
+            infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
+            storageItem = currentBoots;
+            currentBoots = currentItems[placeInInventoryInput].item;
+            currentItems[placeInInventoryInput].item = storageItem;
+        }
+        else if(currentUIItem.item.isWeapon == true)
+        {
+            if(currentWeapon.itemID == 0) droppedItem = true;
+            infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
+            storageItem = currentWeapon;
+            currentWeapon = currentItems[placeInInventoryInput].item;
+            currentItems[placeInInventoryInput].item = storageItem;
+        }
+        else if(currentUIItem.item.isConsumable == true)
+        {
+            droppedItem = true;
+            infoText.text = "You consumed " + currentItems[placeInInventoryInput].item.itemName + ".";
+            if(Global.statsManager.currentHP + currentItems[placeInInventoryInput].item.hpHeal < Global.statsManager.maxHP())
+            Global.statsManager.currentHP = Global.statsManager.currentHP + currentItems[placeInInventoryInput].item.hpHeal;
+            else Global.statsManager.MaxOutHP();
+            currentItems[placeInInventoryInput].item = emptyItem;
+        }
+
+        isInInfoBox = true;
+        infoBox.SetActive(true);
+        RefreshInventory();
     }
 
     void BackToBox()
@@ -493,15 +741,32 @@ public class Inventory : MonoBehaviour
         isInStatsBox = false;
         isInQuitGameBox = false;
         isInControlsBox = false;
+        isInUsingItem = false;
+        isInInfoBox = false;
         inventoryBox.SetActive(false);
         statsBox.SetActive(false);
         quitGameBox.SetActive(false);
         controlsBox.SetActive(false);
+        usingItemObject.SetActive(false);
+        infoText.ClearMesh(true);
+        infoBox.SetActive(false);
+    }
+
+    public void InfoTypingTrue()
+    {
+        infoIsTyping = true;
+    }
+
+    public void InfoTypingFalse()
+    {
+        infoIsTyping = false;
     }
 
     void Left()
     {
-        if(isInInventoryBox == true)
+        if(Global.isInTab == false) return;
+
+        if(isInInventoryBox == true && isInUsingItem == false)
         {
             Global.audioManager.Play("switch");
             foreach(UIItem thisItem in uiItems)
@@ -527,11 +792,32 @@ public class Inventory : MonoBehaviour
                 quitChoiceInt = 1;
             }
         }
+
+        if(isInUsingItem == true && isInInfoBox == false)
+        {
+            if(usingItemInt == 1)
+            {
+                Global.audioManager.Play("switch");
+                usingItemInt = 3;
+            }
+            else if(usingItemInt == 2)
+            {
+                Global.audioManager.Play("switch");
+                usingItemInt = 1;
+            }
+            else if(usingItemInt == 3)
+            {
+                Global.audioManager.Play("switch");
+                usingItemInt = 2;
+            }
+        }
     }
 
     void Right()
     {
-        if(isInInventoryBox == true)
+        if(Global.isInTab == false) return;
+
+        if(isInInventoryBox == true && isInUsingItem == false)
         {
             Global.audioManager.Play("switch");
             foreach(UIItem thisItem in uiItems)
@@ -557,11 +843,32 @@ public class Inventory : MonoBehaviour
                 quitChoiceInt = 1;
             }
         }
+
+        if(isInUsingItem == true && isInInfoBox == false)
+        {
+            if(usingItemInt == 1)
+            {
+                Global.audioManager.Play("switch");
+                usingItemInt = 2;
+            }
+            else if(usingItemInt == 2)
+            {
+                Global.audioManager.Play("switch");
+                usingItemInt = 3;
+            }
+            else if(usingItemInt == 3)
+            {
+                Global.audioManager.Play("switch");
+                usingItemInt = 1;
+            }
+        }
     }
 
     void Up()
     {
-        if(isInInventoryBox == true)
+        if(Global.isInTab == false) return;
+
+        if(isInInventoryBox == true && isInUsingItem == false)
         {
             Global.audioManager.Play("switch");
             foreach(UIItem thisItem in uiItems)
@@ -590,7 +897,9 @@ public class Inventory : MonoBehaviour
 
     void Down()
     {
-        if(isInInventoryBox == true)
+        if(Global.isInTab == false) return;
+
+        if(isInInventoryBox == true && isInUsingItem == false)
         {
             Global.audioManager.Play("switch");
             foreach(UIItem thisItem in uiItems)
