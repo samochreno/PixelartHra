@@ -1,0 +1,32 @@
+title: Kamen.Start
+tags: 
+colorID: 0
+position: 480,-480
+---
+Toto je kamen.
+<<saveandload KamenDialogue Two>>
+===
+title: Kamen.Two
+tags: 
+colorID: 0
+position: 480,-240
+---
+Je to kamen.
+<<saveandload KamenDialogue Three>>
+===
+title: Kamen.Three
+tags: 
+colorID: 0
+position: 720,-480
+---
+Toto bude pravdepodobne kamen.
+<<saveandload KamenDialogue Four>>
+===
+title: Kamen.Four
+tags: 
+colorID: 0
+position: 720,-240
+---
+To je kamen.
+<<saveandload KamenDialogue Start>>
+===

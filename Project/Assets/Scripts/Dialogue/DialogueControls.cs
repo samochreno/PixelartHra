@@ -6,21 +6,17 @@ using TMPro;
 public class DialogueControls : MonoBehaviour
 {
     [SerializeField] TMPro.TMP_Text dialogue, choiceText1, choiceText2;
-    [SerializeField] DialogueUI dialogueUI;
     [SerializeField] TMPro.TMP_Text option1, option2;
     int optionSize;
     int currentOption;
     bool isOptionDisplayed;
-    [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] TMP_FontAsset HPWhite, HPYellow;
     bool isAxisInUseController, isAxisInUse, isAxisInUseController2;
-    bool DialogueIsTyping;
 
-
-    void Awake()
+    void Start()
     {
         isOptionDisplayed = false;
-        optionSize = dialogueUI.optionButtons.Count;
+        optionSize = Global.dialogueUI.optionButtons.Count;
         currentOption = 0;
     }
 
@@ -31,21 +27,21 @@ public class DialogueControls : MonoBehaviour
             ChangeOptions();
         }
 
-        if(Input.GetButtonDown("Interact") || Input.GetButtonDown("Cancel"))
+        if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKeyDown("Cancel"))
         {
             if(isOptionDisplayed)
             {
-                if(Input.GetButtonDown("Interact")) SelectCurrentOption();
+                if(InputManager.instance.GetKeyDown("Interact")) SelectCurrentOption();
             }
             else
             {
-                if(DialogueIsTyping == true)
+                if(Global.dialogueIsTyping == true)
                 {
                     SkipDialogueTypewriter();
                 }
                 else
                 {
-                    if(Input.GetButtonDown("Interact")) dialogueUI.MarkLineComplete();
+                    if(InputManager.instance.GetKeyDown("Interact")) Global.dialogueUI.MarkLineComplete();
                 }
             }
         }
@@ -53,33 +49,8 @@ public class DialogueControls : MonoBehaviour
 
     void ChangeOptions()
     {
-        #region Input
-        if(Input.GetAxisRaw("Horizontal") != 0)
-        {
-            if(isAxisInUse == false)
-            {
-                ChangeOption();
-                isAxisInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") == 0)
-        {
-            isAxisInUse = false;
-        }
-
-        if(Input.GetAxisRaw("DpadX") != 0)
-        {
-            if(isAxisInUseController2 == false)
-            {
-                ChangeOption();
-                isAxisInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") == 0)
-        {
-            isAxisInUseController2 = false;
-        }
-        #endregion  
+        if(InputManager.instance.GetKeyDown("Left")) ChangeOption();
+        if(InputManager.instance.GetKeyDown("Right")) ChangeOption();
     }
 
     void ChangeOption()
@@ -103,7 +74,7 @@ public class DialogueControls : MonoBehaviour
 
     void SelectCurrentOption()
     {
-        dialogueUI.SelectOption(currentOption);
+        Global.dialogueUI.SelectOption(currentOption);
         ResetCurrentOption();
         Global.audioManager.Play("confirm");
     }
@@ -151,19 +122,8 @@ public class DialogueControls : MonoBehaviour
         choiceText2.text = "";
     }
 
-    void SkipDialogueTypewriter()
+    public static void SkipDialogueTypewriter()
     {
-        dialogueAnimatorPlayer.SkipTypewriter();
-        DialogueIsTyping = false;
-    }
-
-    public void DialogueIsTypingTrue()
-    {
-        DialogueIsTyping = true;
-    }
-
-    public void DialogueIsTypingFalse()
-    {
-        DialogueIsTyping = false;
+        Global.dialogueAnimatorPlayer.SkipTypewriter();
     }
 }

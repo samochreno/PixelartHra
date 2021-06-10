@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
+using Febucci.UI;
+using Yarn.Unity;
 
 public class Global : MonoBehaviour
 {
@@ -18,7 +20,7 @@ public class Global : MonoBehaviour
     public static string defaultTextSpacing = "0.25";
     public static int publicEnemyID = 0;
     public static CinemachineVirtualCamera currentCam;
-    public static float pixelSnap = 0.05555556f;
+    public static double pixelSnap = 0.055555555555556;
     public static bool debugMode = false;
     public static string defaultLetterSound = "typewriter2";
     public static string currentLetterSound;
@@ -31,6 +33,7 @@ public class Global : MonoBehaviour
     public static FightPlayerController fightPlayerController;
     public static HealthBar enemyHealthBar;
     public static HealthBar playerHealthBar;
+    public static HealthBar tiredBar;
     public static AudioManager audioManager;
     public static GameManager gameManager;
     public static Transform particleParentObject;
@@ -42,6 +45,18 @@ public class Global : MonoBehaviour
     public static StatsManager statsManager;
     public static GameObject damageParticle;
     public static Inventory inventory;
+    public static TextAnimatorPlayer dialogueAnimatorPlayer;
+    public static DialogueUI dialogueUI;
+    public static GameObject dialogueContainer;
+    public static TMPro.TextMeshPro dialogueText;
+    public static bool dialogueIsTyping;
+    public static GameObject doubleJumpParticle;
+    public static Transform fightCameraFollow;
+    public static QualityManager qualityManager;
+    public static SaveSystem saveSystem;
+    public static SpriteRenderer playerFace;
+    public static SpriteRenderer enemyFace;
+    public static ActivatorStorage activatorStorage;
 
     public static void ResetTemp()
     {

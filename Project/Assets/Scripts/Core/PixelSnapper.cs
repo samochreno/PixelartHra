@@ -13,8 +13,8 @@ public class PixelSnapper : MonoBehaviour
 
     public void PixelSnap()
     {
-        newPosX = Mathf.Round(transform.position.x / Global.pixelSnap) * Global.pixelSnap;
-        newPosY = Mathf.Round(transform.position.y / Global.pixelSnap) * Global.pixelSnap;
+        newPosX = Mathf.Round(transform.position.x / (float)Global.pixelSnap) * (float)Global.pixelSnap;
+        newPosY = Mathf.Round(transform.position.y / (float)Global.pixelSnap) * (float)Global.pixelSnap;
 
         transform.position = (new Vector2(newPosX, newPosY));
     }

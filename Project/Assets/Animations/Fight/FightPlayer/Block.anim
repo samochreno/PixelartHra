@@ -22,7 +22,7 @@ AnimationClip:
     - time: 0
       value: {fileID: -8682074158521828244, guid: e3a8b1b87482a204d92788d40cfb8a48,
         type: 3}
-    - time: 0.05
+    - time: 0.083333336
       value: {fileID: -8682074158521828244, guid: e3a8b1b87482a204d92788d40cfb8a48,
         type: 3}
     attribute: m_Sprite
@@ -51,7 +51,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.06666667
+    m_StopTime: 0.1
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -78,7 +78,21 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 0.016666668
+    functionName: BlockOff
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 0.033333335
+    functionName: BlockOff
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.06666667
     functionName: StartMovement
     data: 
     objectReferenceParameter: {fileID: 0}

@@ -65,13 +65,17 @@ public class PlayerController : MonoBehaviour
 
     void Movement2()
     {
-        if(Input.GetAxisRaw("Horizontal") > 0f) movementDirection.x = 1;
-        else if(Input.GetAxisRaw("Horizontal") < 0f) movementDirection.x = -1f;
-        else movementDirection.x = 0f;
+        if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == false) movementDirection.x = 0;
+        else if(InputManager.instance.GetKey("Left") == true && InputManager.instance.GetKey("Right") == false) movementDirection.x = -1f;
+        else if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == true) movementDirection.x = 1f;
+        else if(InputManager.instance.GetKey("Left") == true && InputManager.instance.GetKey("Right") == true) movementDirection.x = 0;
+        else if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == false) movementDirection.x = 0;
 
-        if(Input.GetAxisRaw("Vertical") > 0f) movementDirection.y = 1f;
-        else if(Input.GetAxisRaw("Vertical") < 0f) movementDirection.y = -1;
-        else movementDirection.y = 0f;
+        if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == false) movementDirection.y = 0;
+        else if(InputManager.instance.GetKey("Down") == true && InputManager.instance.GetKey("Up") == false) movementDirection.y = -1f;
+        else if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == true) movementDirection.y = 1f;
+        else if(InputManager.instance.GetKey("Down") == true && InputManager.instance.GetKey("Up") == true) movementDirection.y = 0;
+        else if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == false) movementDirection.y = 0;
     }
 
     public void StopMovement()
@@ -127,7 +131,7 @@ public class PlayerController : MonoBehaviour
     IEnumerator CoStopTalking()
     {
         yield return null;
-        lastNpc.GetComponent<NPCScript>().StopTalkingAnimation();
+        if(lastNpc != null) lastNpc.GetComponent<NPCScript>().StopTalkingAnimation();
     }
 
     #endregion

@@ -10,13 +10,10 @@ public class UpdateWhenInRange : MonoBehaviour
         {
             other.gameObject.GetComponent<NPCScript>().isOnScreen = true;
         }
-    }
 
-    void OnTriggerStay2D(Collider2D other)
-    {
-        if(other.gameObject.tag == "NPC")
+        if(other.gameObject.tag == "ItemDescription")
         {
-            other.gameObject.GetComponent<NPCScript>().isOnScreen = true;
+            other.gameObject.GetComponent<ItemDescription>().isOnScreen = true;
         }
     }
 
@@ -24,7 +21,12 @@ public class UpdateWhenInRange : MonoBehaviour
     {
         if(other.gameObject.tag == "NPC")
         {
-            other.gameObject.GetComponent<NPCScript>().isOnScreen = false;
+            other.gameObject.GetComponent<NPCScript>().isOnScreen = true;
+        }
+
+        if(other.gameObject.tag == "ItemDescription")
+        {
+            other.gameObject.GetComponent<ItemDescription>().isOnScreen = true;
         }
     }
 }

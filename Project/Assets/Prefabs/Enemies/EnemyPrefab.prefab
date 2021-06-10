@@ -29,7 +29,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 3623238356282722078}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2851258030569861675
 BoxCollider2D:
@@ -267,7 +267,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 3623238356282722078}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &5657402659979450944
 BoxCollider2D:
@@ -343,65 +343,8 @@ Transform:
   - {fileID: 3944303655931753248}
   - {fileID: 394116677974655931}
   m_Father: {fileID: 3623238356282722078}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6212652740335035907
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6910277380727247294}
-  - component: {fileID: 667617472841941848}
-  m_Layer: 10
-  m_Name: SmallHitbox
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6910277380727247294
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6212652740335035907}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 3623238356282722078}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &667617472841941848
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6212652740335035907}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.5533136, y: -0.1252251}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.003998339, y: 2.121918}
-  m_EdgeRadius: 0
 --- !u!1 &6683179789092334337
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,8 +354,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3623238356282722078}
-  - component: {fileID: 4445399627581730044}
   - component: {fileID: 3266209072723959790}
+  - component: {fileID: 5902155856080620232}
+  - component: {fileID: 4445399627581730044}
   - component: {fileID: 4573288829974854223}
   - component: {fileID: 2480075341083670940}
   - component: {fileID: 1347468001704911916}
@@ -435,13 +379,66 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 6910277380727247294}
   - {fileID: 2480661574109351896}
   - {fileID: 1820521994021809138}
   - {fileID: 451298763880538819}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3266209072723959790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6683179789092334337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7587fa382ce478e44ac6ec9c2fed838d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyType: 0
+--- !u!114 &5902155856080620232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6683179789092334337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a646e292419c4c149aa63c86e4f72658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyName: Enemy Prefab
+  maxHP: 1000
+  damage: 20
+  xpDrop: 0
+  goldDrop: 0
+  spawnX: 2
+  spawnY: -71.666664
+  tiredPoints: 2.65
+  hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
+    type: 3}
+  runSpeed: 11
+  range: 1.1
+  grounded: 0
+  camShakeIntensity: 1
+  camShakeDuration: 0.05
+  hitFlashDuration: 0.075
+  attackPointRange: 0.3
+  jumpVelocity: 10
+  lPunchAttackPoint: {fileID: 2274571995820024870}
+  rPunchAttackPoint: {fileID: 4114484557442842806}
+  lKickAttackPoint: {fileID: 1918375343426429024}
+  rKickAttackPoint: {fileID: 4769390411613630601}
+  jumpLPunchAttackPoint: {fileID: 3944303655931753248}
+  jumpRPunchAttackPoint: {fileID: 394116677974655931}
+  faceNormal: {fileID: 21300000, guid: 48eda21f5aa862c4abd067bce05d6d0d, type: 3}
+  faceDamaged: {fileID: 21300000, guid: d94e405adc7f5574ab8234c6b4c2e491, type: 3}
+  faceDead: {fileID: 21300000, guid: dad93b3e8f51a274ebdc0b0a84820d52, type: 3}
+  faceAsleepDamaged: {fileID: 21300000, guid: 294c7deefba7fa9428562270f35449ed, type: 3}
+  faceAsleepNormal: {fileID: 21300000, guid: 4eb4be0a0941fc149a9de9ef4b527e4d, type: 3}
 --- !u!212 &4445399627581730044
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -494,44 +491,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!114 &3266209072723959790
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6683179789092334337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7587fa382ce478e44ac6ec9c2fed838d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemyName: EnemyPrefab
-  currentHP: 1000
-  maxHP: 1000
-  damage: 20
-  xp: 10
-  goldDrop: 2
-  spawnX: 2
-  spawnY: -71.61111
-  hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
-    type: 3}
-  damageParticle: {fileID: 3709272914892494654, guid: 6a2c839b17f927348a5b6ecb39a222da,
-    type: 3}
-  runSpeed: 11
-  range: 1.1
-  grounded: 0
-  shakeIntensity: 1
-  shakeTime: 0.05
-  hitFlashDuration: 0.075
-  attackPointRange: 0.3
-  jumpVelocity: 10.25
-  lPunchAttackPoint: {fileID: 2274571995820024870}
-  rPunchAttackPoint: {fileID: 4114484557442842806}
-  lKickAttackPoint: {fileID: 1918375343426429024}
-  rKickAttackPoint: {fileID: 4769390411613630601}
-  jumpLPunchAttackPoint: {fileID: 3944303655931753248}
-  jumpRPunchAttackPoint: {fileID: 394116677974655931}
 --- !u!114 &4573288829974854223
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,11 +10,15 @@ public class FightCameraFollow : MonoBehaviour
         {
             try
             {
-                transform.position = new Vector2((Global.fightPlayer.transform.position.x + Global.currentEnemy.transform.position.x) / 2, -70);
+                if((Global.fightPlayer.transform.position.x + Global.currentEnemy.transform.position.x) / 2 < -8) transform.position = new Vector3(-8, -70, 0);
+                else if((Global.fightPlayer.transform.position.x + Global.currentEnemy.transform.position.x) / 2 > 8) transform.position = new Vector3(8, -70, 0);
+                else transform.position = new Vector3((Global.fightPlayer.transform.position.x + Global.currentEnemy.transform.position.x) / 2, -70, 0);
             }
             catch
             {
-                transform.position = new Vector2(Global.fightPlayer.transform.position.x, -70);
+                if(Global.fightPlayer.transform.position.x < -8) transform.position = new Vector3(-8, -70, 0);
+                else if(Global.fightPlayer.transform.position.x > 8) transform.position = new Vector3(8, -70, 0);
+                else transform.position = new Vector3(Global.fightPlayer.transform.position.x, -70, 0);
             }
         }
     }

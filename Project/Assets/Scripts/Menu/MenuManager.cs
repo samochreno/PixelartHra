@@ -14,7 +14,7 @@ public class MenuManager : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
 
-    [SerializeField] CinemachineVirtualCamera menuCam, controlsCam, resetConfirmCam;
+    [SerializeField] CinemachineVirtualCamera menuCam, resetConfirmCam;
     [SerializeField] SceneSwitcher sceneSwitcher;
     [SerializeField] Animator screenFade;
     [SerializeField] NewGameButton newGameButton;
@@ -25,7 +25,7 @@ public class MenuManager : MonoBehaviour
     public Button[] buttons;
     [HideInInspector] public Button currentChoice;
     public Button[] choices;
-    bool isInMenu = true, isInControls, isInResetConfirm;
+    bool isInMenu = true, isInResetConfirm;
 
     void Awake()
     {
@@ -50,95 +50,12 @@ public class MenuManager : MonoBehaviour
 
     void RefreshInput()
     {
-        #region PC Input
-        if(Input.GetAxisRaw("Vertical") > 0)
-        {
-            if(isAxisYInUse == false)
-            {
-                Up();
-                isAxisYInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Vertical") < 0)
-        {
-            if(isAxisYInUse == false)
-            {
-                Down();
-                isAxisYInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Vertical") == 0)
-        {
-            isAxisYInUse = false;
-        }
+        if(InputManager.instance.GetKeyDown("Left") == true) Left();
+        if(InputManager.instance.GetKeyDown("Right") == true) Right();
+        if(InputManager.instance.GetKeyDown("Up") == true) Up();
+        if(InputManager.instance.GetKeyDown("Down") == true) Down();
 
-        if(Input.GetAxisRaw("Horizontal") > 0)
-        {
-            if(isAxisXInUse == false)
-            {
-                Right();
-                isAxisXInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") < 0)
-        {
-            if(isAxisXInUse == false)
-            {
-                Left();
-                isAxisXInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") == 0)
-        {
-            isAxisXInUse = false;
-        }
-        #endregion
-
-        #region Controller Input 
-        if(Input.GetAxisRaw("DpadY") > 0)
-        {
-            if(isAxisYInUseController2 == false)
-            {
-                Up();
-                isAxisYInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadY") < 0)
-        {
-            if(isAxisYInUseController2 == false)
-            {
-                Down();
-                isAxisYInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadY") == 0)
-        {
-            isAxisYInUseController2 = false;
-        }
-
-        if(Input.GetAxisRaw("DpadX") > 0)
-        {
-            if(isAxisXInUseController2 == false)
-            {
-                Right();
-                isAxisXInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") < 0)
-        {
-            if(isAxisXInUseController2 == false)
-            {
-                Left();
-                isAxisXInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") == 0)
-        {
-            isAxisXInUseController2 = false;
-        }
-        #endregion
-
-        if(Input.GetButtonDown("Interact"))
+        if(InputManager.instance.GetKeyDown("Interact"))
         {
             if(isInMenu == true)
             {
@@ -150,14 +67,6 @@ public class MenuManager : MonoBehaviour
                 {
                     ResetConfirm();
                 }
-                else if(currentButton.button == "Controls")
-                {
-                    Controls();
-                }
-            }
-            else if(isInControls == true)
-            {
-                Menu();
             }
             else if(isInResetConfirm == true)
             {
@@ -169,6 +78,14 @@ public class MenuManager : MonoBehaviour
                 {
                     Menu();
                 }
+            }
+        }
+
+        if(InputManager.instance.GetKeyDown("Cancel"))
+        {
+            if(isInResetConfirm == true)
+            {
+                Menu();
             }
         }
     }
@@ -300,23 +217,12 @@ public class MenuManager : MonoBehaviour
         screenFade.SetTrigger("Blackscreen");
     }
 
-    void Controls()
-    {
-        audioManager.Play("confirm");
-        isInMenu = false;
-        isInControls = true;
-        menuCam.enabled = false;
-        controlsCam.enabled = true;
-    }
-
     void Menu()
     {
         audioManager.Play("confirm");
         isInMenu = true;
-        isInControls = false;
         isInResetConfirm = false;
         menuCam.enabled = true;
-        controlsCam.enabled = false;
         resetConfirmCam.enabled = false;
     }
 

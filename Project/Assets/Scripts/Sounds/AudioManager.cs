@@ -7,6 +7,7 @@ using System;
 public class AudioManager : MonoBehaviour
 {
     [SerializeField] GameObject soundPlayer;
+    [SerializeField] AudioMixerGroup audioMixer;
     public Sound[] sounds;
 
     void Awake()
@@ -18,6 +19,7 @@ public class AudioManager : MonoBehaviour
             s.source.volume = s.volume;
             s.source.pitch = s.pitch;
             s.source.loop = s.loop;
+            s.source.outputAudioMixerGroup = audioMixer;
         }
     }
     

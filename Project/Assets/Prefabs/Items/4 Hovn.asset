@@ -12,21 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108acd8701d0a6542bfa95103ea84da0, type: 3}
   m_Name: 4 Hovn
   m_EditorClassIdentifier: 
+  itemType: 4
   itemID: 4
   itemName: Hovn
   description: Hovn, regeneruje 3 HP.
-  isEmpty: 0
-  isWeapon: 0
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}
   shakeIntensity: 0
   shakeTime: 0
   hitFlashDuration: 0
-  isArmor: 0
-  armor: 0
-  isBoots: 0
+  defense: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
-  isConsumable: 1
   hpHeal: 3

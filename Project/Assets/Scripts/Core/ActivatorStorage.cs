@@ -10,18 +10,20 @@ public class ActivatorStorage : MonoBehaviour
         public string eventName;
         public bool hasHappened;
         public Collider2D activator;
+        public UnityEngine.Events.UnityEvent eventToActivate;
     }
 
     public ActivatorEvent[] activatorEvents;
 
-    public void ActivateEvent(string eventName)
+    public void ActivateEvent(Collider2D inputHitbox)
     {
         foreach(ActivatorEvent activatorEvent in activatorEvents)
         {
-            if(activatorEvent.eventName == eventName)
+            if(activatorEvent.activator == inputHitbox)
             {
                 activatorEvent.hasHappened = true;
                 activatorEvent.activator.enabled = false;
+                activatorEvent.eventToActivate?.Invoke();
             }
         }
     }

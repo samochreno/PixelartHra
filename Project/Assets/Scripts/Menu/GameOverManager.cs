@@ -13,11 +13,13 @@ public class GameOverManager : MonoBehaviour
     void Awake()
     {
         textAnimator.textSpacing = Global.defaultTextSpacing;
+        textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>()
+        .SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress [" + InputManager.instance.keybindings.Interact.ToString() + "] to continue...");
     }
 
     void Update()
     {
-        if(Input.GetButtonDown("Interact"))
+        if(InputManager.instance.GetKeyDown("Interact"))
         {
             if(isTyping) textAnimatorPlayer.SkipTypewriter();
             else SceneManager.LoadScene("Level");

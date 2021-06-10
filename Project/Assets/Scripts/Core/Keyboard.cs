@@ -37,95 +37,12 @@ public class Keyboard : MonoBehaviour
 
     void RefreshInput()
     {
-        #region PC Input
-        if(Input.GetAxisRaw("Horizontal") > 0)
-        {
-            if(isAxisXInUse == false)
-            {
-                Right();
-                isAxisXInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") < 0)
-        {
-            if(isAxisXInUse == false)
-            {
-                Left();
-                isAxisXInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") == 0)
-        {
-            isAxisXInUse = false;
-        }
+        if(InputManager.instance.GetKeyDown("Left") == true) Left();
+        if(InputManager.instance.GetKeyDown("Right") == true) Right();
+        if(InputManager.instance.GetKeyDown("Up") == true) Up();
+        if(InputManager.instance.GetKeyDown("Down") == true) Down();
 
-        if(Input.GetAxisRaw("Vertical") > 0)
-        {
-            if(isAxisYInUse == false)
-            {
-                Up();
-                isAxisYInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Vertical") < 0)
-        {
-            if(isAxisYInUse == false)
-            {
-                Down();
-                isAxisYInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Vertical") == 0)
-        {
-            isAxisYInUse = false;
-        }
-        #endregion
-
-        #region Controller Input
-        if(Input.GetAxisRaw("DpadX") > 0)
-        {
-            if(isAxisXInUseController2 == false)
-            {
-                Right();
-                isAxisXInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") < 0)
-        {
-            if(isAxisXInUseController2 == false)
-            {
-                Left();
-                isAxisXInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") == 0)
-        {
-            isAxisXInUseController2 = false;
-        }
-
-        if(Input.GetAxisRaw("DpadY") > 0)
-        {
-            if(isAxisYInUseController2 == false)
-            {
-                Up();
-                isAxisYInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadY") < 0)
-        {
-            if(isAxisYInUseController2 == false)
-            {
-                Down();
-                isAxisYInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadY") == 0)
-        {
-            isAxisYInUseController2 = false;
-        }
-        #endregion
-
-        if(Input.GetButtonDown("Interact"))
+        if(InputManager.instance.GetKeyDown("Interact"))
         {
             if(currentLetter.letter != "Done" && currentLetter.letter != "Backspace")
             {

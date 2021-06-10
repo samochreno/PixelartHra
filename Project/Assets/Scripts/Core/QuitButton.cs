@@ -17,12 +17,12 @@ public class QuitButton : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetButtonDown("Quit"))
+        if (InputManager.instance.GetKeyDown("Quit"))
         {
             startTime = Time.time;
             timer = startTime;
         }
-        if (Input.GetButton("Quit") && held == false)
+        if (InputManager.instance.GetKey("Quit") && held == false)
         {
             timer += Time.deltaTime;
             if (timer > (startTime + holdTime))
@@ -32,7 +32,7 @@ public class QuitButton : MonoBehaviour
             }
         }
 
-        quitting.SetBool("Holding", Input.GetButton("Quit"));
+        quitting.SetBool("Holding", InputManager.instance.GetKey("Quit"));
     }
     void ButtonHeld()
     {

@@ -23,6 +23,7 @@ TagManager:
   - Enemy
   - NPC
   - HPBar
+  - ItemDescription
   layers:
   - Default
   - TransparentFX

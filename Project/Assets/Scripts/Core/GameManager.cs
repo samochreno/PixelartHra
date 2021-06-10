@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] Animator fightTransition;
     [SerializeField] Material flashMaterial;
     [SerializeField] LayerMask fightPlayerLayers;
-    [SerializeField] HealthBar playerHealthBar, enemyHealthBar;
+    [SerializeField] HealthBar playerHealthBar, enemyHealthBar, tiredBar;
     [SerializeField] Transform particleParentObject;
     [SerializeField] Transform damageParticlePlayerPos, damageParticleEnemyPos;
     public SpriteRenderer fightForeground;
@@ -34,9 +34,25 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject damageParticle;
     float shakeTimer;
     [SerializeField] Inventory inventory;
+    [SerializeField] TMPro.TextMeshPro dialogueText;
+    [SerializeField] GameObject dialogueContainer;
+    [SerializeField] GameObject doubleJumpParticle;
+    [SerializeField] Transform fightCameraFollow;
+    [SerializeField] ActivatorStorage activatorStorage;
 
     void Awake()
     {
+        Global.activatorStorage = activatorStorage;
+        Global.playerFace = playerFace;
+        Global.enemyFace = enemyFace;
+        Global.qualityManager = GetComponent<QualityManager>();
+        Global.saveSystem = GetComponent<SaveSystem>();
+        Global.fightCameraFollow = fightCameraFollow;
+        Global.doubleJumpParticle = doubleJumpParticle;
+        Global.dialogueUI = dialogueUI;
+        Global.dialogueContainer = dialogueContainer;
+        Global.dialogueText = dialogueText;
+        Global.dialogueAnimatorPlayer = dialogueAnimatorPlayer;
         Global.inventory = inventory;
         Global.damageParticle = damageParticle;
         Global.statsManager = statsManager;
@@ -48,6 +64,7 @@ public class GameManager : MonoBehaviour
         Global.gameManager = this;
         Global.audioManager = GetComponent<AudioManager>();
         Global.enemyHealthBar = enemyHealthBar;
+        Global.tiredBar = tiredBar;
         Global.playerHealthBar = playerHealthBar;
         Global.fightPlayerLayers = fightPlayerLayers;
         Global.flashMaterial = flashMaterial;
@@ -93,6 +110,8 @@ public class GameManager : MonoBehaviour
             playerMovement.StopMovement(); // Stop player's movement
             Global.isInFight = true;
             fightPlayerController.RefreshHPBar();
+            Global.tiredBar.SetHealth(1, 0);
+            Global.statsManager.currentFightXP = 0;
         }
     }
 
@@ -132,6 +151,7 @@ public class GameManager : MonoBehaviour
 
             HPBarsAndFacesOff();
             fightForeground.enabled = false;
+            Global.statsManager.xp += Mathf.RoundToInt(Global.statsManager.currentFightXP / 100);
         }
     }
 
@@ -178,6 +198,11 @@ public class GameManager : MonoBehaviour
     {
         dialogueTextAnimator.textSpacing = textSpacingInput;
     }
+
+    public void DialogueIsTypingTrue() { Global.dialogueIsTyping = true; }
+
+    public void DialogueIsTypingFalse() { Global.dialogueIsTyping = false; }
+
     #endregion
 
     #region Camera Shake

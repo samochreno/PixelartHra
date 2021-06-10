@@ -5,7 +5,6 @@ using Yarn.Unity;
 
 public class NPCScript : MonoBehaviour
 {
-    [SerializeField] PlayerController playerMovement;
     bool playerInRange;
     
     [Header("Character info")]
@@ -26,8 +25,8 @@ public class NPCScript : MonoBehaviour
     [HideInInspector] public int facingSide;
     public int startFacingSide;
     Vector2 facingDirection;
-    [HideInInspector] public bool isOnScreen;
     PixelSnapper pixelSnapper;
+    [HideInInspector] public bool isOnScreen;
 
     void Awake()
     {
@@ -43,10 +42,7 @@ public class NPCScript : MonoBehaviour
         pixelSnapper = GetComponent<PixelSnapper>();
     }
 
-    public void Update()
-    {
-        if(isOnScreen == true) UpdateWhenInRange();
-    }
+    void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
 
     public void UpdateWhenInRange()
     {
@@ -56,7 +52,7 @@ public class NPCScript : MonoBehaviour
             
             if(isRotatable == true)
             {
-                if(Input.GetButtonDown("Interact"))
+                if(InputManager.instance.GetKeyDown("Interact"))
                 {
                     Face();
                 }
@@ -127,16 +123,11 @@ public class NPCScript : MonoBehaviour
 
     void Interact()
     {
-        // Check input
-        if(Input.GetButtonDown("Interact"))
+        if(InputManager.instance.GetKeyDown("Interact"))
         {
-            // Check if player is in range and not already in dialogue
-            if(playerInRange)
+            if(Global.isInDialogue == false)
             {
-                if(!Global.isInDialogue)
-                {
-                    StartDialogue();
-                }
+                StartDialogue();
             }
         }
     }
@@ -147,7 +138,7 @@ public class NPCScript : MonoBehaviour
         {
             Global.isInDialogue = true;
             dialogueRunner.StartDialogue(target.talkToNode);
-            playerMovement.lastNpc = gameObject;
+            Global.playerController.lastNpc = gameObject;
 
             if(letterSound != "") Global.currentLetterSound = letterSound;
             else Global.currentLetterSound = Global.defaultLetterSound;

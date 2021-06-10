@@ -12,22 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108acd8701d0a6542bfa95103ea84da0, type: 3}
   m_Name: 2 Hruska
   m_EditorClassIdentifier: 
+  itemType: 3
   itemID: 2
   itemName: Hruska
   description: Osrana hruska mozes si dat na nohy. Dava doublejump a super sracku
     ak kombinujes s mliekom.
-  isEmpty: 0
-  isWeapon: 0
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}
   shakeIntensity: 0
   shakeTime: 0
   hitFlashDuration: 0
-  isArmor: 0
-  armor: 0
-  isBoots: 1
+  defense: 0
   bonusRunSpeed: 10
   canDoubleJump: 1
-  isConsumable: 0
   hpHeal: 0

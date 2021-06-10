@@ -45,6 +45,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         activatorStorage.Save();
 
         inventory.Save();
+
+        statsManager.Save();
     }
 
     public void Load() // Loading 
@@ -69,6 +71,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         activatorStorage.Load();
 
         inventory.Load();
+
+        statsManager.Load();
     }
 
     public void Reset() // Po resete musi vzdy nasledovat Load();
@@ -92,6 +96,8 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         activatorStorage.Reset();
 
         inventory.Reset();
+
+        statsManager.Reset();
         
         StartCoroutine(CoReset());
     }

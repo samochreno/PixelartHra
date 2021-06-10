@@ -29,7 +29,7 @@ public class QualityManager : MonoBehaviour
 
     void FullscreenToggle()
     {
-        if(Input.GetButtonDown("Fullscreen"))
+        if(InputManager.instance.GetKeyDown("Fullscreen"))
         {
             if(PlayerPrefs.GetInt("Fullscreen") == 0)
             {

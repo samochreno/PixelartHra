@@ -37,7 +37,7 @@ public class Inventory : MonoBehaviour
     UIItem currentUIItem;
     public UIItem[] uiItems;
     bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
-    [SerializeField] TMPro.TMP_FontAsset hpYellow, hpWhite, hp;
+    [SerializeField] TMPro.TMP_FontAsset hpYellow, hpWhite, hp, hpRed;
     bool isInBox, isInStatsBox, isInInventoryBox, isInQuitGameBox, isInControlsBox;
     [System.Serializable]
     public class BoxButton
@@ -60,7 +60,29 @@ public class Inventory : MonoBehaviour
     [SerializeField] TextAnimatorPlayer infoAnimatorPlayer;
     [SerializeField] TMPro.TextMeshPro infoText;
     bool droppedItem;
-    [SerializeField] TMPro.TextMeshPro weaponText, damageText, armorText, healthText, bootsText, runspeedText, levelText, xpText;
+    [SerializeField] TMPro.TextMeshPro weaponText, damageText, armorText, bootsText, runspeedText, defenseText, maxHpText, currentHpText, currentLvText, nextLvText;
+    [System.Serializable]
+    public class KeybindButton
+    {
+        public string keyName;
+        public KeyCode keyCode;
+        public string keybindLeft, keybindRight, keybindUp, keybindDown;
+        public TMPro.TextMeshPro text;
+    }
+    KeybindButton currentKeybindButton;
+    public KeybindButton[] keybindButtons;
+    bool isBindingButton;
+    [SerializeField] KeyCode[] keyCodes;
+    [System.Serializable]
+    public class KeybindText
+    {
+        public int placeInList;
+        public TMPro.TextMeshPro text;
+    }
+    [SerializeField] KeybindText[] keybindTexts;
+    float minValue = 0.01f;
+    float maxValue = 1;
+    [SerializeField] HealthBar hpBar, lvBar;
 
     void Awake()
     {
@@ -71,6 +93,7 @@ public class Inventory : MonoBehaviour
         statsBox.SetActive(false);
         inventoryBox.SetActive(false);
         quitGameBox.SetActive(false);
+        controlsBox.SetActive(false);
         defaultUIItem.item = currentItems[0].item;
     }
 
@@ -158,101 +181,81 @@ public class Inventory : MonoBehaviour
     #region UI
     void UpdateUI()
     {
-        if(Input.GetButtonDown("Inventory")) ToggleTab();
+        if(InputManager.instance.GetKeyDown("Inventory")) ToggleTab();
 
-        #region PC Input
-        if(Input.GetAxisRaw("Horizontal") > 0)
-        {
-            if(isAxisXInUse == false)
-            {
-                Right();
-                isAxisXInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") < 0)
-        {
-            if(isAxisXInUse == false)
-            {
-                Left();
-                isAxisXInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Horizontal") == 0)
-        {
-            isAxisXInUse = false;
-        }
-
-        if(Input.GetAxisRaw("Vertical") > 0)
-        {
-            if(isAxisYInUse == false)
-            {
-                Up();
-                isAxisYInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Vertical") < 0)
-        {
-            if(isAxisYInUse == false)
-            {
-                Down();
-                isAxisYInUse = true;
-            }
-        }
-        if(Input.GetAxisRaw("Vertical") == 0)
-        {
-            isAxisYInUse = false;
-        }
-        #endregion
-
-        #region Controller Input
-        if(Input.GetAxisRaw("DpadX") > 0)
-        {
-            if(isAxisXInUseController2 == false)
-            {
-                Right();
-                isAxisXInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") < 0)
-        {
-            if(isAxisXInUseController2 == false)
-            {
-                Left();
-                isAxisXInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadX") == 0)
-        {
-            isAxisXInUseController2 = false;
-        }
-
-        if(Input.GetAxisRaw("DpadY") > 0)
-        {
-            if(isAxisYInUseController2 == false)
-            {
-                Up();
-                isAxisYInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadY") < 0)
-        {
-            if(isAxisYInUseController2 == false)
-            {
-                Down();
-                isAxisYInUseController2 = true;
-            }
-        }
-        if(Input.GetAxisRaw("DpadY") == 0)
-        {
-            isAxisYInUseController2 = false;
-        }
+        #region Input
+        if(InputManager.instance.GetKeyDown("Left") == true) Left();
+        if(InputManager.instance.GetKeyDown("Right") == true) Right();
+        if(InputManager.instance.GetKeyDown("Up") == true) Up();
+        if(InputManager.instance.GetKeyDown("Down") == true) Down();
         #endregion
 
         if(Global.isInTab == true)
         {
             ColorLetters();
-        
-            if(Input.GetButtonDown("Interact"))
+
+            if(isBindingButton == true)
+            {
+                foreach(KeyCode key in keyCodes) 
+                if(Input.GetKeyDown(key))
+                {
+                    Global.audioManager.Play("confirm");
+
+                    if(InputManager.instance.keybindings.Up == key) InputManager.instance.keybindings.Up = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Down == key) InputManager.instance.keybindings.Down = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Left == key) InputManager.instance.keybindings.Left = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Right == key) InputManager.instance.keybindings.Right = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Interact == key) InputManager.instance.keybindings.Interact = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Cancel == key) InputManager.instance.keybindings.Cancel = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Inventory == key) InputManager.instance.keybindings.Inventory = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Fullscreen == key) InputManager.instance.keybindings.Fullscreen = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Attack1 == key) InputManager.instance.keybindings.Attack1 = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Attack2 == key) InputManager.instance.keybindings.Attack2 = currentKeybindButton.keyCode;
+                    if(InputManager.instance.keybindings.Quit == key) InputManager.instance.keybindings.Quit = currentKeybindButton.keyCode;
+
+                    switch(currentKeybindButton.keyName)
+                    {
+                        case "Up":
+                            InputManager.instance.keybindings.Up = key;
+                            break;
+                        case "Down":
+                            InputManager.instance.keybindings.Down = key;
+                            break;
+                        case "Left":
+                            InputManager.instance.keybindings.Left = key;
+                            break;
+                        case "Right":
+                            InputManager.instance.keybindings.Right = key;
+                            break;
+                        case "Interact":
+                            InputManager.instance.keybindings.Interact = key;
+                            break;
+                        case "Cancel":
+                            InputManager.instance.keybindings.Cancel = key;
+                            break;
+                        case "Inventory":
+                            InputManager.instance.keybindings.Inventory = key;
+                            break;
+                        case "Fullscreen":
+                            InputManager.instance.keybindings.Fullscreen = key;
+                            break;
+                        case "Attack1":
+                            InputManager.instance.keybindings.Attack1 = key;
+                            break;
+                        case "Attack2":
+                            InputManager.instance.keybindings.Attack2 = key;
+                            break;
+                        case "Quit":
+                            InputManager.instance.keybindings.Quit = key;
+                            break;
+                        default:
+                            break;
+                    }
+
+                    BackToControls();
+                }
+            }
+            else if(InputManager.instance.GetKeyDown("Interact"))
             {
                 if(isInBox == true)
                 {
@@ -298,8 +301,11 @@ public class Inventory : MonoBehaviour
                 }
                 else if(isInControlsBox == true)
                 {
-                    Global.audioManager.Play("confirm");
-                    BackToBox();
+                    if(isBindingButton == false)
+                    {
+                        Global.audioManager.Play("confirm");
+                        OpenBindingKey();
+                    }
                 }
                 else if(isInInventoryBox == true)
                 {
@@ -347,10 +353,9 @@ public class Inventory : MonoBehaviour
                     }
                 }
             }
-
-            if(Input.GetButtonDown("Cancel"))
+            else if(InputManager.instance.GetKeyDown("Cancel"))
             {
-                if(isInInventoryBox == true && isInUsingItem == false && isInInfoBox == false || isInStatsBox == true || isInQuitGameBox == true || isInControlsBox == true)
+                if(isInInventoryBox == true && isInUsingItem == false && isInInfoBox == false || isInStatsBox == true || isInQuitGameBox == true)
                 {
                     BackToBox();
                     Global.audioManager.Play("confirm");
@@ -384,6 +389,11 @@ public class Inventory : MonoBehaviour
                 {
                     infoAnimatorPlayer.SkipTypewriter();
                     infoIsTyping = false;
+                }
+                else if(isInControlsBox == true && isBindingButton == false)
+                {
+                    BackToBox();
+                    Global.audioManager.Play("confirm");
                 }
             }
         }
@@ -419,7 +429,7 @@ public class Inventory : MonoBehaviour
                         }
                         else if(currentUIItem.ID != thisItem.ID)
                         {
-                            thisItem.text.color = new Color32(168, 168, 168, 255);
+                            thisItem.text.color = new Color32(100, 100, 100, 255);
                             thisItem.text.font = hp;
                         }
                     }
@@ -531,6 +541,39 @@ public class Inventory : MonoBehaviour
             {
                 thisButton.text.color = Color.white;
                 thisButton.text.font = hpWhite;
+            }
+
+            if(isBindingButton == false)
+            {
+                foreach(KeybindButton thisButton in keybindButtons)
+                {
+                    if(thisButton.keyName != currentKeybindButton.keyName)
+                    {
+                        thisButton.text.color = Color.white;
+                        thisButton.text.font = hpWhite;
+                    }
+                    else if(thisButton.keyName == currentKeybindButton.keyName)
+                    {
+                        thisButton.text.color = Color.yellow;
+                        thisButton.text.font = hpYellow;
+                    }
+                }
+            }
+            else if(isBindingButton == true)
+            {
+                foreach(KeybindButton thisButton in keybindButtons)
+                {
+                    if(thisButton.keyName != currentKeybindButton.keyName)
+                    {
+                        thisButton.text.color = Color.white;
+                        thisButton.text.font = hpWhite;
+                    }
+                    else if(thisButton.keyName == currentKeybindButton.keyName)
+                    {
+                        thisButton.text.color = Color.red;
+                        thisButton.text.font = hpRed;
+                    }
+                }
             }
         }
 
@@ -645,9 +688,51 @@ public class Inventory : MonoBehaviour
 
     void OpenControls()
     {
+        currentKeybindButton = keybindButtons[0];
         isInBox = false;
         isInControlsBox = true;
         controlsBox.SetActive(true);
+        RefreshControls();
+    }
+
+    void OpenBindingKey()
+    {
+        isBindingButton = true;
+    }
+
+    void BackToControls()
+    {
+        isBindingButton = false;
+        RefreshControls();
+    }
+
+    void RefreshControls()
+    {
+        keybindTexts[0].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Up.ToString();
+        keybindTexts[1].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Down.ToString();
+        keybindTexts[2].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Left.ToString();
+        keybindTexts[3].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Right.ToString();
+        keybindTexts[4].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Interact.ToString();
+        keybindTexts[5].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Cancel.ToString();
+        keybindTexts[6].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Inventory.ToString();
+        keybindTexts[7].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Fullscreen.ToString();
+        keybindTexts[8].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Attack1.ToString();
+        keybindTexts[9].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Attack2.ToString();
+        keybindTexts[10].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Quit.ToString();
+
+        keybindButtons[0].keyCode = InputManager.instance.keybindings.Up;
+        keybindButtons[1].keyCode = InputManager.instance.keybindings.Down;
+        keybindButtons[2].keyCode = InputManager.instance.keybindings.Left;
+        keybindButtons[3].keyCode = InputManager.instance.keybindings.Right;
+        keybindButtons[4].keyCode = InputManager.instance.keybindings.Interact;
+        keybindButtons[5].keyCode = InputManager.instance.keybindings.Cancel;
+        keybindButtons[6].keyCode = InputManager.instance.keybindings.Inventory;
+        keybindButtons[7].keyCode = InputManager.instance.keybindings.Fullscreen;
+        keybindButtons[8].keyCode = InputManager.instance.keybindings.Attack1;
+        keybindButtons[9].keyCode = InputManager.instance.keybindings.Attack2;
+        keybindButtons[10].keyCode = InputManager.instance.keybindings.Quit;
+
+        InputManager.Save();
     }
 
     void OpenStats()
@@ -655,15 +740,35 @@ public class Inventory : MonoBehaviour
         isInBox = false;
         isInStatsBox = true;
         statsBox.SetActive(true);
-        // weaponText, damageText, armorText, defenseText, bootsText, runspeedText;
+
         weaponText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentWeapon.itemName;
-        damageText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.baseDamage().ToString() + "(+" + currentWeapon.damage.ToString() + ")";
+
+        if(currentWeapon.itemID != 0)
+        {
+            damageText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.baseDamage().ToString() + "(+" + currentWeapon.damage.ToString() + ")";
+        }
+        else if(currentWeapon.itemID == 0) damageText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.baseDamage().ToString();
+
         armorText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentArmor.itemName;
-        healthText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.currentHP + "/" + Global.statsManager.maxHP();
+
         bootsText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentBoots.itemName;
-        runspeedText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.defaultRunSpeed.ToString() + "(+" + currentBoots.bonusRunSpeed.ToString() + ")";
-        levelText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.level().ToString();
-        xpText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.xp.ToString() + "/" + Global.statsManager.nextLevel();
+
+        if(currentBoots.itemID != 0)
+        {
+            runspeedText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + 
+            Global.statsManager.defaultRunSpeed.ToString() + "(+" + currentBoots.bonusRunSpeed.ToString() + ")";
+        }
+        else if(currentBoots.itemID == 0) runspeedText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.defaultRunSpeed.ToString();
+
+        defenseText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.defense().ToString() + "<size=7>%";
+        currentHpText.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.currentHP.ToString();
+        maxHpText.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.maxHP().ToString();
+        hpBar.SetHealth(Global.statsManager.maxHP(), Global.statsManager.currentHP);
+        currentLvText.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.currentLevel().levelID.ToString();
+        nextLvText.text = "<cspace=" + Global.defaultTextSpacing + ">" + (Global.statsManager.currentLevel().levelID + 1).ToString();
+        lvBar.SetHealth
+        (Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.currentLevel().xpRequired, 
+        Global.statsManager.xp - Global.statsManager.currentLevel().xpRequired);
     }
 
     void OpenUsingItem()
@@ -694,7 +799,7 @@ public class Inventory : MonoBehaviour
 
     void UseItem(int placeInInventoryInput)
     {
-        if(currentUIItem.item.isArmor == true)
+        if(currentUIItem.item.itemType == ItemType.Armor)
         {
             if(currentArmor.itemID == 0) droppedItem = true;
             infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
@@ -703,7 +808,7 @@ public class Inventory : MonoBehaviour
             currentItems[placeInInventoryInput].item = storageItem;
             if(Global.statsManager.currentHP > Global.statsManager.maxHP()) Global.statsManager.currentHP = Global.statsManager.maxHP();
         }
-        else if(currentUIItem.item.isBoots)
+        else if(currentUIItem.item.itemType == ItemType.Boots)
         {
             if(currentBoots.itemID == 0) droppedItem = true;
             infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
@@ -711,7 +816,7 @@ public class Inventory : MonoBehaviour
             currentBoots = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
         }
-        else if(currentUIItem.item.isWeapon == true)
+        else if(currentUIItem.item.itemType == ItemType.Weapon)
         {
             if(currentWeapon.itemID == 0) droppedItem = true;
             infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
@@ -719,7 +824,7 @@ public class Inventory : MonoBehaviour
             currentWeapon = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
         }
-        else if(currentUIItem.item.isConsumable == true)
+        else if(currentUIItem.item.itemType == ItemType.Consumable)
         {
             droppedItem = true;
             infoText.text = "You consumed " + currentItems[placeInInventoryInput].item.itemName + ".";
@@ -811,6 +916,19 @@ public class Inventory : MonoBehaviour
                 usingItemInt = 2;
             }
         }
+
+        if(isInControlsBox == true && isBindingButton == false)
+        {
+            Global.audioManager.Play("switch");
+            foreach(KeybindButton thisButton in keybindButtons)
+            {
+                if(thisButton.keyName == currentKeybindButton.keybindLeft)
+                {
+                    currentKeybindButton = thisButton;
+                    break;
+                }
+            }
+        }
     }
 
     void Right()
@@ -862,6 +980,19 @@ public class Inventory : MonoBehaviour
                 usingItemInt = 1;
             }
         }
+
+        if(isInControlsBox == true && isBindingButton == false)
+        {
+            Global.audioManager.Play("switch");
+            foreach(KeybindButton thisButton in keybindButtons)
+            {
+                if(thisButton.keyName == currentKeybindButton.keybindRight)
+                {
+                    currentKeybindButton = thisButton;
+                    break;
+                }
+            }
+        }
     }
 
     void Up()
@@ -893,6 +1024,19 @@ public class Inventory : MonoBehaviour
                 }
             }
         }
+
+        if(isInControlsBox == true && isBindingButton == false)
+        {
+            Global.audioManager.Play("switch");
+            foreach(KeybindButton thisButton in keybindButtons)
+            {
+                if(thisButton.keyName == currentKeybindButton.keybindUp)
+                {
+                    currentKeybindButton = thisButton;
+                    break;
+                }
+            }
+        }
     }
 
     void Down()
@@ -920,6 +1064,19 @@ public class Inventory : MonoBehaviour
                 if(thisButton.buttonName == currentBoxButton.buttonDown)
                 {
                     currentBoxButton = thisButton;
+                    break;
+                }
+            }
+        }
+
+        if(isInControlsBox == true && isBindingButton == false)
+        {
+            Global.audioManager.Play("switch");
+            foreach(KeybindButton thisButton in keybindButtons)
+            {
+                if(thisButton.keyName == currentKeybindButton.keybindDown)
+                {
+                    currentKeybindButton = thisButton;
                     break;
                 }
             }

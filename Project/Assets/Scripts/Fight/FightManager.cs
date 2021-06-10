@@ -10,7 +10,7 @@ public class FightManager : MonoBehaviour
     public void SpawnEnemy(int enemyID)
     {
         GameObject enemyInstance = Instantiate(enemyList[enemyID]) as GameObject;
-        enemyInstance.transform.position = new Vector2(enemyInstance.GetComponent<Enemy>().spawnX, enemyInstance.GetComponent<Enemy>().spawnY);
+        enemyInstance.transform.position = new Vector2(enemyInstance.GetComponent<Enemy>().spawnX(), enemyInstance.GetComponent<Enemy>().spawnY());
         enemyInstance.transform.parent = parentEnemyObj.transform;
         Global.currentEnemy = enemyInstance;
     }

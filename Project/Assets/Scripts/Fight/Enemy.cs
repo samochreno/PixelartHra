@@ -2,325 +2,341 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum EnemyType
+{
+	EnemyPrefab,
+	EnemyPrefab2
+}
+
 public class Enemy : MonoBehaviour
 {
-    #region Variables
-    public string enemyName;
-    public int currentHP;
-    public int maxHP;
-    public int damage;
-    public int xp;
-    public int goldDrop;
-    public float spawnX;
-    public float spawnY;
-	[SerializeField] GameObject hitParticle;
-	LayerMask fightPlayerLayers;
-    SimpleFlash flashEffect;
-    [SerializeField] float runSpeed, range;
-    bool punchInProgress, blocking, playerInRange, isMovement;
-	[HideInInspector] public bool grounded;
-    [SerializeField] float shakeIntensity, shakeTime, hitFlashDuration, attackPointRange, jumpVelocity;
-    Animator anim;
-    int punchInt, kickInt;
-    [SerializeField] Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
-    Rigidbody2D body;
-    float move, horizontalMove, moveValue;
-	PixelSnapper pixelSnapper;
-	Transform playerPos;
-	FightPlayerController fightPlayerController;
-	bool facingRight;
+	[SerializeField] EnemyType enemyType;
 
-    void Awake()
-    {
-        flashEffect = GetComponent<SimpleFlash>();
-        currentHP = maxHP;
-        transform.position = new Vector2(spawnX, spawnY);
-        anim = GetComponent<Animator>();
-        body = GetComponent<Rigidbody2D>();
-		fightPlayerLayers = Global.fightPlayerLayers;
-		Global.enemyHealthBar.SetHealth(maxHP, currentHP);
-		pixelSnapper = GetComponent<PixelSnapper>();
-		playerPos = Global.fightPlayer.transform;
-		fightPlayerController = Global.fightPlayerController;
-    }
-
-	void Update()
+	public bool grounded
 	{
-		AI();
+		get
+		{
+			switch(enemyType)
+			{
+				case EnemyType.EnemyPrefab:
+					return GetComponent<EnemyPrefab>().grounded;
+				case EnemyType.EnemyPrefab2:
+					return GetComponent<EnemyPrefab2>().grounded;
+				default:
+					return false;
+			}
+		}
+		set
+		{
+			switch(enemyType)
+			{
+				case EnemyType.EnemyPrefab:
+					if(value == true) GetComponent<EnemyPrefab>().grounded = true;
+					else if(value == false) GetComponent<EnemyPrefab>().grounded = false;
+					break;
+				case EnemyType.EnemyPrefab2:
+					if(value == true) GetComponent<EnemyPrefab2>().grounded = true;
+					else if(value == false) GetComponent<EnemyPrefab2>().grounded = false;
+					break;
+				default:
+					return;
+			}
+		}
 	}
 
-	void FixedUpdate()
+	public float spawnX()
 	{
-		RandomAI();
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				return GetComponent<EnemyPrefab>().spawnX;
+			case EnemyType.EnemyPrefab2:
+				return GetComponent<EnemyPrefab2>().spawnX;
+			default:
+				return 0;
+		}
 	}
-    #endregion
 
-    #region Damage
+	public float spawnY()
+	{
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				return GetComponent<EnemyPrefab>().spawnY;
+			case EnemyType.EnemyPrefab2:
+				return GetComponent<EnemyPrefab2>().spawnY;
+			default:
+				return 0;
+		}
+	}
+
     public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle)
     {
-		if(blocking == false)
+		switch(enemyType)
 		{
-			// HP
-			currentHP -= damageToTake;
-			if(currentHP <= 0) Die();
-
-			// Flash, shake, sound...
-			flashEffect.duration = inputHitFlashDuration;
-			flashEffect.Flash();
-			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
-			Global.enemyHealthBar.SetHealth(maxHP, currentHP);
-			Global.audioManager.Play("hit");
-			
-			// Hit particle
-			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
-			hitParticleInstance.transform.parent = Global.particleParentObject.transform;
-			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
-
-			// Damage text
-			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticleEnemyPos) as GameObject;
-			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
-			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
-			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
-			"<cspace=" + Global.defaultTextSpacing + "><font=hpyellow><color=yellow>" + damageToTake.ToString();
-		}
-		else if(blocking == true)
-		{
-			Global.audioManager.Play("blockhit");
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle);
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle);
+				break;
+			default:
+				return;
 		}
     }
-
-    void Die()
-    {
-        // Die animation
-		// Droping xp and gold
-
-        Destroy(gameObject);
-    }
-    #endregion
-
-    #region Movement and AI
-    void AI()
-    {
-		if(Vector2.Distance(playerPos.position, transform.position) < range) playerInRange = true;
-		else playerInRange = false;
-
-		if(punchInProgress == false && blocking == false && isMovement == true)
-		{	
-			if(playerPos.position.x - transform.position.x >= range * -1 && playerPos.position.x - transform.position.x <= range) moveValue = 0;
-			else if(playerPos.position.x - transform.position.x > range) moveValue = 1;
-			else if(playerPos.position.x - transform.position.x < range) moveValue = -1;
-
-			if(blocking == false)
-			{
-				if(playerPos.position.x - transform.position.x > 0) FlipToRight();
-				else FlipToLeft();
-			}
-			
-			horizontalMove = moveValue * runSpeed;
-			move = horizontalMove * Time.fixedDeltaTime;
-			body.velocity = new Vector2(move * 10f, body.velocity.y);
-		}
-
-		if(punchInProgress == true && grounded == true)
-		{
-			moveValue = 0;
-		}
-
-		anim.SetBool("Grounded", grounded);
-		anim.SetBool("PlayerGrounded", fightPlayerController.grounded);
-		anim.SetBool("PlayerInRange", playerInRange);
-		anim.SetBool("Movement", isMovement);
-		anim.SetBool("PlayerPunchInProgress", fightPlayerController.punchInProgress);
-
-		pixelSnapper.PixelSnap();
-
-		if(moveValue != 0 && punchInProgress == false && blocking == false && isMovement == true) anim.SetFloat("AnimSpeed", 1);
-		else anim.SetFloat("AnimSpeed", 0);
-    }
-
-	void RandomAI()
-	{
-		anim.SetFloat("Random", Random.value);
-	}
-
-	void FlipToRight()
-	{
-		transform.localScale = new Vector3(1f, 1f, 1f);
-		facingRight = true;
-	}
-
-	void FlipToLeft()
-	{
-		transform.localScale = new Vector3(-1f, 1f, 1f);
-		facingRight = false;
-	}
 
 	public void ResetDirection()
 	{
-		FlipToLeft();
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._ResetDirection();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._ResetDirection();
+				break;
+			default:
+				return;
+		}
 	}
 
     public void StartMovement()
 	{
-		isMovement = true;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._StartMovement();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._StartMovement();
+				break;
+			default:
+				return;
+		}	
 	}
 
     public void StopMovement()
 	{
-		isMovement = false;
-		horizontalMove = 0f;
-		move = 0f;
-	}
-
-    void PauseAirMovement()
-	{
-		isMovement = false;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._StopMovement();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._StopMovement();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void Jump()
 	{
-		if(grounded == true)
+		switch(enemyType)
 		{
-			grounded = false;
-			body.velocity = Vector2.up * jumpVelocity;
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._Jump();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._Jump();
+				break;
+			default:
+				return;
 		}
 	}
 
 	public void Landed()
 	{
-		if(punchInProgress == true)
+		switch(enemyType)
 		{
-			move = 0;
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._Landed();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._Landed();
+				break;
+			default:
+				return;
 		}
 	}
 
 	void BlockOn()
 	{
-		StopMovement();
-		blocking = true;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._BlockOn();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._BlockOn();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void BlockOff()
 	{
-		blocking = false;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._BlockOff();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._BlockOff();
+				break;
+			default:
+				return;
+		}
 	}
 
-	void Block()
-	{
-		anim.SetTrigger("Block");
-	}
-    #endregion
-
-	#region Attack
 	void LPunch()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		punchInt = punchInt + 1;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._LPunch();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._LPunch();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void RPunch()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		punchInt = punchInt + 1;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._RPunch();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._RPunch();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void LKick()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		kickInt = kickInt + 1;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._LKick();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._LKick();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void RKick()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		kickInt = kickInt + 1;
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._RKick();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._RKick();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void JumpLPunch()
 	{
-		Jump();
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		punchInt = punchInt + 1;
-		PauseAirMovement();
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._JumpLPunch();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._JumpLPunch();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void JumpRPunch()
 	{
-		Jump();
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		punchInt = punchInt + 1;
-		PauseAirMovement();
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._JumpRPunch();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._JumpRPunch();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void JumpLKick()
 	{
-		Jump();
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		kickInt = kickInt + 1;
-		PauseAirMovement();
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._JumpLKick();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._JumpLKick();
+				break;
+			default:
+				return;
+		}
 	}
 	
 	void JumpRKick()
 	{
-		Jump();
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		kickInt = kickInt + 1;
-		PauseAirMovement();
-	}
-
-	IEnumerator CoNonJumpAttack()
-	{
-		yield return new WaitForSeconds(0.25f);
-		punchInProgress = false;
-		StartMovement();
-	}
-
-	IEnumerator CoJumpAttack()
-	{
-		yield return new WaitForSeconds(0.25f);
-		punchInProgress = false;
-		StartMovement();
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._JumpRKick();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._JumpRKick();
+				break;
+			default:
+				return;
+		}
 	}
 
 	void CoAttack(string attackPoint)
 	{
-		if(attackPoint == "lPunch") Attack(lPunchAttackPoint);
-		else if(attackPoint == "rPunch") Attack(rPunchAttackPoint);
-		else if(attackPoint == "lKick") Attack(lKickAttackPoint);
-		else if(attackPoint == "rKick") Attack(rKickAttackPoint);
-		else if(attackPoint == "jumpLPunch") Attack(jumpLPunchAttackPoint);
-		else if(attackPoint == "jumpRPunch") Attack(jumpRPunchAttackPoint);
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._CoAttack(attackPoint);
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._CoAttack(attackPoint);
+				break;
+			default:
+				return;
+		}
 	}
 
-	void Attack(Transform attackPoint)
+	public void PlayerBlock()
 	{
-		Collider2D[] players = Physics2D.OverlapCircleAll(attackPoint.position, attackPointRange, fightPlayerLayers);
-        foreach(Collider2D player in players) 
-        {
-            player.transform.parent.gameObject.GetComponent<FightPlayerController>().TakeDamage(damage, shakeIntensity, shakeTime, hitFlashDuration, attackPoint, hitParticle);
-        }
+		switch(enemyType)
+		{
+			case EnemyType.EnemyPrefab:
+				GetComponent<EnemyPrefab>()._PlayerBlock();
+				break;
+			case EnemyType.EnemyPrefab2:
+				GetComponent<EnemyPrefab2>()._PlayerBlock();
+				break;
+			default:
+				return;
+		}
 	}
-
-	void OnDrawGizmosSelected()
-	{
-		Gizmos.DrawWireSphere(lPunchAttackPoint.position, attackPointRange);
-		Gizmos.DrawWireSphere(rPunchAttackPoint.position, attackPointRange);
-		Gizmos.DrawWireSphere(lKickAttackPoint.position, attackPointRange);
-		Gizmos.DrawWireSphere(rKickAttackPoint.position, attackPointRange);
-		Gizmos.DrawWireSphere(jumpLPunchAttackPoint.position, attackPointRange);
-		Gizmos.DrawWireSphere(jumpRPunchAttackPoint.position, attackPointRange);
-	}
-    #endregion
 }

@@ -2,25 +2,41 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum ItemType
+{
+    Empty,
+    Weapon,
+    Armor,
+    Boots,
+    Consumable
+}
+
 [CreateAssetMenu(fileName = "NewItem", menuName = "ScriptableObjects/Item")]
 public class Item : ScriptableObject
 {
+    public ItemType itemType;
+
     public int itemID;
     public string itemName;
     public string description;
-    public bool isEmpty;
-    public bool isWeapon;
+
+    // Empty
+
+    // Weapon
         public int damage;
         public float attackRange;
         public GameObject hitParticle;
         public float shakeIntensity;
         public float shakeTime;
         public float hitFlashDuration;
-    public bool isArmor;
-        public int armor;
-    public bool isBoots;
+
+    // Armor
+        public int defense;
+
+    // Boots
         public float bonusRunSpeed;
         public bool canDoubleJump;
-    public bool isConsumable;
+
+    // Consumable
         public int hpHeal;
 }

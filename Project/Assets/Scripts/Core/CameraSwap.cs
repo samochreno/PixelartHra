@@ -17,6 +17,12 @@ public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room
                     Global.currentCam = child.GetComponent<CinemachineVirtualCamera>();
                 }
             }
+            
+            if(GetComponent<Parallax>() != null)
+            {
+                GetComponent<Parallax>().enabled = true;
+                GetComponent<Parallax>().Enable();
+            }
         }
     }
 
@@ -30,6 +36,12 @@ public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room
                 {
                     (child.gameObject).GetComponent<CinemachineVirtualCamera>().enabled = false;
                 }
+            }
+
+            if(GetComponent<Parallax>() != null)
+            {
+                GetComponent<Parallax>().Disable();
+                GetComponent<Parallax>().enabled = false;
             }
         }
     }

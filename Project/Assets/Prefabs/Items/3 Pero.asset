@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108acd8701d0a6542bfa95103ea84da0, type: 3}
   m_Name: 3 Pero
   m_EditorClassIdentifier: 
+  itemType: 1
   itemID: 3
   itemName: Pero
   description: Atramentove pero. Mozes s nim dobodat niekoho ako rodeny Vrakuncan.
-  isEmpty: 0
-  isWeapon: 1
   damage: 25
   attackRange: 0.35
   hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
@@ -24,10 +23,7 @@ MonoBehaviour:
   shakeIntensity: 1
   shakeTime: 0.35
   hitFlashDuration: 0.5
-  isArmor: 0
-  armor: 0
-  isBoots: 0
+  defense: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
-  isConsumable: 0
   hpHeal: 0

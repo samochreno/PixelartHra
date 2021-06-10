@@ -19,7 +19,7 @@ position: -80,-120
     <<npcpathstart NPC>>
 <<endif>>
 ===
-title: NPC.ActivatorNode
+title: NPC.EventTest
 tags: 
 colorID: 0
 position: -80,120
