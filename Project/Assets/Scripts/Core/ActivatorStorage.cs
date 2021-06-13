@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
+using UnityEngine.Events;
 
 public class ActivatorStorage : MonoBehaviour
 {
@@ -10,7 +12,7 @@ public class ActivatorStorage : MonoBehaviour
         public string eventName;
         public bool hasHappened;
         public Collider2D activator;
-        public UnityEngine.Events.UnityEvent eventToActivate;
+        public UnityEvent eventToActivate;
     }
 
     public ActivatorEvent[] activatorEvents;
@@ -23,7 +25,7 @@ public class ActivatorStorage : MonoBehaviour
             {
                 activatorEvent.hasHappened = true;
                 activatorEvent.activator.enabled = false;
-                activatorEvent.eventToActivate?.Invoke();
+                activatorEvent.eventToActivate.Invoke();
             }
         }
     }

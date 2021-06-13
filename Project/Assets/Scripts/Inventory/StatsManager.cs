@@ -7,8 +7,10 @@ public class StatsManager : MonoBehaviour
     [System.Serializable]
     public class Level
     {
-        public int xpRequired;
         public int levelID;
+        public int xpRequired;
+        public int baseHP;
+        public int baseDamage;
     }
 
     public Level[] Levels;
@@ -17,38 +19,18 @@ public class StatsManager : MonoBehaviour
 
     public Level currentLevel() // Level
     {
-        foreach(Level thisLevel in Levels)
-        {
-            if(xp >= Levels[thisLevel.levelID].xpRequired && xp < Levels[thisLevel.levelID + 1].xpRequired)
-            {
-                storeLevel = thisLevel;
-            }   
-        }
+        foreach(Level thisLevel in Levels) if(xp >= Levels[thisLevel.levelID].xpRequired && xp < Levels[thisLevel.levelID + 1].xpRequired) storeLevel = thisLevel;
         return storeLevel;
     }
 
     public int baseHP() // HP
     {
-        if(currentLevel().levelID < 1)
-        {
-            return 1000;
-        }
-        else
-        {
-            return 2000;
-        }
+        return currentLevel().baseHP;
     }
 
     public int baseDamage() // Damage
     {
-        if(currentLevel().levelID < 1)
-        {
-            return 20;
-        }
-        else
-        {
-            return 40;
-        }
+        return currentLevel().baseDamage;
     }
 
     public float defaultRunSpeed = 11f;
@@ -119,8 +101,6 @@ public class StatsManager : MonoBehaviour
     {
         currentHP = maxHP();
     }
-
-    public float currentFightXP;
 
     public void Save()
     {

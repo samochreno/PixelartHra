@@ -70,15 +70,15 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-    public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle)
+    public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle, bool inputIsCritical)
     {
 		switch(enemyType)
 		{
 			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle);
+				GetComponent<EnemyPrefab>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
 				break;
 			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle);
+				GetComponent<EnemyPrefab2>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
 				break;
 			default:
 				return;

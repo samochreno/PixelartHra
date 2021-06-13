@@ -32,7 +32,6 @@ public class OnKeyboardRoom : MonoBehaviour
         player.GetComponent<PlayerController>().StopMovement();
         player.transform.position = keyboardRoomPosition;
         keyboard.ResetText();
-        Global.isInKeyboardRoom = true;
     }
 
     public void Exit()
@@ -41,6 +40,5 @@ public class OnKeyboardRoom : MonoBehaviour
         player.GetComponent<SpriteRenderer>().enabled = true;
         player.GetComponent<PlayerController>().StartMovement();
         player.transform.position = player.GetComponent<PlayerController>().startingPosition;
-        Global.isInKeyboardRoom = false;
     }
 }

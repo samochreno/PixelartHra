@@ -10,7 +10,7 @@ public class DebugSwitch : MonoBehaviour
     public static EventHandler OnDrawHitboxesToggle;
     string input;
     public static DebugCommand HELP, FIGHT_START, FIGHT_END, DRAWHITBOX, FPSLOCK, SAVE, LOAD, RESET;
-    public static DebugCommand<int> GIVE, TP;
+    public static DebugCommand<int> GIVE;
     public List<object> commandList;
     bool showHelp;
     Vector2 scroll;
@@ -76,10 +76,6 @@ public class DebugSwitch : MonoBehaviour
             Global.saveSystem.Reset();
         });
 
-        TP = new DebugCommand<int>("tp", "Sets current enemy tiredPoints to input <tiredPoints>.", "tp <tiredPoints>", (x) => 
-        {
-            Global.currentEnemy.GetComponent<EnemyPrefab>().tiredPoints = x;
-        });
 
         commandList = new List<object>
         {
@@ -103,7 +99,7 @@ public class DebugSwitch : MonoBehaviour
         }
 
         if(Input.GetKeyDown(KeyCode.Alpha1)) Global.gameManager.FightStart();
-        if(Input.GetKeyDown(KeyCode.Alpha2)) Global.gameManager.FightEnd();
+        if(Input.GetKeyDown(KeyCode.Alpha2)) Global.gameManager.InstantFightEnd();
     }
 
     void OnGUI()

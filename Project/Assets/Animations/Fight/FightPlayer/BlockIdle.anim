@@ -28,7 +28,7 @@ AnimationClip:
     - time: 0.25
       value: {fileID: 1079709412810050171, guid: e3a8b1b87482a204d92788d40cfb8a48,
         type: 3}
-    - time: 0.36666667
+    - time: 0.38333333
       value: {fileID: 2793332724728678641, guid: e3a8b1b87482a204d92788d40cfb8a48,
         type: 3}
     - time: 0.5

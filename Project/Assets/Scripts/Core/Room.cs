@@ -3,8 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
 
-public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room collideru
+public enum RoomType
 {
+    Normal,
+    Shop,
+    FightRoom,
+    Keyboard,
+}
+
+public class Room : MonoBehaviour
+{
+    public RoomType roomType;
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
@@ -23,6 +33,8 @@ public class CameraSwap : MonoBehaviour // Automaticky camera swap na enter room
                 GetComponent<Parallax>().enabled = true;
                 GetComponent<Parallax>().Enable();
             }
+
+            Global.currentRoom = this;
         }
     }
 

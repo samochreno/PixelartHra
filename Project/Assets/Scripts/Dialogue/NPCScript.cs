@@ -12,7 +12,6 @@ public class NPCScript : MonoBehaviour
     [HideInInspector] public string talkToNode;
     public YarnProgram scriptToLoad;
     DialogueRunner dialogueRunner;
-    NPCScript target;
     Animator anim;
     public string letterSound;
     public string textSpacing;
@@ -38,7 +37,6 @@ public class NPCScript : MonoBehaviour
             dialogueRunner.Add(scriptToLoad);
         }
         dialogueRunner = FindObjectOfType<DialogueRunner>();
-        target = GetComponent<NPCScript>();
         pixelSnapper = GetComponent<PixelSnapper>();
     }
 
@@ -125,7 +123,7 @@ public class NPCScript : MonoBehaviour
     {
         if(InputManager.instance.GetKeyDown("Interact"))
         {
-            if(Global.isInDialogue == false)
+            if(Global.gameState == GameState.Level)
             {
                 StartDialogue();
             }
@@ -134,21 +132,20 @@ public class NPCScript : MonoBehaviour
 
     public void StartDialogue()
     {
-        if(Global.isInTab == false && Global.isInDialogue == false && Global.isInCutscene == false && Global.isInFight == false && Global.isInTransition == false)
-        {
-            Global.isInDialogue = true;
-            dialogueRunner.StartDialogue(target.talkToNode);
-            Global.playerController.lastNpc = gameObject;
+        Global.gameState = GameState.Dialogue;
 
-            if(letterSound != "") Global.currentLetterSound = letterSound;
-            else Global.currentLetterSound = Global.defaultLetterSound;
+        dialogueRunner.StartDialogue(talkToNode);
+        Global.playerController.lastNpc = gameObject;
 
-            if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
-            else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
+        if(letterSound != "") Global.currentLetterSound = letterSound;
+        else Global.currentLetterSound = Global.defaultLetterSound;
 
-            if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
-            else Global.gameManager.TextSpeed("1");
-        }
+        if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
+        else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
+
+        if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
+        else Global.gameManager.TextSpeed("1");
+        
     }
 
     public void Face()

@@ -24,7 +24,7 @@ public class RoomTransition : MonoBehaviour // Room transition
         {
             StartCoroutine(SecondHalf());
             playerMovement.StopMovement();
-            Global.isInTransition = true;
+            Global.gameState = GameState.RoomTransition;
             Global.fullscreenPanel.SetTrigger("fadeInTransition");
         }
     }
@@ -41,6 +41,6 @@ public class RoomTransition : MonoBehaviour // Room transition
     IEnumerator AfterFadeOut()
     {
         yield return new WaitForSeconds(0.5f);
-        Global.isInTransition = false;
+        Global.gameState = GameState.Level;
     }
 }

@@ -9,7 +9,7 @@ public class NPCPath : MonoBehaviour
     [SerializeField] float speed;
     [SerializeField] Vector3 target1, target2;
     Vector3 dirNormalized1, dirNormalized2;
-    bool point1, point2;
+    int point;
 
     void Awake()
     {
@@ -18,12 +18,11 @@ public class NPCPath : MonoBehaviour
 
     void FixedUpdate() 
     {
-        if(point1 == true)
+        if(point == 1)
         {
-            if(Vector3.Distance(target1, transform.position) <= 0.1)
+            if(Vector3.Distance(target1, transform.position) <= 0.2)
             {
-                point1 = false;
-                point2 = true;
+                point = 2;
                 dirNormalized2 = (target2 - transform.position).normalized;
                 anim.SetFloat("Horizontal", dirNormalized2.x);
                 anim.SetFloat("Vertical", dirNormalized2.y);
@@ -33,11 +32,11 @@ public class NPCPath : MonoBehaviour
                 transform.position = transform.position + dirNormalized1 * speed * Time.deltaTime;
             }
         }
-        else if(point2 == true)
+        else if(point == 2)
         {
-            if(Vector3.Distance(target2, transform.position) <= 0.1)
+            if(Vector3.Distance(target2, transform.position) <= 0.2)
             {
-                point2 = false;
+                point = 0;
                 EndPath();
             }
             else
@@ -50,19 +49,21 @@ public class NPCPath : MonoBehaviour
     [YarnCommand("npcpathstart")]
     public void NPCPathStart()
     {
-        point1 = true;
+        point = 1;
         dirNormalized1 = (target1 - transform.position).normalized;
         anim.SetFloat("Horizontal", dirNormalized1.x);
         anim.SetFloat("Vertical", dirNormalized1.y);
         anim.SetBool("isMoving", true);
         Global.playerController.StopMovement();
-        Global.isInCutscene = true;
+        Global.gameState = GameState.Cutscene;
     }
 
-    void EndPath()
+// pixelsnapper pridat, kuknut co su namespacy, wyhonit si
+
+    void EndPath() 
     {
         anim.SetBool("isMoving", false);
-        Global.isInCutscene = false;
+        Global.gameState = GameState.Level;
         Global.playerController.StartMovement();
     }
 }

@@ -37,7 +37,7 @@ public class ItemDescription : MonoBehaviour
                         Global.dialogueContainer.SetActive(false);
                         Global.playerController.StartMovement();
                         playerInDialogueWithThis = false;
-                        Global.isInDialogue = false;
+                        Global.gameState = GameState.Level;
                     }
                 }
             }
@@ -72,7 +72,7 @@ public class ItemDescription : MonoBehaviour
     {
         if(InputManager.instance.GetKeyDown("Interact"))
         {
-            if(Global.isInDialogue == false)
+            if(Global.gameState == GameState.Level)
             {
                 StartDialogue();
             }
@@ -81,22 +81,19 @@ public class ItemDescription : MonoBehaviour
 
     public void StartDialogue()
     {
-        if(Global.isInTab == false && Global.isInDialogue == false && Global.isInCutscene == false && Global.isInFight == false && Global.isInTransition == false)
-        {
-            Global.isInDialogue = true;
+        Global.gameState = GameState.Dialogue;
 
-            if(letterSound != "") Global.currentLetterSound = letterSound;
-            else Global.currentLetterSound = Global.defaultLetterSound;
+        if(letterSound != "") Global.currentLetterSound = letterSound;
+        else Global.currentLetterSound = Global.defaultLetterSound;
 
-            if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
-            else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
+        if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
+        else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
 
-            if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
-            else Global.gameManager.TextSpeed("1");
+        if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
+        else Global.gameManager.TextSpeed("1");
             
-            Global.dialogueText.text = description;
-            StartCoroutine(OpenDialogue());
-        }
+        Global.dialogueText.text = description;
+        StartCoroutine(OpenDialogue());
     }
 
     IEnumerator OpenDialogue()

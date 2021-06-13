@@ -6,7 +6,7 @@ public class FightCameraFollow : MonoBehaviour
 {
     void FixedUpdate()
     {
-        if(Global.isInFight)
+        if(Global.gameState == GameState.Fight)
         {
             try
             {

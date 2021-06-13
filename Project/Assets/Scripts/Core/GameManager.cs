@@ -39,9 +39,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject doubleJumpParticle;
     [SerializeField] Transform fightCameraFollow;
     [SerializeField] ActivatorStorage activatorStorage;
+    [SerializeField] TiredBarAnimation tiredBarAnimation;
+    [SerializeField] TextAnimatorPlayer fightEndTextAnimatorPlayer;
+    [SerializeField] TextAnimator fightEndTextAnimator;
+    [SerializeField] TMPro.TextMeshPro fightEndText;
+    [SerializeField] GameObject blackscreen;
+    string fightEndTextString;
+    public bool fightEndIsTyping { private get; set; }
+    bool isInFightEnd;
 
     void Awake()
     {
+        Global.gameState = GameState.Level;
+        Global.tiredBarAnimation = tiredBarAnimation;
         Global.activatorStorage = activatorStorage;
         Global.playerFace = playerFace;
         Global.enemyFace = enemyFace;
@@ -78,10 +88,13 @@ public class GameManager : MonoBehaviour
         HPBarsAndFacesOff();
         dialogueTextAnimator.textSpacing = Global.defaultTextSpacing;
         fightForeground.enabled = false;
+        fightEndTextAnimator.textSpacing = Global.defaultTextSpacing;
     }
 
     void Start()
     {
+        fightPlayerController.StopMovement();
+
         fullscreenPanel.SetTrigger("fadeGameStart");
 
         if(PlayerPrefs.GetInt("Reset") == 0)
@@ -97,21 +110,38 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         CamShake();
+
+        if(isInFightEnd == true)
+        {
+            if(InputManager.instance.GetKeyDown("Interact"))
+            {
+                if(fightEndIsTyping == true) fightEndTextAnimatorPlayer.SkipTypewriter();
+                else if(fightEndIsTyping == false)
+                {
+                    fullscreenPanel.SetTrigger("fadeFightEnd2");
+                    StartCoroutine(CoFightEnd2());
+                    isInFightEnd = false;
+                }
+            }
+        }
     }
     #endregion
     
     #region Fight Manager
-
     public void FightStart()
     {
-        if(Global.isInFight == false)
+        if(Global.gameState == GameState.Level)
         {
             fightTransition.SetTrigger("Transition");
             playerMovement.StopMovement(); // Stop player's movement
-            Global.isInFight = true;
+            Global.gameState = GameState.Fight;
             fightPlayerController.RefreshHPBar();
             Global.tiredBar.SetHealth(1, 0);
-            Global.statsManager.currentFightXP = 0;
+            PlayerPrefs.SetInt("LevelBeforeFight", Global.statsManager.currentLevel().levelID);
+            PlayerPrefs.SetInt("XPBeforeFight", Global.statsManager.xp);
+            PlayerPrefs.SetInt("GoldBeforeFight", Global.statsManager.gold);
+            PlayerPrefs.SetInt("DamageBeforeFight", Global.statsManager.baseDamage());
+            PlayerPrefs.SetInt("HPBeforeFight", Global.statsManager.baseHP());
         }
     }
 
@@ -122,9 +152,7 @@ public class GameManager : MonoBehaviour
         playersHitbox.SetActive(false); // Turning on / off hitboxes for camera swap
         fightPlayersHitbox.SetActive(true);
         fightPlayersHolder.SetActive(false);
-
         fightPlayerController.ResetDirection();
-
         fightManager.SpawnEnemy(Global.publicEnemyID);
     }
 
@@ -136,14 +164,75 @@ public class GameManager : MonoBehaviour
 
     public void FightEnd()
     {
-        if(Global.isInFight == true)
+        if(Global.gameState == GameState.Fight)
         {
-            Global.isInFight = false;
+            StartCoroutine(CoPreFightEnd());
+        }
+    }
 
-            playerMovement.StartMovement(); // Start player's movement
-            fightPlayerController.StopMovement(); // Stop fight player's movement
+    IEnumerator CoPreFightEnd()
+    {
+        yield return new WaitForSeconds(1f);
+        StartCoroutine(CoFightEnd());
+        fullscreenPanel.SetTrigger("fadeFightEnd");
+    }
 
-            playersHitbox.SetActive(true); // Turning on / off hitboxes for camera swap
+    IEnumerator CoFightEnd()
+    {
+        yield return new WaitForSeconds(0.5f);
+        fightPlayerController.StopMovement(); // Stop fightplayer's movement
+
+        fightEndIsTyping = true;
+        isInFightEnd = true;
+        fightEndTextString = "<color=yellow><font=hpyellow>YOU WON!</color></font>\n";
+
+        if(Global.statsManager.currentLevel().levelID > PlayerPrefs.GetInt("LevelBeforeFight"))
+        {
+            fightEndTextString += "Your <color=yellow><font=hpyellow>level</color></font> increased to <color=yellow><font=hpyellow>" + Global.statsManager.currentLevel().levelID.ToString() + "</color></font>.\n";
+            fightEndTextString += "Your <color=yellow><font=hpyellow>damage</color></font> increased by <color=yellow><font=hpyellow>" + (PlayerPrefs.GetInt("DamageBeforeFight") - Global.statsManager.baseDamage()) + "</color></font>.\n";
+            fightEndTextString += "Your <color=yellow><font=hpyellow>HP</color></font> increased by <color=yellow><font=hpyellow>" + (PlayerPrefs.GetInt("HPBeforeFight") - Global.statsManager.baseHP()) + "</color></font>.\n";
+        }
+
+        fightEndTextString += "Gain <color=yellow><font=hpyellow>" + (Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.xp).ToString() + "</color></font> more<color=yellow><font=hpyellow> XP</color></font> to level up.\n";
+        fightEndTextString += "You gained <color=yellow><font=hpyellow>" + (Global.statsManager.xp - PlayerPrefs.GetInt("XPBeforeFight")).ToString() + " XP</color></font>.\n";
+        fightEndTextString += "You gained <color=yellow><font=hpyellow>" + (Global.statsManager.gold - PlayerPrefs.GetInt("GoldBeforeFight")).ToString() + " gold</color></font>.\n";
+
+        blackscreen.SetActive(true);
+        fightEndText.SetText(fightEndTextString);
+    }
+
+    IEnumerator CoFightEnd2()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        Global.gameState = GameState.Level;
+
+        playerMovement.StartMovement();
+        fightPlayerController.StopMovement();
+
+        playersHitbox.SetActive(true);
+        fightPlayersHitbox.SetActive(false);
+        fightPlayersHolder.SetActive(true);
+
+        fightManager.DestroyEnemies();
+
+        HPBarsAndFacesOff();
+        fightForeground.enabled = false;
+
+        fightEndText.ClearMesh(true);
+        blackscreen.SetActive(false);
+    }
+
+    public void InstantFightEnd()
+    {
+        if(Global.gameState == GameState.Fight)
+        {
+            Global.gameState = GameState.Level;
+
+            playerMovement.StartMovement();
+            fightPlayerController.StopMovement();
+
+            playersHitbox.SetActive(true);
             fightPlayersHitbox.SetActive(false);
             fightPlayersHolder.SetActive(true);
 
@@ -151,26 +240,19 @@ public class GameManager : MonoBehaviour
 
             HPBarsAndFacesOff();
             fightForeground.enabled = false;
-            Global.statsManager.xp += Mathf.RoundToInt(Global.statsManager.currentFightXP / 100);
         }
     }
 
     public void HPBarsAndFacesOn()
     {
-        foreach(Image image in hpBarImages)
-        {
-            image.enabled = true;
-        }
+        foreach(Image image in hpBarImages) image.enabled = true;
         playerFace.enabled = true;
         enemyFace.enabled = true;
     }
 
     public void HPBarsAndFacesOff()
     {
-        foreach(Image image in hpBarImages)
-        {
-            image.enabled = false;
-        }
+        foreach(Image image in hpBarImages) image.enabled = false;
         playerFace.enabled = false;
         enemyFace.enabled = false;
     }

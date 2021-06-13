@@ -11,9 +11,9 @@ public class EnemyPrefab2 : MonoBehaviour
 	public int damage;
     public int xpDrop;
     public int goldDrop;
+	public float tiredPoints;
     public float spawnX;
     public float spawnY;
-	public float tiredPoints;
 	[SerializeField] GameObject hitParticle;
 	LayerMask fightPlayerLayers;
     SimpleFlash flashEffect;
@@ -29,7 +29,6 @@ public class EnemyPrefab2 : MonoBehaviour
 	PixelSnapper pixelSnapper;
 	Transform playerPos;
 	FightPlayerController fightPlayerController;
-	bool facingRight;
 	int tiredValue;
 	[SerializeField] Sprite faceNormal, faceDamaged, faceDead, faceAsleepDamaged, faceAsleepNormal;
 	bool isDead, isAsleep;
@@ -51,18 +50,20 @@ public class EnemyPrefab2 : MonoBehaviour
 
 	void Update()
 	{
-		_AI();
+		if(isDead == false && isAsleep == false) _AI();
 	}
 
 	void FixedUpdate()
 	{
-		_RandomAI();
+		if(isDead == false && isAsleep == false) _RandomAI();
 	}
     #endregion
 
     #region Damage
-    public void _TakeDamage(int inputDamage, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle)
+    public void _TakeDamage(int inputDamage, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle, bool inputIsCritical)
     {
+		if(isDead == true || isAsleep == true) return;
+
 		if(blocking == false)
 		{
 			// HP
@@ -74,7 +75,8 @@ public class EnemyPrefab2 : MonoBehaviour
 			flashEffect.Flash();
 			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
 			Global.enemyHealthBar.SetHealth(maxHP, currentHP);
-			Global.audioManager.Play("hit");
+			if(inputIsCritical == false) Global.audioManager.Play("hit");
+			else if(inputIsCritical == true) Global.audioManager.Play("critHit");
 			
 			// Hit particle
 			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
@@ -97,22 +99,27 @@ public class EnemyPrefab2 : MonoBehaviour
 
     void _Die()
     {
-        // Die animation
-		// Droping xp and gold
-
-        Destroy(gameObject);
+		Global.statsManager.xp += xpDrop;
+		Global.statsManager.gold += goldDrop;
+        anim.SetTrigger("Die");
 		isDead = true;
 		RefreshFace();
+		Global.gameManager.FightEnd();
     }
 
 	void _Sleep()
 	{
-        // Die animation
-		// Droping xp and gold
-
-        Destroy(gameObject);
+		Global.statsManager.gold += goldDrop;
+        anim.SetTrigger("Die");
 		isAsleep = true;
 		RefreshFace();
+		Global.tiredBarAnimation.StartAnimation();
+		Global.gameManager.FightEnd();
+	}
+	
+	void DieSound()
+	{
+		Global.audioManager.Play("die");
 	}
 
 	int _minDamage()
@@ -140,15 +147,15 @@ public class EnemyPrefab2 : MonoBehaviour
 	{
 		int calculateTiredValueInt = 0;
 		
-		if(_HPpercentage() >= 0 && _HPpercentage() < 10) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.8f);
-		else if(_HPpercentage() >= 10 && _HPpercentage() < 20) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.6f);
-		else if(_HPpercentage() >= 20 && _HPpercentage() < 30) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.4f);
-		else if(_HPpercentage() >= 30 && _HPpercentage() < 40) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.2f);
-		else if(_HPpercentage() >= 40 && _HPpercentage() < 50) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.0f);
-		else if(_HPpercentage() >= 50 && _HPpercentage() < 60) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.8f);
-		else if(_HPpercentage() >= 60 && _HPpercentage() < 70) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.6f);
-		else if(_HPpercentage() >= 70 && _HPpercentage() < 80) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.4f);
-		else if(_HPpercentage() >= 80 && _HPpercentage() < 90) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.2f);
+		if(_HPpercentage() >= 0 && _HPpercentage() < 10) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 3.7f);
+		else if(_HPpercentage() >= 10 && _HPpercentage() < 20) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 3.4f);
+		else if(_HPpercentage() >= 20 && _HPpercentage() < 30) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 3.1f);
+		else if(_HPpercentage() >= 30 && _HPpercentage() < 40) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.8f);
+		else if(_HPpercentage() >= 40 && _HPpercentage() < 50) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.5f);
+		else if(_HPpercentage() >= 50 && _HPpercentage() < 60) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 2.2f);
+		else if(_HPpercentage() >= 60 && _HPpercentage() < 70) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.9f);
+		else if(_HPpercentage() >= 70 && _HPpercentage() < 80) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.6f);
+		else if(_HPpercentage() >= 80 && _HPpercentage() < 90) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.3f);
 		else if(_HPpercentage() >= 90) calculateTiredValueInt = Mathf.RoundToInt(tiredPoints * 1.0f);
 
 		return calculateTiredValueInt;
@@ -210,13 +217,11 @@ public class EnemyPrefab2 : MonoBehaviour
 	void _FlipToRight()
 	{
 		transform.localScale = new Vector3(1f, 1f, 1f);
-		facingRight = true;
 	}
 
 	void _FlipToLeft()
 	{
 		transform.localScale = new Vector3(-1f, 1f, 1f);
-		facingRight = false;
 	}
 
 	public void _ResetDirection()

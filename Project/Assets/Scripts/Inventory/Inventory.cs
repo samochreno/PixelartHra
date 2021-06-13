@@ -60,7 +60,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] TextAnimatorPlayer infoAnimatorPlayer;
     [SerializeField] TMPro.TextMeshPro infoText;
     bool droppedItem;
-    [SerializeField] TMPro.TextMeshPro weaponText, damageText, armorText, bootsText, runspeedText, defenseText, maxHpText, currentHpText, currentLvText, nextLvText;
+    [SerializeField] TMPro.TextMeshPro weaponText, damageText, armorText, bootsText, runspeedText, defenseText, maxHpText, currentHpText, currentLvText, nextLvText, goldText, xpText;
     [System.Serializable]
     public class KeybindButton
     {
@@ -80,8 +80,6 @@ public class Inventory : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
     [SerializeField] KeybindText[] keybindTexts;
-    float minValue = 0.01f;
-    float maxValue = 1;
     [SerializeField] HealthBar hpBar, lvBar;
 
     void Awake()
@@ -181,7 +179,7 @@ public class Inventory : MonoBehaviour
     #region UI
     void UpdateUI()
     {
-        if(InputManager.instance.GetKeyDown("Inventory")) ToggleTab();
+        if(InputManager.instance.GetKeyDown("Inventory") && isBindingButton == false) ToggleTab();
 
         #region Input
         if(InputManager.instance.GetKeyDown("Left") == true) Left();
@@ -190,7 +188,7 @@ public class Inventory : MonoBehaviour
         if(InputManager.instance.GetKeyDown("Down") == true) Down();
         #endregion
 
-        if(Global.isInTab == true)
+        if(Global.gameState == GameState.Inventory)
         {
             ColorLetters();
 
@@ -606,23 +604,14 @@ public class Inventory : MonoBehaviour
 
     void ToggleTab()
     {
-        if(Global.isInCutscene == false && Global.isInFight == false && Global.isInTransition == false && Global.isInDialogue == false && Global.isInKeyboardRoom == false)
-        {
-            if(Global.isInTab == false) // Open tab
-            {
-                TabOn();
-            }
-            else if(Global.isInTab == true) // Close tab
-            {
-                TabOff();
-            }
-        }
+        if(Global.gameState == GameState.Level) TabOn();
+        else if(Global.gameState == GameState.Inventory) TabOff();
     }
 
     void TabOn()
     {
         Global.audioManager.Play("confirm");
-        Global.isInTab = true;
+        Global.gameState = GameState.Inventory;
         Global.playerController.StopMovement();
         RefreshInventory();
         currentBoxButton = defaultBoxButton;
@@ -634,7 +623,7 @@ public class Inventory : MonoBehaviour
     void TabOff()
     {
         Global.audioManager.Play("confirm");
-        Global.isInTab = false;
+        Global.gameState = GameState.Level;
         Global.playerController.StartMovement();
 
         box.SetActive(false);
@@ -769,6 +758,8 @@ public class Inventory : MonoBehaviour
         lvBar.SetHealth
         (Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.currentLevel().xpRequired, 
         Global.statsManager.xp - Global.statsManager.currentLevel().xpRequired);
+        goldText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.gold;
+        xpText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.xp;
     }
 
     void OpenUsingItem()
@@ -869,7 +860,7 @@ public class Inventory : MonoBehaviour
 
     void Left()
     {
-        if(Global.isInTab == false) return;
+        if(Global.gameState != GameState.Inventory) return;
 
         if(isInInventoryBox == true && isInUsingItem == false)
         {
@@ -933,7 +924,7 @@ public class Inventory : MonoBehaviour
 
     void Right()
     {
-        if(Global.isInTab == false) return;
+        if(Global.gameState != GameState.Inventory) return;
 
         if(isInInventoryBox == true && isInUsingItem == false)
         {
@@ -997,7 +988,7 @@ public class Inventory : MonoBehaviour
 
     void Up()
     {
-        if(Global.isInTab == false) return;
+        if(Global.gameState != GameState.Inventory) return;
 
         if(isInInventoryBox == true && isInUsingItem == false)
         {
@@ -1041,7 +1032,7 @@ public class Inventory : MonoBehaviour
 
     void Down()
     {
-        if(Global.isInTab == false) return;
+        if(Global.gameState != GameState.Inventory) return;
 
         if(isInInventoryBox == true && isInUsingItem == false)
         {

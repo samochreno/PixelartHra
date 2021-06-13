@@ -27,4 +27,9 @@ public class LetterSound : MonoBehaviour
     {
         Global.currentLetterSound = Global.defaultLetterSound;
     }
+
+    public void PlayDefaultLetterSound()
+    {
+        Global.audioManager.Play(Global.defaultLetterSound);
+    }
 }

@@ -413,11 +413,11 @@ MonoBehaviour:
   enemyName: Enemy Prefab
   maxHP: 1000
   damage: 20
-  xpDrop: 0
-  goldDrop: 0
+  xpDrop: 10
+  goldDrop: 2
+  tiredPoints: 2.8
   spawnX: 2
   spawnY: -71.666664
-  tiredPoints: 2.65
   hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
     type: 3}
   runSpeed: 11

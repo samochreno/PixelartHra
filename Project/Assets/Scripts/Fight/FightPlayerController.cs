@@ -21,7 +21,7 @@ public class FightPlayerController : MonoBehaviour
 	int moveValue;
 	bool canDoubleJump;
 
-	int minDamage()
+	public int minDamage()
 	{
 		int storeMinDamage;
 		storeMinDamage = 90 * Global.statsManager.damage() / 100;
@@ -29,7 +29,7 @@ public class FightPlayerController : MonoBehaviour
 		else return 1;
 	}
 
-	int maxDamage()
+	public int maxDamage()
 	{
 		int storeMaxDamage;
 		storeMaxDamage = 110 * Global.statsManager.damage() / 100;
@@ -341,15 +341,30 @@ public class FightPlayerController : MonoBehaviour
 	void Attack(Transform attackPoint)
 	{
 		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.attackRange(), enemyLayers);
+		
+		float randomRange = Random.value;
+		bool isCritical()
+		{
+			if(randomRange <= 0.05f) return true;
+			else return false;
+		}
 
 		foreach(Collider2D enemy in hitEnemies)
 		{
 			if(enemy.transform.parent.gameObject.GetComponent<Enemy>() != null)
 			{
-				enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage
-				(Random.Range(minDamage(), maxDamage() + 1), Global.statsManager.shakeIntensity(), 
-				Global.statsManager.shakeTime(), Global.statsManager.hitFlashDuration(), attackPoint, Global.statsManager.hitParticle());
-				AddXP();
+				if(isCritical() == false)
+				{
+					enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage
+					(Random.Range(minDamage(), maxDamage() + 1), Global.statsManager.shakeIntensity(), 
+					Global.statsManager.shakeTime(), Global.statsManager.hitFlashDuration(), attackPoint, Global.statsManager.hitParticle(), false);
+				}
+				else if(isCritical() == true)
+				{
+					enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage
+					((Random.Range(minDamage(), maxDamage() + 1)) * 2, Global.statsManager.shakeIntensity() * 2,
+					Global.statsManager.shakeTime(), Global.statsManager.hitFlashDuration(), attackPoint, Global.statsManager.hitParticle(), true);
+				}
 			}
 		}
 	}
@@ -391,19 +406,12 @@ public class FightPlayerController : MonoBehaviour
 		{
 			Global.audioManager.Play("blockhit");
 			enemy.GetComponent<Enemy>().PlayerBlock();
-			AddXP();
 		}
-	}
-
-	void AddXP()
-	{
-		Global.statsManager.currentFightXP += Random.Range(minDamage(), maxDamage() + 1);
 	}
 
 	void Die()
 	{
 		RefreshHPBar();
-		Global.ResetTemp();
 		SceneManager.LoadScene("GameOver");
 	}
 

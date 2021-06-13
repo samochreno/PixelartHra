@@ -1,16 +1,16 @@
 {
   "reconstructed_at": "2026-11-30T00:40:45.161460+00:00",
-  "backup": "Game 10.6.2021 (Staty, dialog bez yarnu, parallax, bindovanie, tired mechanika, menenie ksichtu enemy).zip",
-  "backup_sha256": "8472326a895233f90cba213abf9f45eec9ce75dd9e3b751303d971f245570ad7",
-  "snapshot_date": "2021-06-10T12:00:00+02:00",
+  "backup": "Game 13.6.2021 (Critical hit, tired mechanika, asi fight system hotovy).zip",
+  "backup_sha256": "f0372edebafa4eb03cef3585fcc285b603bbb5cae066dea789fae732874373ab",
+  "snapshot_date": "2021-06-13T12:00:00+02:00",
   "date_basis": "Date from backup filename; unknown time represented as 12:00 Europe/Bratislava.",
   "source_in_this_backup": true,
-  "source_snapshot": "Game 10.6.2021 (Staty, dialog bez yarnu, parallax, bindovanie, tired mechanika, menenie ksichtu enemy).zip",
-  "source_file_count": 1747,
+  "source_snapshot": "Game 13.6.2021 (Critical hit, tired mechanika, asi fight system hotovy).zip",
+  "source_file_count": 1766,
   "original_project_prefix": "Game/Project/",
   "windows_executables_in_backup": [
     "Game/App/Game.exe",
     "Game/App/UnityCrashHandler32.exe"
   ],
-  "release_tag": "snapshot-2021-06-10"
+  "release_tag": "snapshot-2021-06-13"
 }

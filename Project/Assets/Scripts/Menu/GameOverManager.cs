@@ -14,7 +14,7 @@ public class GameOverManager : MonoBehaviour
     {
         textAnimator.textSpacing = Global.defaultTextSpacing;
         textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>()
-        .SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress [" + InputManager.instance.keybindings.Interact.ToString() + "] to continue...");
+        .SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress [" + InputManager.instance.keybindings.Interact.ToString() + "] to continue.");
     }
 
     void Update()
@@ -23,6 +23,11 @@ public class GameOverManager : MonoBehaviour
         {
             if(isTyping) textAnimatorPlayer.SkipTypewriter();
             else SceneManager.LoadScene("Level");
+        }
+
+        if(InputManager.instance.GetKeyDown("Cancel"))
+        {
+            if(isTyping) textAnimatorPlayer.SkipTypewriter();
         }
     }
 

@@ -88,7 +88,7 @@ public class PlayerController : MonoBehaviour
 
     public void StartMovement()
     {
-        if(Global.isInCutscene == false)
+        if(Global.gameState != GameState.Cutscene)
         {
             movementDirection = new Vector2(0,0);
             body.velocity = new Vector2(0,0);
@@ -101,13 +101,13 @@ public class PlayerController : MonoBehaviour
     #region Dialogue
     public void DialogueStart()
     {
-        Global.isInDialogue = true;
+        Global.gameState = GameState.Dialogue;
         StopMovement();
     }
 
     public void DialogueEnd()
     {
-        Global.isInDialogue = false;
+        Global.gameState = GameState.Level;
         StartMovement();
         NPCStopTalkingAnimation();
     }

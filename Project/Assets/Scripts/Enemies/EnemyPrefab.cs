@@ -11,9 +11,9 @@ public class EnemyPrefab : MonoBehaviour
 	public int damage;
     public int xpDrop;
     public int goldDrop;
+	public float tiredPoints;
     public float spawnX;
     public float spawnY;
-	public float tiredPoints;
 	[SerializeField] GameObject hitParticle;
 	LayerMask fightPlayerLayers;
     SimpleFlash flashEffect;
@@ -29,7 +29,6 @@ public class EnemyPrefab : MonoBehaviour
 	PixelSnapper pixelSnapper;
 	Transform playerPos;
 	FightPlayerController fightPlayerController;
-	bool facingRight;
 	int tiredValue;
 	[SerializeField] Sprite faceNormal, faceDamaged, faceDead, faceAsleepDamaged, faceAsleepNormal;
 	bool isDead, isAsleep;
@@ -51,18 +50,20 @@ public class EnemyPrefab : MonoBehaviour
 
 	void Update()
 	{
-		_AI();
+		if(isDead == false && isAsleep == false) _AI();
 	}
 
 	void FixedUpdate()
 	{
-		_RandomAI();
+		if(isDead == false && isAsleep == false) _RandomAI();
 	}
     #endregion
 
     #region Damage
-    public void _TakeDamage(int inputDamage, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle)
+    public void _TakeDamage(int inputDamage, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle, bool inputIsCritical)
     {
+		if(isDead == true || isAsleep == true) return;
+
 		if(blocking == false)
 		{
 			// HP
@@ -74,7 +75,8 @@ public class EnemyPrefab : MonoBehaviour
 			flashEffect.Flash();
 			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
 			Global.enemyHealthBar.SetHealth(maxHP, currentHP);
-			Global.audioManager.Play("hit");
+			if(inputIsCritical == false) Global.audioManager.Play("hit");
+			else if(inputIsCritical == true) Global.audioManager.Play("critHit");
 			
 			// Hit particle
 			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
@@ -97,22 +99,27 @@ public class EnemyPrefab : MonoBehaviour
 
     void _Die()
     {
-        // Die animation
-		// Droping xp and gold
-
-        Destroy(gameObject);
+		Global.statsManager.xp += xpDrop;
+		Global.statsManager.gold += goldDrop;
+        anim.SetTrigger("Die");
 		isDead = true;
 		RefreshFace();
+		Global.gameManager.FightEnd();
     }
 
 	void _Sleep()
 	{
-        // Die animation
-		// Droping xp and gold
-
-        Destroy(gameObject);
+		Global.statsManager.gold += goldDrop;
+        anim.SetTrigger("Die");
 		isAsleep = true;
 		RefreshFace();
+		Global.tiredBarAnimation.StartAnimation();
+		Global.gameManager.FightEnd();
+	}
+	
+	void DieSound()
+	{
+		Global.audioManager.Play("die");
 	}
 
 	int _minDamage()
@@ -210,13 +217,11 @@ public class EnemyPrefab : MonoBehaviour
 	void _FlipToRight()
 	{
 		transform.localScale = new Vector3(1f, 1f, 1f);
-		facingRight = true;
 	}
 
 	void _FlipToLeft()
 	{
 		transform.localScale = new Vector3(-1f, 1f, 1f);
-		facingRight = false;
 	}
 
 	public void _ResetDirection()

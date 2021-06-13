@@ -5,15 +5,19 @@ using Cinemachine;
 using Febucci.UI;
 using Yarn.Unity;
 
+public enum GameState
+{
+    Level,
+    Fight,
+    RoomTransition,
+    Cutscene,
+    Dialogue,
+    Inventory,
+}
+
 public class Global : MonoBehaviour
 {
-    public static bool isInFight;
-    public static bool isInTransition;
-    public static bool isInCutscene;
-    public static bool isInDialogue;
-    public static bool isInTab;
-    public static bool isInKeyboardRoom;
-    
+    public static GameState gameState;
     public static GameObject player;
     public static GameObject fightPlayer;
     public static float defaultTextSpeed = 0.03f;
@@ -57,14 +61,6 @@ public class Global : MonoBehaviour
     public static SpriteRenderer playerFace;
     public static SpriteRenderer enemyFace;
     public static ActivatorStorage activatorStorage;
-
-    public static void ResetTemp()
-    {
-        isInFight = false;
-        isInTransition = false;
-        isInCutscene = false;
-        isInDialogue = false;
-        isInTab = false;
-        isInKeyboardRoom = false;
-    }
+    public static TiredBarAnimation tiredBarAnimation;
+    public static Room currentRoom;
 }
