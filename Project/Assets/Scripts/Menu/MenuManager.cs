@@ -14,41 +14,43 @@ public class MenuManager : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
 
-    [SerializeField] CinemachineVirtualCamera menuCam, resetConfirmCam;
-    [SerializeField] SceneSwitcher sceneSwitcher;
-    [SerializeField] Animator screenFade;
-    [SerializeField] NewGameButton newGameButton;
-    [SerializeField] AudioManager audioManager;
-    [SerializeField] TMP_FontAsset HardpixelUnderlayWhite, HardpixelUnderlayYellow, Hardpixel;
-    bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
+    [SerializeField] private CinemachineVirtualCamera menuCam, resetConfirmCam;
+    [SerializeField] private SceneSwitcher sceneSwitcher;
+    [SerializeField] private Animator screenFade;
+    [SerializeField] private NewGameButton newGameButton;
+    [SerializeField] private AudioManager audioManager;
+    private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
     [HideInInspector] public Button currentButton;
     public Button[] buttons;
     [HideInInspector] public Button currentChoice;
     public Button[] choices;
-    bool isInMenu = true, isInResetConfirm;
+    private bool isInMenu = true, isInResetConfirm;
+    [SerializeField] private GameObject inputManager;
+    [SerializeField] private TMP_FontAsset hpWhite, hpYellow, hp;
 
-    void Awake()
+    private void Awake()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         PlayerPrefs.SetInt("Reset", 0);
         currentButton = buttons[0];
         currentChoice = choices[1];
+        if(GameObject.FindObjectOfType<InputManager>() == null) Instantiate(inputManager, gameObject.transform);
     }
 
-    void Update()
+    private void Update()
     {
         RefreshInput();
         if(isInMenu) ColorButtons();
         if(isInResetConfirm) ColorChoices();
     }
 
-    void SetReset()
+    private void SetReset()
     {
         PlayerPrefs.SetInt("Reset", 1);
     }
 
-    void RefreshInput()
+    private void RefreshInput()
     {
         if(InputManager.instance.GetKeyDown("Left") == true) Left();
         if(InputManager.instance.GetKeyDown("Right") == true) Right();
@@ -90,55 +92,57 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    void ColorButtons()
+    private void ColorButtons()
     {
         foreach(Button s in buttons)
         {
             if(currentButton.button == s.button)
             {
-                s.text.font = HardpixelUnderlayYellow;
+                s.text.font = hpYellow;
                 s.text.color = Color.yellow;
             }
             else if(s.button == "Continue")
             {
                 if(PlayerPrefs.GetInt("NewGame") == 0)
                 {
-                    s.text.font = Hardpixel;
+                    s.text.font = hp;
                     s.text.color = new Color32(168, 168, 168, 255);
                 }
                 else if(PlayerPrefs.GetInt("NewGame") == 1)
                 {
-                    s.text.font = HardpixelUnderlayWhite;
+                    s.text.font = hpWhite;
                     s.text.color = Color.white;
                 }
             }
             else
             {
-                s.text.font = HardpixelUnderlayWhite;
+                s.text.font = hpWhite;
                 s.text.color = Color.white;
             }
         }
     }
 
-    void ColorChoices()
+    private void ColorChoices()
     {
         foreach(Button s in choices)
         {
             if(currentChoice.button == s.button)
             {
-                s.text.font = HardpixelUnderlayYellow;
+                s.text.font = hpYellow;
                 s.text.color = Color.yellow;
             }
             else
             {
-                s.text.font = HardpixelUnderlayWhite;
+                s.text.font = hpWhite;
                 s.text.color = Color.white;
             }
         }
     }
 
-    void Up()
+    private void Up()
     {
+        if(PlayerPrefs.GetInt("NewGame") != 1) return;
+        
         if(isInMenu == true)
         {
             audioManager.Play("switch");
@@ -153,8 +157,10 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    void Down()
+    private void Down()
     {
+        if(PlayerPrefs.GetInt("NewGame") != 1) return;
+
         if(isInMenu == true)
         {
             audioManager.Play("switch");
@@ -169,8 +175,10 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    void Right()
+    private void Right()
     {
+        if(PlayerPrefs.GetInt("NewGame") != 1) return;
+
         if(isInResetConfirm == true)
         {
             audioManager.Play("switch");
@@ -185,8 +193,10 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    void Left()
+    private void Left()
     {
+        if(PlayerPrefs.GetInt("NewGame") != 1) return;
+
         if(isInResetConfirm == true)
         {
             audioManager.Play("switch");
@@ -201,14 +211,14 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    void Continue()
+    private void Continue()
     {
         audioManager.Play("confirm");
         sceneSwitcher.LoadLevel();
         screenFade.SetTrigger("Blackscreen");
     }
 
-    void NewGame()
+    private void NewGame()
     {
         audioManager.Play("confirm");
         SetReset();
@@ -217,7 +227,7 @@ public class MenuManager : MonoBehaviour
         screenFade.SetTrigger("Blackscreen");
     }
 
-    void Menu()
+    private void Menu()
     {
         audioManager.Play("confirm");
         isInMenu = true;
@@ -226,14 +236,21 @@ public class MenuManager : MonoBehaviour
         resetConfirmCam.enabled = false;
     }
 
-    void ResetConfirm()
+    private void ResetConfirm()
     {
-        audioManager.Play("confirm");
-        isInMenu = false;
-        isInResetConfirm = true;
-        menuCam.enabled = false;
-        resetConfirmCam.enabled = true;
-        currentChoice = choices[1];
+        if(PlayerPrefs.GetInt("NewGame") == 1)
+        {
+            audioManager.Play("confirm");
+            isInMenu = false;
+            isInResetConfirm = true;
+            menuCam.enabled = false;
+            resetConfirmCam.enabled = true;
+            currentChoice = choices[1];
+        }
+        else if(PlayerPrefs.GetInt("NewGame") != 1)
+        {
+            NewGame();
+        }
     }
 }
 

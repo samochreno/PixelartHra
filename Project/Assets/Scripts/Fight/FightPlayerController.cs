@@ -6,20 +6,20 @@ using UnityEngine.SceneManagement;
 public class FightPlayerController : MonoBehaviour
 {
 	#region Variables
-	[SerializeField] float jumpVelocity;
-	bool airControl = true;
+	[SerializeField] private float jumpVelocity;
+	private bool airControl = true;
 	[HideInInspector] public bool grounded, blocking, facingRight, punchInProgress;
-	Rigidbody2D body;
-	bool jump, block, isMovement, punch, kick;
-	Animator anim;
-	float horizontalMove, move;
+	private Rigidbody2D body;
+	private bool jump, block, isMovement, punch, kick;
+	private Animator anim;
+	private float horizontalMove, move;
 	public Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint, doubleJumpParticlePos;
-	[SerializeField] LayerMask enemyLayers;
-	int punchInt, kickInt;
-	SimpleFlash flashEffect;
-	PixelSnapper pixelSnapper;
-	int moveValue;
-	bool canDoubleJump;
+	[SerializeField] private LayerMask enemyLayers;
+	private int punchInt, kickInt;
+	private SimpleFlash flashEffect;
+	private PixelSnapper pixelSnapper;
+	private int moveValue;
+	private bool canDoubleJump;
 
 	public int minDamage()
 	{
@@ -37,7 +37,7 @@ public class FightPlayerController : MonoBehaviour
 		else return 1;
 	}
 
-	void Awake()
+	private void Awake()
 	{
 		Global.fightPlayer = gameObject;
 		body = GetComponent<Rigidbody2D>();
@@ -47,12 +47,12 @@ public class FightPlayerController : MonoBehaviour
 		anim = GetComponent<Animator>();
 	}
 
-	void Start()
+	private void Start()
 	{
 		Global.playerHealthBar.SetHealth(1, 1);
 	}
 
-	void Update() 
+	private void Update() 
 	{
 		RefreshInput();
 		Move();
@@ -60,7 +60,7 @@ public class FightPlayerController : MonoBehaviour
 	#endregion
 
 	#region Movement
-	void RefreshInput()
+	private void RefreshInput()
 	{
 		if(isMovement == true)
 		{
@@ -174,7 +174,7 @@ public class FightPlayerController : MonoBehaviour
 		}
 	}
 
-	void Flip()
+	private void Flip()
 	{
 		facingRight = !facingRight;
 
@@ -207,7 +207,7 @@ public class FightPlayerController : MonoBehaviour
 		airControl = false;
 	}
 
-	void PauseAirMovement()
+	private void PauseAirMovement()
 	{
 		isMovement = false;
 		airControl = false;
@@ -217,32 +217,32 @@ public class FightPlayerController : MonoBehaviour
 		punch = false;
 	}
 
-	void Jump()
+	private void Jump()
 	{
 		grounded = false;
 		anim.SetTrigger("Jump");
 		body.velocity = Vector2.up * jumpVelocity;
 	}
 
-	void BlockOn()
+	private void BlockOn()
 	{
 		StopMovement();
 		blocking = true;
 	}
 
-	void BlockOff()
+	private void BlockOff()
 	{
 		blocking = false;
 	}
 
-	void Block()
+	private void Block()
 	{
 		anim.SetTrigger("Block");
 	}
 	#endregion
 
 	#region Attack
-	void LPunch()
+	private void LPunch()
 	{
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
@@ -251,7 +251,7 @@ public class FightPlayerController : MonoBehaviour
 		punchInt = punchInt + 1;
 	}
 
-	void RPunch()
+	private void RPunch()
 	{
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
@@ -260,7 +260,7 @@ public class FightPlayerController : MonoBehaviour
 		punchInt = punchInt + 1;
 	}
 
-	void LKick()
+	private void LKick()
 	{
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
@@ -269,7 +269,7 @@ public class FightPlayerController : MonoBehaviour
 		kickInt = kickInt + 1;
 	}
 
-	void RKick()
+	private void RKick()
 	{
 		StartCoroutine(CoNonJumpAttack());
 		StopMovement();
@@ -278,7 +278,7 @@ public class FightPlayerController : MonoBehaviour
 		kickInt = kickInt + 1;
 	}
 
-	void JumpLPunch()
+	private void JumpLPunch()
 	{
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
@@ -287,7 +287,7 @@ public class FightPlayerController : MonoBehaviour
 		PauseAirMovement();
 	}
 
-	void JumpRPunch()
+	private void JumpRPunch()
 	{
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
@@ -296,7 +296,7 @@ public class FightPlayerController : MonoBehaviour
 		PauseAirMovement();
 	}
 
-	void JumpLKick()
+	private void JumpLKick()
 	{
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
@@ -305,7 +305,7 @@ public class FightPlayerController : MonoBehaviour
 		PauseAirMovement();
 	}
 	
-	void JumpRKick()
+	private void JumpRKick()
 	{
 		StartCoroutine(CoJumpAttack());
 		punchInProgress = true;
@@ -314,21 +314,21 @@ public class FightPlayerController : MonoBehaviour
 		PauseAirMovement();
 	}
 
-	IEnumerator CoNonJumpAttack()
+	private IEnumerator CoNonJumpAttack()
 	{
 		yield return new WaitForSeconds(0.25f);
 		punchInProgress = false;
 		StartMovement();
 	}
 
-	IEnumerator CoJumpAttack()
+	private IEnumerator CoJumpAttack()
 	{
 		yield return new WaitForSeconds(0.25f);
 		punchInProgress = false;
 		StartMovement();
 	}
 
-	void CoAttack(string attackPoint)
+	private void CoAttack(string attackPoint)
 	{
 		if(attackPoint == "lPunch") Attack(lPunchAttackPoint);
 		else if(attackPoint == "rPunch") Attack(rPunchAttackPoint);
@@ -338,7 +338,7 @@ public class FightPlayerController : MonoBehaviour
 		else if(attackPoint == "jumpRPunch") Attack(jumpRPunchAttackPoint);
 	}
 
-	void Attack(Transform attackPoint)
+	private void Attack(Transform attackPoint)
 	{
 		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.attackRange(), enemyLayers);
 		
@@ -409,7 +409,7 @@ public class FightPlayerController : MonoBehaviour
 		}
 	}
 
-	void Die()
+	private void Die()
 	{
 		RefreshHPBar();
 		SceneManager.LoadScene("GameOver");

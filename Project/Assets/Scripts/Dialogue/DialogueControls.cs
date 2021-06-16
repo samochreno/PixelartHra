@@ -5,29 +5,28 @@ using TMPro;
 
 public class DialogueControls : MonoBehaviour
 {
-    [SerializeField] TMPro.TMP_Text dialogue, choiceText1, choiceText2;
-    [SerializeField] TMPro.TMP_Text option1, option2;
-    int optionSize;
-    int currentOption;
-    bool isOptionDisplayed;
-    [SerializeField] TMP_FontAsset HPWhite, HPYellow;
-    bool isAxisInUseController, isAxisInUse, isAxisInUseController2;
+    [SerializeField] private TMPro.TMP_Text dialogue, choiceText1, choiceText2;
+    [SerializeField] private TMPro.TMP_Text option1, option2;
+    private int optionSize;
+    private int currentOption;
+    private bool isOptionDisplayed;
+    private bool isAxisInUseController, isAxisInUse, isAxisInUseController2;
 
-    void Start()
+    private void Start()
     {
         isOptionDisplayed = false;
         optionSize = Global.dialogueUI.optionButtons.Count;
         currentOption = 0;
     }
 
-    void Update()
+    private void Update()
     {
         if(isOptionDisplayed)
         {
             ChangeOptions();
         }
 
-        if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKeyDown("Cancel"))
+        if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKey("Cancel"))
         {
             if(isOptionDisplayed)
             {
@@ -47,13 +46,13 @@ public class DialogueControls : MonoBehaviour
         }
     }
 
-    void ChangeOptions()
+    private void ChangeOptions()
     {
         if(InputManager.instance.GetKeyDown("Left")) ChangeOption();
         if(InputManager.instance.GetKeyDown("Right")) ChangeOption();
     }
 
-    void ChangeOption()
+    private void ChangeOption()
     {
         Global.audioManager.Play("switch");
 
@@ -72,14 +71,14 @@ public class DialogueControls : MonoBehaviour
     }
 
 
-    void SelectCurrentOption()
+    private void SelectCurrentOption()
     {
         Global.dialogueUI.SelectOption(currentOption);
         ResetCurrentOption();
         Global.audioManager.Play("confirm");
     }
 
-    void ResetCurrentOption()
+    private void ResetCurrentOption()
     {
         Choice1();
         currentOption = 0;
@@ -100,23 +99,23 @@ public class DialogueControls : MonoBehaviour
         isOptionDisplayed = flag;
     }
 
-    void Choice1()
+    private void Choice1()
     {
-        choiceText1.font = HPYellow;
+        choiceText1.font = Global.hpYellow;
         choiceText1.color = Color.yellow;
-        choiceText2.font = HPWhite;
+        choiceText2.font = Global.hpWhite;
         choiceText2.color = Color.white;
     }
 
-    void Choice2()
+    private void Choice2()
     {
-        choiceText1.font = HPWhite;
+        choiceText1.font = Global.hpWhite;
         choiceText1.color = Color.white;
-        choiceText2.font = HPYellow;
+        choiceText2.font = Global.hpYellow;
         choiceText2.color = Color.yellow;
     }
 
-    void ClearChoices()
+    private void ClearChoices()
     {
         choiceText1.text = "";
         choiceText2.text = "";

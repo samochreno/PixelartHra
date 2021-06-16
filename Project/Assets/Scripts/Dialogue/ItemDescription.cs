@@ -5,14 +5,14 @@ using UnityEngine;
 public class ItemDescription : MonoBehaviour
 {
     public string description = "Type item description here";
-    bool playerInRange;
+    private bool playerInRange;
     public string letterSound;
     public string textSpacing;
     public string textSpeed;
-    bool playerInDialogueWithThis;
+    private bool playerInDialogueWithThis;
     [HideInInspector] public bool isOnScreen;
 
-    void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
+    private void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
 
     public void UpdateWhenInRange()
     {
@@ -23,7 +23,7 @@ public class ItemDescription : MonoBehaviour
 
         if(playerInDialogueWithThis == true)
         {
-            if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKeyDown("Cancel"))
+            if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKey("Cancel"))
             {
                 if(Global.dialogueIsTyping  == true)
                 {
@@ -35,7 +35,6 @@ public class ItemDescription : MonoBehaviour
                     {
                         Global.dialogueText.ClearMesh(true);
                         Global.dialogueContainer.SetActive(false);
-                        Global.playerController.StartMovement();
                         playerInDialogueWithThis = false;
                         Global.gameState = GameState.Level;
                     }
@@ -44,7 +43,7 @@ public class ItemDescription : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
@@ -52,7 +51,7 @@ public class ItemDescription : MonoBehaviour
         }
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
@@ -60,7 +59,7 @@ public class ItemDescription : MonoBehaviour
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
@@ -68,7 +67,7 @@ public class ItemDescription : MonoBehaviour
         }
     }
 
-    void Interact()
+    private void Interact()
     {
         if(InputManager.instance.GetKeyDown("Interact"))
         {
@@ -81,7 +80,7 @@ public class ItemDescription : MonoBehaviour
 
     public void StartDialogue()
     {
-        Global.gameState = GameState.Dialogue;
+        if(Global.gameState != GameState.Cutscene) Global.gameState = GameState.Dialogue;
 
         if(letterSound != "") Global.currentLetterSound = letterSound;
         else Global.currentLetterSound = Global.defaultLetterSound;
@@ -96,11 +95,10 @@ public class ItemDescription : MonoBehaviour
         StartCoroutine(OpenDialogue());
     }
 
-    IEnumerator OpenDialogue()
+    private IEnumerator OpenDialogue()
     {
         yield return null;
         Global.dialogueContainer.SetActive(true);
-        Global.playerController.StopMovement();
         playerInDialogueWithThis = true;
     }
 }

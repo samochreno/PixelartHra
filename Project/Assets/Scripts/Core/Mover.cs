@@ -5,16 +5,16 @@ using UnityEngine;
 public class Mover : MonoBehaviour 
 {
     public Transform[] points;
-    [SerializeField] Transform target;
-    [SerializeField] float speed;
-    Vector3 dirNormalized;
+    [SerializeField] private Transform target;
+    [SerializeField] private float speed;
+    private Vector3 dirNormalized;
  
-    void Start() 
+    private void Start() 
     {
         dirNormalized = (target.position - transform.position).normalized;
     }
  
-    void Update() 
+    private void Update() 
     {
         if(Vector3.Distance(target.position, transform.position) <= 1) 
         {

@@ -5,18 +5,18 @@ using UnityEngine;
 
 public class DebugSwitch : MonoBehaviour
 {
-    [SerializeField] GameObject debugCanvas;
-    [SerializeField] DisableTilemaps disableTilemaps;
+    [SerializeField] private GameObject debugCanvas;
+    [SerializeField] private DisableTilemaps disableTilemaps;
     public static EventHandler OnDrawHitboxesToggle;
-    string input;
+    private string input;
     public static DebugCommand HELP, FIGHT_START, FIGHT_END, DRAWHITBOX, FPSLOCK, SAVE, LOAD, RESET;
     public static DebugCommand<int> GIVE;
     public List<object> commandList;
-    bool showHelp;
-    Vector2 scroll;
+    private bool showHelp;
+    private Vector2 scroll;
     public static bool doDrawHitboxes;
 
-    void Start()
+    private void Start()
     {
         if(OnDrawHitboxesToggle != null) OnDrawHitboxesToggle(this, EventArgs.Empty);
 
@@ -91,7 +91,7 @@ public class DebugSwitch : MonoBehaviour
         };
     }
 
-    void Update()
+    private void Update()
     {
         if(Input.GetKeyDown(KeyCode.LeftShift))
         {
@@ -102,7 +102,7 @@ public class DebugSwitch : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.Alpha2)) Global.gameManager.InstantFightEnd();
     }
 
-    void OnGUI()
+    private void OnGUI()
     {
         if(Global.debugMode == false)
         {
@@ -148,7 +148,7 @@ public class DebugSwitch : MonoBehaviour
         }
     }
 
-    void HandleInput()
+    private void HandleInput()
     {
         string[] properties = input.Split(' ');
 

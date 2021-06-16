@@ -6,28 +6,31 @@ using Febucci.UI;
 
 public class GameOverManager : MonoBehaviour
 {
-    [SerializeField] TextAnimator textAnimator;
-    [SerializeField] TextAnimatorPlayer textAnimatorPlayer;
-    bool isTyping;
+    [SerializeField] private TextAnimator textAnimator;
+    [SerializeField] private TextAnimatorPlayer textAnimatorPlayer;
+    private bool isTyping;
+    [SerializeField] private GameObject inputManager;
+    
 
-    void Awake()
+    private void Awake()
     {
         textAnimator.textSpacing = Global.defaultTextSpacing;
-        textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>()
-        .SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress [" + InputManager.instance.keybindings.Interact.ToString() + "] to continue.");
+        textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>().
+        SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress (" + InputManager.instance.keybindings.Interact.ToString() + ") to continue.");
+        if(GameObject.FindObjectOfType<InputManager>() == null) Instantiate(inputManager, gameObject.transform);
     }
 
-    void Update()
+    private void Update()
     {
         if(InputManager.instance.GetKeyDown("Interact"))
         {
-            if(isTyping) textAnimatorPlayer.SkipTypewriter();
+            if(isTyping == true) textAnimatorPlayer.SkipTypewriter();
             else SceneManager.LoadScene("Level");
         }
 
-        if(InputManager.instance.GetKeyDown("Cancel"))
+        if(InputManager.instance.GetKey("Cancel"))
         {
-            if(isTyping) textAnimatorPlayer.SkipTypewriter();
+            if(isTyping == true) textAnimatorPlayer.SkipTypewriter();
         }
     }
 

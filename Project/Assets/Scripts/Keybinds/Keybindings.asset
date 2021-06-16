@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Quit: 27
   Up: 119
-  Down: 97
-  Left: 115
+  Down: 115
+  Left: 97
   Right: 100
   Interact: 101
   Cancel: 120

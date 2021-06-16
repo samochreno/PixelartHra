@@ -15,7 +15,7 @@ public class StatsManager : MonoBehaviour
 
     public Level[] Levels;
 
-    Level storeLevel;
+    private Level storeLevel;
 
     public Level currentLevel() // Level
     {
@@ -86,12 +86,12 @@ public class StatsManager : MonoBehaviour
         return Global.inventory.currentArmor.defense;
     }
 
-    void Start()
+    private void Start()
     {
         StartCoroutine(CoStart());
     }
 
-    IEnumerator CoStart()
+    private IEnumerator CoStart()
     {
         yield return null;
         MaxOutHP();

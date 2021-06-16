@@ -5,14 +5,14 @@ using Yarn.Unity;
 
 public class SaveSystem : MonoBehaviour // Save / Load system
 {
-    [SerializeField] GameObject characters, dialogueZones;
-    [SerializeField] CustomVariableStorage variableStorage;
-    [SerializeField] ActivatorStorage activatorStorage;
-    [SerializeField] Inventory inventory;
+    [SerializeField] private GameObject characters, dialogueZones;
+    [SerializeField] private CustomVariableStorage variableStorage;
+    [SerializeField] private ActivatorStorage activatorStorage;
+    [SerializeField] private Inventory inventory;
     [HideInInspector] public int timesPlayed;
-    StatsManager statsManager;
+    private StatsManager statsManager;
 
-    void Awake() 
+    private void Awake() 
     {
         statsManager = GetComponent<StatsManager>();
         timesPlayed = PlayerPrefs.GetInt("TimesPlayed") + 1;
@@ -98,11 +98,13 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         inventory.Reset();
 
         statsManager.Reset();
+
+        InputManager.Reset();
         
         StartCoroutine(CoReset());
     }
 
-    IEnumerator CoReset()
+    private IEnumerator CoReset()
     {
         yield return null;
         Load();

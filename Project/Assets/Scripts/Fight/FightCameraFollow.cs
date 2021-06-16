@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FightCameraFollow : MonoBehaviour
 {
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         if(Global.gameState == GameState.Fight)
         {

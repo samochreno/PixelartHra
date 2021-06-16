@@ -7,30 +7,29 @@ using System;
 public class NPCSave : MonoBehaviour
 {
     #region Variables
-    NPCScript npcscript;
-    string characterName;
-    [SerializeField] SaveSystem saveSystem;
-    Vector2 startPosition;
-    bool isRotatable, isNPC;
-    int startFacingSide;
+    private NPCScript npcscript;
+    private string characterName;
+    private Vector2 startPosition;
+    private bool isRotatable, isMoving;
+    private int startFacingSide;
 
-    void Awake()
+    private void Awake()
     {
         npcscript = GetComponent<NPCScript>();
         characterName = npcscript.characterName;
         isRotatable = npcscript.isRotatable;
-        isNPC = npcscript.isNPC;
+        isMoving = npcscript.isMoving;
         startFacingSide = npcscript.startFacingSide;
         PlayerPrefs.SetFloat(characterName + "StartPositionX", transform.position.x);
         PlayerPrefs.SetFloat(characterName + "StartPositionY", transform.position.y);
     }
 
-    void Start()
+    private void Start()
     {
         StartCoroutine(ResetTempSave());
     }
 
-    IEnumerator ResetTempSave()
+    private IEnumerator ResetTempSave()
     {
         yield return null;
         PlayerPrefs.SetString(characterName + "LoadNode", PlayerPrefs.GetString(characterName + "DialogueSave"));
@@ -39,21 +38,21 @@ public class NPCSave : MonoBehaviour
     public void Save()
     {
         SaveDialogue();
-        if(isNPC == true) SavePosition();
+        if(isMoving == true) SavePosition();
         if(isRotatable == true) SaveFacingSide();
     }
 
     public void Load()
     {
         LoadDialogue();
-        if(isNPC == true) LoadPosition();
+        if(isMoving == true) LoadPosition();
         if(isRotatable == true) LoadFacingSide();
     }
 
     public void Reset()
     {
         ResetDialogue();
-        if(isNPC == true) ResetPosition();
+        if(isMoving == true) ResetPosition();
         if(isRotatable == true) ResetFacingSide();
     }
     #endregion
@@ -66,12 +65,12 @@ public class NPCSave : MonoBehaviour
         npcscript.LoadNode(PlayerPrefs.GetString(characterName + "LoadNode"));
     }
 
-    void SaveDialogue()
+    private void SaveDialogue()
     {
         PlayerPrefs.SetString(characterName + "DialogueSave", PlayerPrefs.GetString(characterName + "LoadNode"));
     }
 
-    void LoadDialogue()
+    private void LoadDialogue()
     {
         if(String.IsNullOrEmpty(PlayerPrefs.GetString(characterName + "DialogueSave")))
         {
@@ -84,7 +83,7 @@ public class NPCSave : MonoBehaviour
         }
     }
 
-    void ResetDialogue()
+    private void ResetDialogue()
     {
         PlayerPrefs.SetString(characterName + "DialogueSave", characterName + ".Start");
         PlayerPrefs.SetString(characterName + "LoadNode", characterName + ".Start");
@@ -92,42 +91,42 @@ public class NPCSave : MonoBehaviour
     #endregion
 
     #region Position
-    void SavePosition()
+    private void SavePosition()
     {
         PlayerPrefs.SetFloat(characterName + "PositionSaveX", transform.position.x);
         PlayerPrefs.SetFloat(characterName + "PositionSaveY", transform.position.y);
     }
 
-    void LoadPosition()
+    private void LoadPosition()
     {
         transform.position = new Vector2(PlayerPrefs.GetFloat(characterName + "PositionSaveX"), PlayerPrefs.GetFloat(characterName + "PositionSaveY"));
     }
 
-    void ResetPosition()
+    private void ResetPosition()
     {
         PlayerPrefs.SetFloat(characterName + "PositionSaveX", PlayerPrefs.GetFloat(characterName + "StartPositionX"));
         PlayerPrefs.SetFloat(characterName + "PositionSaveY", PlayerPrefs.GetFloat(characterName + "StartPositionY"));
     }
     #endregion
 
-    #region FacingSide
-    void SaveFacingSide()
+    #region Facing Side
+    private void SaveFacingSide()
     {
         PlayerPrefs.SetInt(characterName + "FacingSideSave", npcscript.facingSide);
     }
 
-    void LoadFacingSide()
+    private void LoadFacingSide()
     {
         npcscript.facingSide = PlayerPrefs.GetInt(characterName + "FacingSideSave");
         StartCoroutine(CoFace());
     }
 
-    void ResetFacingSide()
+    private void ResetFacingSide()
     {
         PlayerPrefs.SetInt(characterName + "FacingSideSave", startFacingSide);
     }
 
-    IEnumerator CoFace()
+    private IEnumerator CoFace()
     {
         yield return null;
         npcscript.Face();

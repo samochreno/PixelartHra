@@ -5,10 +5,10 @@ using UnityEditor;
 
 public class QualityManager : MonoBehaviour
 {
-    [SerializeField] Vector2Int[] resolutions;
-    int targetFps = 30;
+    [SerializeField] private Vector2Int[] resolutions;
+    private int targetFps = 30;
 
-    void Awake()
+    private void Awake()
     {
         RefreshFPS();
 
@@ -22,12 +22,12 @@ public class QualityManager : MonoBehaviour
         }
     }
 
-    void Update()
+    private void Update()
     {
         FullscreenToggle();
     }
 
-    void FullscreenToggle()
+    private void FullscreenToggle()
     {
         if(InputManager.instance.GetKeyDown("Fullscreen"))
         {
@@ -42,7 +42,7 @@ public class QualityManager : MonoBehaviour
         }
     }
 
-    void FullscreenYES()
+    private void FullscreenYES()
     {
         PlayerPrefs.SetInt("Fullscreen", 1);
 
@@ -62,7 +62,8 @@ public class QualityManager : MonoBehaviour
 
         RefreshFPS();
     }
-    void FullscreenNO()
+
+    private void FullscreenNO()
     {
         PlayerPrefs.SetInt("Fullscreen", 0);
         Screen.SetResolution(576, 432, false);
@@ -83,7 +84,7 @@ public class QualityManager : MonoBehaviour
         }
     }
 
-    void RefreshFPS()
+    private void RefreshFPS()
     {
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = targetFps;

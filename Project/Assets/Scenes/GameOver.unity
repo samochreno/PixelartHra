@@ -155,6 +155,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textAnimator: {fileID: 671849337}
   textAnimatorPlayer: {fileID: 671849336}
+  inputManager: {fileID: 398950849595805467, guid: bf8a2091e38ee2b4ea8425e8c09f801e,
+    type: 3}
 --- !u!4 &102974373
 Transform:
   m_ObjectHideFlags: 0

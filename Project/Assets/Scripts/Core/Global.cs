@@ -4,6 +4,7 @@ using UnityEngine;
 using Cinemachine;
 using Febucci.UI;
 using Yarn.Unity;
+using TMPro;
 
 public enum GameState
 {
@@ -13,6 +14,8 @@ public enum GameState
     Cutscene,
     Dialogue,
     Inventory,
+    Shop,
+    KeyboardRoom
 }
 
 public class Global : MonoBehaviour
@@ -63,4 +66,12 @@ public class Global : MonoBehaviour
     public static ActivatorStorage activatorStorage;
     public static TiredBarAnimation tiredBarAnimation;
     public static Room currentRoom;
+    public static TMP_FontAsset hp;
+    public static TMP_FontAsset hpBlue;
+    public static TMP_FontAsset hpGreen;
+    public static TMP_FontAsset hpOrange;
+    public static TMP_FontAsset hpPurple;
+    public static TMP_FontAsset hpRed;
+    public static TMP_FontAsset hpWhite;
+    public static TMP_FontAsset hpYellow;
 }

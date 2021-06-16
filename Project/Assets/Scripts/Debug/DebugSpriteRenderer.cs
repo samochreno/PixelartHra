@@ -4,13 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class DebugSpriteRenderer : MonoBehaviour
-{
-    void OnEnable()
-    {
-        DebugSwitch.OnDrawHitboxesToggle += TestOnDebugMode;
-    }
-    
-    void TestOnDebugMode(object sender, EventArgs e)
+{   
+    private void TestOnDebugMode(object sender, EventArgs e)
     {
         if(DebugSwitch.doDrawHitboxes == true)
         {
@@ -21,8 +16,13 @@ public class DebugSpriteRenderer : MonoBehaviour
             GetComponent<SpriteRenderer>().enabled = false;
         }
     }
+    
+    private void OnEnable()
+    {
+        DebugSwitch.OnDrawHitboxesToggle += TestOnDebugMode;
+    }
 
-    void OnDestroy()
+    private void OnDestroy()
     {
         DebugSwitch.OnDrawHitboxesToggle -= TestOnDebugMode;
     }

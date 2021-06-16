@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneSwitcher : MonoBehaviour
 {
-    [SerializeField] string level;
+    [SerializeField] private string level;
     
     public void LoadLevel()
     {

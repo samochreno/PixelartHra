@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class LockToCamera : MonoBehaviour
 {
-    [SerializeField] Transform objectToLock;
+    [SerializeField] private Transform objectToLock;
 
-    void Awake()
+    private void Awake()
     {
         if(objectToLock == null)
         {
@@ -14,7 +14,7 @@ public class LockToCamera : MonoBehaviour
         }
     }
 
-    void LateUpdate()
+    private void LateUpdate()
     {
         objectToLock.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y, 0f);
     }

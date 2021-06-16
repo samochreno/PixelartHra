@@ -10,46 +10,56 @@ using Cinemachine;
 public class GameManager : MonoBehaviour
 {
     #region Variables
-    SaveSystem saveScript;
-    GameObject reset;
-    [SerializeField] PlayerController playerMovement;
-    [SerializeField] FightPlayerController fightPlayerController;
-    [SerializeField] GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
-    [SerializeField] FightManager fightManager;
-    [SerializeField] DialogueUI dialogueUI;
-    [SerializeField] Animator countdownPanel, fullscreenPanel, fullscreenPanel2;
-    [SerializeField] Image[] hpBarImages;
-    [SerializeField] SpriteRenderer playerFace, enemyFace;
-    [SerializeField] TextAnimatorPlayer dialogueAnimatorPlayer;
-    [SerializeField] TextAnimator dialogueTextAnimator;
-    [SerializeField] Animator fightTransition;
-    [SerializeField] Material flashMaterial;
-    [SerializeField] LayerMask fightPlayerLayers;
-    [SerializeField] HealthBar playerHealthBar, enemyHealthBar, tiredBar;
-    [SerializeField] Transform particleParentObject;
-    [SerializeField] Transform damageParticlePlayerPos, damageParticleEnemyPos;
+    private SaveSystem saveScript;
+    private GameObject reset;
+    [SerializeField] private GameObject inputManager;
+    [SerializeField] private PlayerController playerMovement;
+    [SerializeField] private FightPlayerController fightPlayerController;
+    [SerializeField] private GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
+    [SerializeField] private FightManager fightManager;
+    [SerializeField] private DialogueUI dialogueUI;
+    [SerializeField] private Animator countdownPanel, fullscreenPanel, fullscreenPanel2;
+    [SerializeField] private Image[] hpBarImages;
+    [SerializeField] private SpriteRenderer playerFace, enemyFace;
+    [SerializeField] private TextAnimatorPlayer dialogueAnimatorPlayer;
+    [SerializeField] private TextAnimator dialogueTextAnimator;
+    [SerializeField] private Animator fightTransition;
+    [SerializeField] private Material flashMaterial;
+    [SerializeField] private LayerMask fightPlayerLayers;
+    [SerializeField] private HealthBar playerHealthBar, enemyHealthBar, tiredBar;
+    [SerializeField] private Transform particleParentObject;
+    [SerializeField] private Transform damageParticlePlayerPos, damageParticleEnemyPos;
     public SpriteRenderer fightForeground;
-    [SerializeField] GameObject fightCameraFollowParticles;
-    [SerializeField] StatsManager statsManager;
-    [SerializeField] GameObject damageParticle;
-    float shakeTimer;
-    [SerializeField] Inventory inventory;
-    [SerializeField] TMPro.TextMeshPro dialogueText;
-    [SerializeField] GameObject dialogueContainer;
-    [SerializeField] GameObject doubleJumpParticle;
-    [SerializeField] Transform fightCameraFollow;
-    [SerializeField] ActivatorStorage activatorStorage;
-    [SerializeField] TiredBarAnimation tiredBarAnimation;
-    [SerializeField] TextAnimatorPlayer fightEndTextAnimatorPlayer;
-    [SerializeField] TextAnimator fightEndTextAnimator;
-    [SerializeField] TMPro.TextMeshPro fightEndText;
-    [SerializeField] GameObject blackscreen;
-    string fightEndTextString;
+    [SerializeField] private GameObject fightCameraFollowParticles;
+    [SerializeField] private StatsManager statsManager;
+    [SerializeField] private GameObject damageParticle;
+    private float shakeTimer;
+    [SerializeField] private Inventory inventory;
+    [SerializeField] private TMPro.TextMeshPro dialogueText;
+    [SerializeField] private GameObject dialogueContainer;
+    [SerializeField] private GameObject doubleJumpParticle;
+    [SerializeField] private Transform fightCameraFollow;
+    [SerializeField] private ActivatorStorage activatorStorage;
+    [SerializeField] private TiredBarAnimation tiredBarAnimation;
+    [SerializeField] private TextAnimatorPlayer fightEndTextAnimatorPlayer;
+    [SerializeField] private TextAnimator fightEndTextAnimator;
+    [SerializeField] private TMPro.TextMeshPro fightEndText;
+    [SerializeField] private GameObject blackscreen;
+    private string fightEndTextString;
     public bool fightEndIsTyping { private get; set; }
-    bool isInFightEnd;
+    private bool isInFightEnd;
+    [SerializeField] private TMPro.TMP_FontAsset hp, hpBlue, hpGreen, hpOrange, hpPurple, hpRed, hpWhite, hpYellow;
 
-    void Awake()
+    private void Awake()
     {
+        Global.hp = hp;
+        Global.hpBlue = hpBlue;
+        Global.hpGreen = hpGreen;
+        Global.hpOrange = hpOrange;
+        Global.hpPurple = hpPurple;
+        Global.hpRed = hpRed;
+        Global.hpWhite = hpWhite;
+        Global.hpYellow = hpYellow;
         Global.gameState = GameState.Level;
         Global.tiredBarAnimation = tiredBarAnimation;
         Global.activatorStorage = activatorStorage;
@@ -89,9 +99,10 @@ public class GameManager : MonoBehaviour
         dialogueTextAnimator.textSpacing = Global.defaultTextSpacing;
         fightForeground.enabled = false;
         fightEndTextAnimator.textSpacing = Global.defaultTextSpacing;
+        if(GameObject.FindObjectOfType<InputManager>() == null) Instantiate(inputManager, gameObject.transform);
     }
 
-    void Start()
+    private void Start()
     {
         fightPlayerController.StopMovement();
 
@@ -107,7 +118,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void Update()
+    private void Update()
     {
         CamShake();
 
@@ -132,9 +143,8 @@ public class GameManager : MonoBehaviour
     {
         if(Global.gameState == GameState.Level)
         {
-            fightTransition.SetTrigger("Transition");
-            playerMovement.StopMovement(); // Stop player's movement
             Global.gameState = GameState.Fight;
+            fightTransition.SetTrigger("Transition");
             fightPlayerController.RefreshHPBar();
             Global.tiredBar.SetHealth(1, 0);
             PlayerPrefs.SetInt("LevelBeforeFight", Global.statsManager.currentLevel().levelID);
@@ -170,14 +180,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    IEnumerator CoPreFightEnd()
+    private IEnumerator CoPreFightEnd()
     {
         yield return new WaitForSeconds(1f);
         StartCoroutine(CoFightEnd());
         fullscreenPanel.SetTrigger("fadeFightEnd");
     }
 
-    IEnumerator CoFightEnd()
+    private IEnumerator CoFightEnd()
     {
         yield return new WaitForSeconds(0.5f);
         fightPlayerController.StopMovement(); // Stop fightplayer's movement
@@ -201,13 +211,12 @@ public class GameManager : MonoBehaviour
         fightEndText.SetText(fightEndTextString);
     }
 
-    IEnumerator CoFightEnd2()
+    private IEnumerator CoFightEnd2()
     {
         yield return new WaitForSeconds(0.5f);
 
         Global.gameState = GameState.Level;
 
-        playerMovement.StartMovement();
         fightPlayerController.StopMovement();
 
         playersHitbox.SetActive(true);
@@ -229,7 +238,6 @@ public class GameManager : MonoBehaviour
         {
             Global.gameState = GameState.Level;
 
-            playerMovement.StartMovement();
             fightPlayerController.StopMovement();
 
             playersHitbox.SetActive(true);
@@ -302,7 +310,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void CamShake()
+    private void CamShake()
     {
         if(shakeTimer > 0)
         {

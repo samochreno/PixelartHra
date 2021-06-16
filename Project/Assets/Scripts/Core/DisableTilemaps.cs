@@ -5,10 +5,10 @@ using UnityEngine.Tilemaps;
 
 public class DisableTilemaps : MonoBehaviour
 {
-    [SerializeField] TilemapRenderer hitboxRenderer;
-    [SerializeField] DebugSwitch debugSwitch;
+    [SerializeField] private TilemapRenderer hitboxRenderer;
+    [SerializeField] private DebugSwitch debugSwitch;
 
-    void Awake()
+    private void Awake()
     {
         if(Global.debugMode == true)
         {

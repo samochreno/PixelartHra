@@ -691,7 +691,7 @@ RectTransform:
   m_Children:
   - {fileID: 296061340}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -988,7 +988,7 @@ RectTransform:
   m_Children:
   - {fileID: 278350267980931778}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1055,50 +1055,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   menuManager: {fileID: 910142644}
---- !u!1 &579796050
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 579796052}
-  - component: {fileID: 579796051}
-  m_Layer: 0
-  m_Name: InputManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &579796051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579796050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf46c3e8ea2f82148b9eab992493e621, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  keybindings: {fileID: 11400000, guid: 31f36fa3a4ab58e40b0143bd2e208004, type: 2}
---- !u!4 &579796052
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579796050}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  resetText: {fileID: 733801749}
 --- !u!1 &678600887
 GameObject:
   m_ObjectHideFlags: 3
@@ -1455,11 +1412,6 @@ MonoBehaviour:
   screenFade: {fileID: 296061341}
   newGameButton: {fileID: 572934691}
   audioManager: {fileID: 910142647}
-  HardpixelUnderlayWhite: {fileID: 11400000, guid: 0fe476da51b2acf4f8c0f0bb6d7cf0a0,
-    type: 2}
-  HardpixelUnderlayYellow: {fileID: 11400000, guid: a648f838628d3e04cbe575eb73d5d0c6,
-    type: 2}
-  Hardpixel: {fileID: 11400000, guid: 819ca85156ffee04daefa4a92d7dd3c0, type: 2}
   currentButton:
     button: 
     buttonLeft: 
@@ -1500,6 +1452,11 @@ MonoBehaviour:
     buttonUp: 
     buttonDown: 
     text: {fileID: 539534829}
+  inputManager: {fileID: 398950849595805467, guid: bf8a2091e38ee2b4ea8425e8c09f801e,
+    type: 3}
+  hpWhite: {fileID: 11400000, guid: 0fe476da51b2acf4f8c0f0bb6d7cf0a0, type: 2}
+  hpYellow: {fileID: 11400000, guid: a648f838628d3e04cbe575eb73d5d0c6, type: 2}
+  hp: {fileID: 11400000, guid: 819ca85156ffee04daefa4a92d7dd3c0, type: 2}
 --- !u!4 &910142645
 Transform:
   m_ObjectHideFlags: 0
@@ -1513,7 +1470,7 @@ Transform:
   m_Children:
   - {fileID: 1266314419}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &910142646
 MonoBehaviour:
@@ -1549,6 +1506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundPlayer: {fileID: 1266314418}
+  audioMixer: {fileID: 0}
   sounds:
   - soundName: switch
     isLetterSound: 0
@@ -1881,7 +1839,7 @@ Transform:
   - {fileID: 572934690}
   - {fileID: 1367806415}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &278350267980931776
 GameObject:
@@ -2267,26 +2225,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &8225732929652555784
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8225732929652555786}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a160d838ff8b4b4693ac20007e008c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AssetsPPU: 18
-  m_RefResolutionX: 288
-  m_RefResolutionY: 216
-  m_UpscaleRT: 1
-  m_PixelSnapping: 0
-  m_CropFrameX: 0
-  m_CropFrameY: 0
-  m_StretchFill: 0
 --- !u!20 &8225732929652555785
 Camera:
   m_ObjectHideFlags: 0
@@ -2342,7 +2280,6 @@ GameObject:
   - component: {fileID: 8225732929652555785}
   - component: {fileID: 8225732929652555787}
   - component: {fileID: 8225732929652556020}
-  - component: {fileID: 8225732929652555784}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -2404,5 +2341,5 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

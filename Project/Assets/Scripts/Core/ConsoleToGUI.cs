@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class ConsoleToGUI : MonoBehaviour
 {
-    static string myLog = "";
+    private static string myLog = "";
     private string output;
     private string stack;
      
-    void OnEnable()
+    private void OnEnable()
     {
         Application.logMessageReceived += Log;
     }
      
-    void OnDisable()
+    private void OnDisable()
     {
         Application.logMessageReceived -= Log;
     }
@@ -27,7 +27,7 @@ public class ConsoleToGUI : MonoBehaviour
         }
     }
      
-    void OnGUI()
+    private void OnGUI()
     {
         {
             myLog = GUI.TextArea(new Rect(15, 15, Screen.width - Screen.width / 4, Screen.height / 10), myLog);

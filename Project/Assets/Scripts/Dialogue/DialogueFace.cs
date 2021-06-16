@@ -7,18 +7,17 @@ using Yarn.Unity;
 
 public class DialogueFace : MonoBehaviour
 {
-    [SerializeField] TextSize textSize;
-    [SerializeField] Sprite dialogueOptionsSprite;
-
+    [SerializeField] private TextSize textSize;
+    [SerializeField] private Sprite dialogueOptionsSprite;
     [System.Serializable]
     public struct SpriteInfo {
         public string name;
         public Sprite sprite;
         public string TextSize;
     }
+
     public SpriteInfo[] sprites;
 
-    /// Create a command to use on a sprite
     [YarnCommand("setsprite")]
     public void UseSprite(string spriteName) 
     {
@@ -41,10 +40,11 @@ public class DialogueFace : MonoBehaviour
             }
         }
 
-        if (s == null) {
+        if(s == null) {
             Debug.LogErrorFormat("Can't find sprite named {0}!", spriteName);
             return;
         }
+
         GetComponent<SpriteRenderer>().sprite = s;
     }
 

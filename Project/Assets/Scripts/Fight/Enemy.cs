@@ -10,7 +10,7 @@ public enum EnemyType
 
 public class Enemy : MonoBehaviour
 {
-	[SerializeField] EnemyType enemyType;
+	[SerializeField] private EnemyType enemyType;
 
 	public bool grounded
 	{
@@ -130,7 +130,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void Jump()
+	private void Jump()
 	{
 		switch(enemyType)
 		{
@@ -160,7 +160,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void BlockOn()
+	private void BlockOn()
 	{
 		switch(enemyType)
 		{
@@ -175,7 +175,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void BlockOff()
+	private void BlockOff()
 	{
 		switch(enemyType)
 		{
@@ -190,7 +190,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void LPunch()
+	private void LPunch()
 	{
 		switch(enemyType)
 		{
@@ -205,7 +205,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void RPunch()
+	private void RPunch()
 	{
 		switch(enemyType)
 		{
@@ -220,7 +220,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void LKick()
+	private void LKick()
 	{
 		switch(enemyType)
 		{
@@ -235,7 +235,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void RKick()
+	private void RKick()
 	{
 		switch(enemyType)
 		{
@@ -250,7 +250,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void JumpLPunch()
+	private void JumpLPunch()
 	{
 		switch(enemyType)
 		{
@@ -265,7 +265,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void JumpRPunch()
+	private void JumpRPunch()
 	{
 		switch(enemyType)
 		{
@@ -280,7 +280,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void JumpLKick()
+	private void JumpLKick()
 	{
 		switch(enemyType)
 		{
@@ -295,7 +295,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 	
-	void JumpRKick()
+	private void JumpRKick()
 	{
 		switch(enemyType)
 		{
@@ -310,7 +310,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 
-	void CoAttack(string attackPoint)
+	private void CoAttack(string attackPoint)
 	{
 		switch(enemyType)
 		{

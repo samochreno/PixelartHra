@@ -6,26 +6,27 @@ using Cinemachine;
 public class Parallax : MonoBehaviour
 {
     [System.Serializable]
-    class Layer
+    public class Layer
     {
         public GameObject sprite;
         public float parallaxValue;
     }
 
-    [SerializeField] Layer[] layers;
-    [SerializeField] CinemachineVirtualCamera cam;
-    [SerializeField] float startPositionX;
-    float travel()
+    [SerializeField] private Layer[] layers;
+    [SerializeField] private CinemachineVirtualCamera cam;
+    [SerializeField] private float startPositionX;
+
+    private float travel()
     {
         return Camera.main.transform.position.x - startPositionX;
     }
 
-    void Awake()
+    private void Awake()
     {
         Disable();
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         foreach(Layer layer in layers)
         {
@@ -34,7 +35,7 @@ public class Parallax : MonoBehaviour
         }
     }
 
-    void Update()
+    private void Update()
     {
         foreach(Layer layer in layers)
         {

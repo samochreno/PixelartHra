@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class DestroyFromStart : MonoBehaviour
 {
-    [SerializeField] float destroyTimer;
+    [SerializeField] private float destroyTimer;
 
-    void Start()
+    private void Start()
     {
         Destroy(gameObject, destroyTimer);
     }

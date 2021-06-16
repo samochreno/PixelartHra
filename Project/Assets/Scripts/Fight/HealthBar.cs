@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
-    Slider slider;
+    private Slider slider;
 
-    void Awake()
+    private void Awake()
     {
         slider = GetComponent<Slider>();
     }

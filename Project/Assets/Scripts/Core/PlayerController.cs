@@ -6,45 +6,57 @@ using Yarn.Unity;
 public class PlayerController : MonoBehaviour
 {
     #region Variables
-    Rigidbody2D body;
-    Animator animator;
-    float speed = 4.75f, playerX, playerY, playerHorizontal, playerVertical;
+    private Rigidbody2D body;
+    private Animator animator;
+    private float speed = 4.75f, playerX, playerY, playerHorizontal, playerVertical;
     [HideInInspector] public Vector2 movementDirection, movement;
-    bool isMovement;
-    [SerializeField] DialogueRunner dialogueRunner;
-    [SerializeField] HealthBar healthBar;
+
+    private bool isMovement()
+    {
+        if(Global.gameState == GameState.Level) return true;
+        else return false;
+    }
+
+    [SerializeField] private DialogueRunner dialogueRunner;
+    [SerializeField] private HealthBar healthBar;
     [HideInInspector] public GameObject lastNpc;
-    [SerializeField] GameObject interactObject;
+    [SerializeField] private GameObject interactObject;
     public Vector2 keyboardRoomPosition;
     public Vector2 startingPosition;
-    PixelSnapper pixelSnapper;
+    private PixelSnapper pixelSnapper;
 
-    void Awake()
+    private void Awake()
     {
         Global.player = gameObject;
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        isMovement = true;
         pixelSnapper = GetComponent<PixelSnapper>();
     }
     #endregion
 
     #region Movement 
-    void Update()
+    private void Update()
     {
         animator.SetFloat("AnimSpeed", body.velocity.magnitude);
 
-        if(isMovement)
+        if(isMovement() == true)
         {
             Movement2();
+            interactObject.SetActive(true);
+        }
+        else
+        {
+            movementDirection = new Vector2(0,0);
+            body.velocity = new Vector2(0,0);
+            interactObject.SetActive(false);
         }
 
         pixelSnapper.PixelSnap();
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-        if(isMovement)
+        if(isMovement() == true)
         {
             Movement1();
         }
@@ -52,7 +64,7 @@ public class PlayerController : MonoBehaviour
         pixelSnapper.PixelSnap();
     }
 
-    void Movement1()
+    private void Movement1()
     {
         body.velocity = movementDirection * speed;
 
@@ -63,7 +75,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void Movement2()
+    private void Movement2()
     {
         if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == false) movementDirection.x = 0;
         else if(InputManager.instance.GetKey("Left") == true && InputManager.instance.GetKey("Right") == false) movementDirection.x = -1f;
@@ -77,38 +89,21 @@ public class PlayerController : MonoBehaviour
         else if(InputManager.instance.GetKey("Down") == true && InputManager.instance.GetKey("Up") == true) movementDirection.y = 0;
         else if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == false) movementDirection.y = 0;
     }
-
-    public void StopMovement()
-    {
-        movementDirection = new Vector2(0,0);
-        body.velocity = new Vector2(0,0);
-        isMovement = false;
-        interactObject.SetActive(false);
-    }
-
-    public void StartMovement()
-    {
-        if(Global.gameState != GameState.Cutscene)
-        {
-            movementDirection = new Vector2(0,0);
-            body.velocity = new Vector2(0,0);
-            isMovement = true;
-            interactObject.SetActive(true);
-        }
-    }
     #endregion
     
     #region Dialogue
     public void DialogueStart()
     {
         Global.gameState = GameState.Dialogue;
-        StopMovement();
     }
 
     public void DialogueEnd()
     {
-        Global.gameState = GameState.Level;
-        StartMovement();
+        if(Global.gameState != GameState.Cutscene)
+        {
+            Global.gameState = GameState.Level;
+        }
+        
         NPCStopTalkingAnimation();
     }
 
@@ -117,7 +112,7 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(CoStartTalkingAnim());
     }
 
-    IEnumerator CoStartTalkingAnim()
+    private IEnumerator CoStartTalkingAnim()
     {
         yield return null;
         lastNpc.GetComponent<NPCScript>().StartTalkingAnimation();
@@ -128,7 +123,7 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(CoStopTalking());
     }
 
-    IEnumerator CoStopTalking()
+    private IEnumerator CoStopTalking()
     {
         yield return null;
         if(lastNpc != null) lastNpc.GetComponent<NPCScript>().StopTalkingAnimation();

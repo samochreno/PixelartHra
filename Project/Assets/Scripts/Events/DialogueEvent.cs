@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class DialogueEvent : MonoBehaviour
 {
-    [SerializeField] NPCScript npcScript;
-    [SerializeField] string nodeToLoad;
+    [SerializeField] private NPCScript npcScript;
+    [SerializeField] private string nodeToLoad;
 
     public void Event()
     {
@@ -13,7 +13,7 @@ public class DialogueEvent : MonoBehaviour
         StartCoroutine(CoDialogueStart());
     }
 
-    IEnumerator CoDialogueStart()
+    private IEnumerator CoDialogueStart()
     {
         yield return null;
         npcScript.StartDialogue();

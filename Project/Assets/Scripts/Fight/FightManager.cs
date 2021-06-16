@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FightManager : MonoBehaviour
 {
-    [SerializeField] GameObject parentEnemyObj;
+    [SerializeField] private GameObject parentEnemyObj;
     public GameObject[] enemyList;
 
     public void SpawnEnemy(int enemyID)

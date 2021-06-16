@@ -13,29 +13,29 @@ public class Keyboard : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
 
-    [SerializeField] CustomVariableStorage variableStorage;
-    [SerializeField] TMPro.TextMeshPro visibleText;
-    [SerializeField] string textBeforeName;
-    [SerializeField] int maxLenght;
+    [SerializeField] private CustomVariableStorage variableStorage;
+    [SerializeField] private TMPro.TextMeshPro visibleText;
+    [SerializeField] private string textBeforeName;
+    [SerializeField] private int maxLenght;
     public string text;
-    [SerializeField] OnKeyboardRoom onKeyboardRoom;
-    bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
-    Letter currentLetter;
+    [SerializeField] private OnKeyboardRoom onKeyboardRoom;
+    private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
+    private Letter currentLetter;
     public Letter[] letters;
 
-    void Awake()
+    private void Awake()
     {
         ResetText();
     }
 
-    void Update()
+    private void Update()
     {
         RefreshInput();
         ColorLetters();
         RefreshText();
     }
 
-    void RefreshInput()
+    private void RefreshInput()
     {
         if(InputManager.instance.GetKeyDown("Left") == true) Left();
         if(InputManager.instance.GetKeyDown("Right") == true) Right();
@@ -59,7 +59,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void ColorLetters()
+    private void ColorLetters()
     {
         foreach(Letter s in letters)
         {
@@ -74,7 +74,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void Left()
+    private void Left()
     {
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
@@ -87,7 +87,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void Right()
+    private void Right()
     {
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
@@ -100,7 +100,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void Up()
+    private void Up()
     {
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
@@ -113,7 +113,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void Down()
+    private void Down()
     {
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
@@ -126,7 +126,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void Backspace()
+    private void Backspace()
     {
         if(text.Length > 0)
         {
@@ -135,7 +135,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void Done()
+    private void Done()
     {
         if(text.Length > 0)
         {
@@ -145,7 +145,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void SelectLetter()
+    private void SelectLetter()
     {
         if(text.Length < maxLenght)
         {
@@ -154,7 +154,7 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    void RefreshText()
+    private void RefreshText()
     {
         visibleText.text = textBeforeName + text;
     }

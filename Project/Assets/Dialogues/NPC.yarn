@@ -16,7 +16,7 @@ position: -80,-120
     <<setsprite DialogueFace neutral>>
     <<setsound GameManager silence>>
     <font=hp>{$playerName} nebavim sa s tebou ak si hovoril s <color=red>NPC2
-    <<npcpathstart NPC>>
+    <<startpath NPC 0>>
 <<endif>>
 ===
 title: NPC.EventTest

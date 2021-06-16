@@ -6,7 +6,7 @@ public class EnemyPrefab : MonoBehaviour
 {
     #region Variables
     public string enemyName;
-    int currentHP;
+    private int currentHP;
     public int maxHP;
 	public int damage;
     public int xpDrop;
@@ -14,26 +14,26 @@ public class EnemyPrefab : MonoBehaviour
 	public float tiredPoints;
     public float spawnX;
     public float spawnY;
-	[SerializeField] GameObject hitParticle;
-	LayerMask fightPlayerLayers;
-    SimpleFlash flashEffect;
-    [SerializeField] float runSpeed, range;
-    bool punchInProgress, blocking, playerInRange, isMovement;
+	[SerializeField] private GameObject hitParticle;
+	private LayerMask fightPlayerLayers;
+    private SimpleFlash flashEffect;
+    [SerializeField] private float runSpeed, range;
+    private bool punchInProgress, blocking, playerInRange, isMovement;
 	[HideInInspector] public bool grounded;
-    [SerializeField] float camShakeIntensity, camShakeDuration, hitFlashDuration, attackPointRange, jumpVelocity;
-    Animator anim;
-    int punchInt, kickInt;
-    [SerializeField] Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
-    Rigidbody2D body;
-    float move, horizontalMove, moveValue;
-	PixelSnapper pixelSnapper;
-	Transform playerPos;
-	FightPlayerController fightPlayerController;
-	int tiredValue;
-	[SerializeField] Sprite faceNormal, faceDamaged, faceDead, faceAsleepDamaged, faceAsleepNormal;
-	bool isDead, isAsleep;
+    [SerializeField] private float camShakeIntensity, camShakeDuration, hitFlashDuration, attackPointRange, jumpVelocity;
+    private Animator anim;
+    private int punchInt, kickInt;
+    [SerializeField] private Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
+    private Rigidbody2D body;
+    private float move, horizontalMove, moveValue;
+	private PixelSnapper pixelSnapper;
+	private Transform playerPos;
+	private FightPlayerController fightPlayerController;
+	private int tiredValue;
+	[SerializeField] private Sprite faceNormal, faceDamaged, faceDead, faceAsleepDamaged, faceAsleepNormal;
+	private bool isDead, isAsleep;
 
-    void Awake()
+    private void Awake()
     {
         flashEffect = GetComponent<SimpleFlash>();
         currentHP = maxHP;
@@ -48,12 +48,12 @@ public class EnemyPrefab : MonoBehaviour
 		RefreshFace();
     }
 
-	void Update()
+	private void Update()
 	{
 		if(isDead == false && isAsleep == false) _AI();
 	}
 
-	void FixedUpdate()
+	private void FixedUpdate()
 	{
 		if(isDead == false && isAsleep == false) _RandomAI();
 	}
@@ -97,7 +97,7 @@ public class EnemyPrefab : MonoBehaviour
 		}
     }
 
-    void _Die()
+    private void _Die()
     {
 		Global.statsManager.xp += xpDrop;
 		Global.statsManager.gold += goldDrop;
@@ -107,7 +107,7 @@ public class EnemyPrefab : MonoBehaviour
 		Global.gameManager.FightEnd();
     }
 
-	void _Sleep()
+	private void _Sleep()
 	{
 		Global.statsManager.gold += goldDrop;
         anim.SetTrigger("Die");
@@ -117,12 +117,12 @@ public class EnemyPrefab : MonoBehaviour
 		Global.gameManager.FightEnd();
 	}
 	
-	void DieSound()
+	private void DieSound()
 	{
 		Global.audioManager.Play("die");
 	}
 
-	int _minDamage()
+	private int _minDamage()
 	{
 		int storeMinDamage;
 		storeMinDamage = 90 * damage / 100;
@@ -130,7 +130,7 @@ public class EnemyPrefab : MonoBehaviour
 		else return 1;
 	}
 	
-	int _maxDamage()
+	private int _maxDamage()
 	{
 		int storeMaxDamage;
 		storeMaxDamage = 110 * damage / 100;
@@ -138,12 +138,12 @@ public class EnemyPrefab : MonoBehaviour
 		else return 1;
 	}
 
-	int _HPpercentage()
+	private int _HPpercentage()
 	{
 		return currentHP * 100 / maxHP;
 	}
 
-	int calculateTiredValue()
+	private int calculateTiredValue()
 	{
 		int calculateTiredValueInt = 0;
 		
@@ -170,7 +170,7 @@ public class EnemyPrefab : MonoBehaviour
     #endregion
 
     #region Movement and AI
-    void _AI()
+    private void _AI()
     {
 		if(Vector2.Distance(playerPos.position, transform.position) < range) playerInRange = true;
 		else playerInRange = false;
@@ -209,17 +209,17 @@ public class EnemyPrefab : MonoBehaviour
 		else anim.SetFloat("AnimSpeed", 0);
     }
 
-	void _RandomAI()
+	private void _RandomAI()
 	{
 		anim.SetFloat("Random", Random.value);
 	}
 
-	void _FlipToRight()
+	private void _FlipToRight()
 	{
 		transform.localScale = new Vector3(1f, 1f, 1f);
 	}
 
-	void _FlipToLeft()
+	private void _FlipToLeft()
 	{
 		transform.localScale = new Vector3(-1f, 1f, 1f);
 	}
@@ -241,7 +241,7 @@ public class EnemyPrefab : MonoBehaviour
 		move = 0f;
 	}
 
-    void _PauseAirMovement()
+    private void _PauseAirMovement()
 	{
 		isMovement = false;
 	}
@@ -349,14 +349,14 @@ public class EnemyPrefab : MonoBehaviour
 		_PauseAirMovement();
 	}
 
-	IEnumerator _CoNonJumpAttack()
+	private IEnumerator _CoNonJumpAttack()
 	{
 		yield return new WaitForSeconds(0.25f);
 		punchInProgress = false;
 		_StartMovement();
 	}
 
-	IEnumerator _CoJumpAttack()
+	private IEnumerator _CoJumpAttack()
 	{
 		yield return new WaitForSeconds(0.25f);
 		punchInProgress = false;
@@ -373,7 +373,7 @@ public class EnemyPrefab : MonoBehaviour
 		else if(attackPoint == "jumpRPunch") _Attack(jumpRPunchAttackPoint);
 	}
 
-	void _Attack(Transform attackPoint)
+	private void _Attack(Transform attackPoint)
 	{
 		Collider2D[] players = Physics2D.OverlapCircleAll(attackPoint.position, attackPointRange, fightPlayerLayers);
         foreach(Collider2D player in players) 
@@ -385,7 +385,7 @@ public class EnemyPrefab : MonoBehaviour
     #endregion
 
 	#region Faces
-	void RefreshFace()
+	private void RefreshFace()
 	{
 		if(_HPpercentage() >= 50 && isAsleep == false) Global.enemyFace.sprite = faceNormal;
 		else if(_HPpercentage() < 50 && isAsleep == false && isDead == false) Global.enemyFace.sprite = faceDamaged;

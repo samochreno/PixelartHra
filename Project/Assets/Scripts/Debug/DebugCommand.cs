@@ -5,9 +5,9 @@ using System;
 
 public class DebugCommandBase
 {
-    string _commandId;
-    string _commandDescription;
-    string _commandFormat;
+    private string _commandId;
+    private string _commandDescription;
+    private string _commandFormat;
 
     public string commandId { get { return _commandId; } }
     public string commandDescription { get { return _commandDescription; } }
@@ -23,7 +23,7 @@ public class DebugCommandBase
 
 public class DebugCommand : DebugCommandBase
 {
-    Action command;
+    private Action command;
 
     public DebugCommand(string id, string description, string format, Action command) : base (id, description, format)
     {
@@ -38,7 +38,7 @@ public class DebugCommand : DebugCommandBase
 
 public class DebugCommand<T1> : DebugCommandBase
 {
-    Action<T1> command;
+    private Action<T1> command;
 
     public DebugCommand(string id, string description, string format, Action<T1> command) : base (id, description, format)
     {

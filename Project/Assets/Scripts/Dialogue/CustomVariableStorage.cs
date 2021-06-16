@@ -6,7 +6,6 @@ using Yarn.Unity;
 public class CustomVariableStorage : VariableStorageBehaviour // Event manager -> if(defaultVariables[int].currentValue == ...)
 {
     #region Variable storage
-
 	[System.Serializable]
 	public class DefaultVariable
 	{
@@ -15,10 +14,10 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
         public string currentValue;
 	}
 
-    Dictionary<string, Yarn.Value> variables = new Dictionary<string, Yarn.Value>();
+    private Dictionary<string, Yarn.Value> variables = new Dictionary<string, Yarn.Value>();
     public DefaultVariable[] defaultVariables;
 
-	void Awake()
+	private void Awake()
 	{
 		ResetToDefaults();
 	}
@@ -83,7 +82,7 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
         StartCoroutine(CoLoad());
     }
 
-    IEnumerator CoLoad()
+    private IEnumerator CoLoad()
     {
         yield return null;
         foreach(DefaultVariable variable in defaultVariables)

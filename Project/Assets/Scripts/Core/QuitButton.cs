@@ -4,24 +4,25 @@ using UnityEngine;
 
 public class QuitButton : MonoBehaviour
 {
-    float startTime, timer, holdTime;
-    bool held = false;
-    [SerializeField] Animator quitting;
+    private float startTime, timer, holdTime;
+    private bool held = false;
+    [SerializeField] private Animator quitting;
 
-    void Awake()
+    private void Awake()
     {
         startTime = 0f;
         timer = 0f;
         holdTime = 1f;    
     }
 
-    void Update()
+    private void Update()
     {
-        if (InputManager.instance.GetKeyDown("Quit"))
+        if(InputManager.instance.GetKeyDown("Quit"))
         {
             startTime = Time.time;
             timer = startTime;
         }
+
         if (InputManager.instance.GetKey("Quit") && held == false)
         {
             timer += Time.deltaTime;
@@ -31,10 +32,11 @@ public class QuitButton : MonoBehaviour
                 ButtonHeld();
             }
         }
-
+        
         quitting.SetBool("Holding", InputManager.instance.GetKey("Quit"));
     }
-    void ButtonHeld()
+
+    private void ButtonHeld()
     {
         Application.Quit();
         Debug.Log("Application was quit");

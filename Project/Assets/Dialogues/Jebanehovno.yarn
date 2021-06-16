@@ -1,0 +1,11 @@
+title: Jebanehovno.Start
+tags: 
+colorID: 0
+position: -80,40
+---
+<<setsprite DialogueFace invis>>
+Cau chces kupit daco
+-> Hej
+   <<openshop Shop ShopTest>>
+-> Nn
+===

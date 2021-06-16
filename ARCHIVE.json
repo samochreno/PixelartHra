@@ -1,16 +1,16 @@
 {
   "reconstructed_at": "2026-11-30T00:40:45.161460+00:00",
-  "backup": "Game 13.6.2021 (Critical hit, tired mechanika, asi fight system hotovy).zip",
-  "backup_sha256": "f0372edebafa4eb03cef3585fcc285b603bbb5cae066dea789fae732874373ab",
-  "snapshot_date": "2021-06-13T12:00:00+02:00",
+  "backup": "Game 16.6.2021 (Prehladnejsie menu, pathing rework, private variable cleanup, shop start).zip",
+  "backup_sha256": "fefd943e0029388fad42d0c7d4bc8df404d3a014dc8743d423101a9e2bcd3b35",
+  "snapshot_date": "2021-06-16T12:00:00+02:00",
   "date_basis": "Date from backup filename; unknown time represented as 12:00 Europe/Bratislava.",
   "source_in_this_backup": true,
-  "source_snapshot": "Game 13.6.2021 (Critical hit, tired mechanika, asi fight system hotovy).zip",
-  "source_file_count": 1766,
+  "source_snapshot": "Game 16.6.2021 (Prehladnejsie menu, pathing rework, private variable cleanup, shop start).zip",
+  "source_file_count": 1712,
   "original_project_prefix": "Game/Project/",
   "windows_executables_in_backup": [
     "Game/App/Game.exe",
     "Game/App/UnityCrashHandler32.exe"
   ],
-  "release_tag": "snapshot-2021-06-13"
+  "release_tag": "snapshot-2021-06-16"
 }

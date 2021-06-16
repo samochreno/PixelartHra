@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class PixelSnapper : MonoBehaviour
 {
-    float newPosX, newPosY;
+    private float newPosX, newPosY;
 
-    void Start()
+    private void Start()
     {
         PixelSnap();
     }

@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class GroundCheck : MonoBehaviour
 {
-    [SerializeField] FightPlayerController fightPlayerController;
-    [SerializeField] BoxCollider2D bodyHitbox;
-    BoxCollider2D groundCheck;
-    float sizeX;
+    [SerializeField] private FightPlayerController fightPlayerController;
+    [SerializeField] private BoxCollider2D bodyHitbox;
+    private BoxCollider2D groundCheck;
+    private float sizeX;
 
-    void Awake()
+    private void Awake()
     {
 
         groundCheck = GetComponent<BoxCollider2D>();
@@ -30,7 +30,7 @@ public class GroundCheck : MonoBehaviour
         groundCheck.size = new Vector2(bodyHitbox.size.x - 0.0f, 0.003f);
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")
         {
@@ -38,7 +38,7 @@ public class GroundCheck : MonoBehaviour
         } 
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")
         {
@@ -46,7 +46,7 @@ public class GroundCheck : MonoBehaviour
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")
         {

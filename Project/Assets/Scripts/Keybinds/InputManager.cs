@@ -7,7 +7,7 @@ public class InputManager : MonoBehaviour
     public static InputManager instance;
     public Keybindings keybindings;
 
-    void Awake()
+    private void Awake()
     {
         if(instance == null)
         {
@@ -18,10 +18,8 @@ public class InputManager : MonoBehaviour
             Destroy(this.gameObject);
         }
 
-        DontDestroyOnLoad(this);
-
         if(PlayerPrefs.GetInt("NewGame") == 0) InputManager.Reset();
-        if(PlayerPrefs.GetInt("NewGame") == 1) InputManager.Load();
+        else if(PlayerPrefs.GetInt("NewGame") == 1) InputManager.Load();
     }
 
     public bool GetKeyDown(string key)
@@ -91,5 +89,6 @@ public class InputManager : MonoBehaviour
         PlayerPrefs.SetInt("Keybind" + "Attack1", 106);
         PlayerPrefs.SetInt("Keybind" + "Attack2", 107);
         PlayerPrefs.SetInt("Keybind" + "Quit", 27);
+        print("reset keybinds");
     }
 }

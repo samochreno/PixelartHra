@@ -7,13 +7,13 @@ using Febucci.UI;
 
 public class TextSize : MonoBehaviour
 {
-    RectTransform text;
-    [SerializeField] Transform dialogueBox;
-    TextAnimator textAnimator;
+    private RectTransform text;
+    [SerializeField] private Transform dialogueBox;
+    private TextAnimator textAnimator;
     
-    void Awake()
+    private void Awake()
     {
-        text = gameObject.GetComponent<RectTransform>();
+        text = GetComponent<RectTransform>();
     }
 
     [YarnCommand("size")]

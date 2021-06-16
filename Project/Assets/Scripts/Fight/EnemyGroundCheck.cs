@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class EnemyGroundCheck : MonoBehaviour
 {
-    [SerializeField] Enemy enemy;
-    [SerializeField] BoxCollider2D bodyHitbox;
-    BoxCollider2D groundCheck;
-    float sizeX;
+    [SerializeField] private Enemy enemy;
+    [SerializeField] private BoxCollider2D bodyHitbox;
+    private BoxCollider2D groundCheck;
+    private float sizeX;
 
-    void Awake()
+    private void Awake()
     {
         groundCheck = GetComponent<BoxCollider2D>();
 
@@ -29,7 +29,7 @@ public class EnemyGroundCheck : MonoBehaviour
         groundCheck.size = new Vector2(bodyHitbox.size.x - 0.0f, 0.003f);
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")
         {
@@ -37,7 +37,7 @@ public class EnemyGroundCheck : MonoBehaviour
         } 
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")
         {
@@ -45,7 +45,7 @@ public class EnemyGroundCheck : MonoBehaviour
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "Ground")
         {

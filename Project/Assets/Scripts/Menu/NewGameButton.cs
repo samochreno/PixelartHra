@@ -5,7 +5,9 @@ using TMPro;
 
 public class NewGameButton : MonoBehaviour
 {
-    [SerializeField] MenuManager menuManager;
+    [SerializeField] private MenuManager menuManager;
+    [SerializeField] private TextMeshPro resetText;
+
 
     public void NewGame()
     {
@@ -13,22 +15,19 @@ public class NewGameButton : MonoBehaviour
 
     }
 
-    void Start()
+    private void Start()
     {
         RefreshButtons();
     }
 
-    void RefreshButtons()
+    private void RefreshButtons()
     {
-        if(PlayerPrefs.GetInt("NewGame") == 1)
-        {
-            
-        }
-        else
+        if(PlayerPrefs.GetInt("NewGame") != 1)
         {
             menuManager.currentButton = menuManager.buttons[1];
-            menuManager.buttons[1].buttonUp = "Controls";
-            menuManager.buttons[2].buttonDown = "New Game";
+            menuManager.buttons[1].buttonUp = "Reset";
+            menuManager.buttons[1].buttonDown = "Reset";
+            resetText.SetText("\n\n\n\n\n\n\n<cspace=0.25>New Game");
         }
     }
 }

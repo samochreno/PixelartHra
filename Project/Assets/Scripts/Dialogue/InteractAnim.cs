@@ -4,19 +4,16 @@ using UnityEngine;
 
 public class InteractAnim : MonoBehaviour
 {
-    #region Variables
     public Animator playerAnim;
-    Animator interactAnim;
-    float playerHorizontal, playerVertical, playerSpeed;
+    private Animator interactAnim;
+    private float playerHorizontal, playerVertical, playerSpeed;
 
-    void Start()
+    private void Start()
     {
         interactAnim = gameObject.GetComponent<Animator>();
     }
-    #endregion
 
-    #region Animation
-    void Update()
+    private void Update()
     {
         playerHorizontal = playerAnim.GetFloat("Horizontal");
         interactAnim.SetFloat("Horizontal", playerHorizontal);
@@ -25,5 +22,4 @@ public class InteractAnim : MonoBehaviour
         playerSpeed = playerAnim.GetFloat("AnimSpeed");
         interactAnim.SetFloat("AnimSpeed", playerSpeed);
     }
-    #endregion
 }

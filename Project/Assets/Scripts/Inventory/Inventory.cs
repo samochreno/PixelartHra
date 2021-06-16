@@ -6,83 +6,93 @@ using Febucci.UI;
 public class Inventory : MonoBehaviour
 {
     #region Variables
-    [SerializeField] GameObject box, statsBox, inventoryBox, quitGameBox, controlsBox, usingItemObject, infoBox;
-    [SerializeField] Item emptyItem;
+    [SerializeField] private GameObject box, statsBox, inventoryBox, quitGameBox, controlsBox, usingItemObject, infoBox;
+    [SerializeField] private Item emptyItem;
+
     [System.Serializable]
-    public class PlaceAndItem
+    private class PlaceAndItem
     {
         public Item item;
         public int placeInList;
     }
+
     public Item currentWeapon, currentArmor, currentBoots;
     public Item[] globalItems;
-    public PlaceAndItem[] currentItems;
-    int addItemInt;
-    int emptySlotCounter;
+    [SerializeField] private PlaceAndItem[] currentItems;
+    private int addItemInt;
+    private int emptySlotCounter;
+
     public int currentEmptySlots()
     {
         emptySlotCounter = 0;
         foreach(PlaceAndItem thisItem in currentItems) if(thisItem.item.itemID == 0) emptySlotCounter += 1;
         return emptySlotCounter;
     }
+
     [System.Serializable]
-    public class UIItem
+    private class UIItem
     {
         public Item item;
         public int ID;
         public int itemLeft, itemRight, itemUp, itemDown;
         public TMPro.TextMeshPro text;
     }
-    public UIItem defaultUIItem;
-    UIItem currentUIItem;
-    public UIItem[] uiItems;
-    bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
-    [SerializeField] TMPro.TMP_FontAsset hpYellow, hpWhite, hp, hpRed;
-    bool isInBox, isInStatsBox, isInInventoryBox, isInQuitGameBox, isInControlsBox;
+
+    [SerializeField] private UIItem defaultUIItem;
+    private UIItem currentUIItem;
+    [SerializeField] private UIItem[] uiItems;
+    private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
+    private bool isInBox, isInStatsBox, isInInventoryBox, isInQuitGameBox, isInControlsBox;
+
     [System.Serializable]
-    public class BoxButton
+    private class BoxButton
     {
         public string buttonName;
         public string buttonUp, buttonDown;
         public TMPro.TextMeshPro text;
     }
-    public BoxButton defaultBoxButton;
-    BoxButton currentBoxButton;
-    public BoxButton[] boxButtons;
+
+    [SerializeField] private BoxButton defaultBoxButton;
+    private BoxButton currentBoxButton;
+    [SerializeField] private BoxButton[] boxButtons;
     public int quitChoiceInt;
-    [SerializeField] TMPro.TextMeshPro quitChoice1, quitChoice2;
-    bool isInUsingItem;
-    [SerializeField] TMPro.TextMeshPro usingItem1, usingItem2, usingItem3;
-    int usingItemInt;
-    bool isInInfoBox;
-    bool infoIsTyping;
-    [SerializeField] TextAnimator infoAnimator;
-    [SerializeField] TextAnimatorPlayer infoAnimatorPlayer;
-    [SerializeField] TMPro.TextMeshPro infoText;
-    bool droppedItem;
-    [SerializeField] TMPro.TextMeshPro weaponText, damageText, armorText, bootsText, runspeedText, defenseText, maxHpText, currentHpText, currentLvText, nextLvText, goldText, xpText;
+    [SerializeField] private TMPro.TextMeshPro quitChoice1, quitChoice2;
+    private bool isInUsingItem;
+    [SerializeField] private TMPro.TextMeshPro usingItem1, usingItem2, usingItem3;
+    private int usingItemInt;
+    private bool isInInfoBox;
+    private bool infoIsTyping;
+    [SerializeField] private TextAnimator infoAnimator;
+    [SerializeField] private TextAnimatorPlayer infoAnimatorPlayer;
+    [SerializeField] private TMPro.TextMeshPro infoText;
+    private bool droppedItem;
+    [SerializeField] private TMPro.TextMeshPro weaponText, damageText, armorText, bootsText, runspeedText, defenseText, maxHpText, currentHpText, currentLvText, nextLvText, goldText, xpText;
+    
     [System.Serializable]
-    public class KeybindButton
+    private class KeybindButton
     {
         public string keyName;
         public KeyCode keyCode;
         public string keybindLeft, keybindRight, keybindUp, keybindDown;
         public TMPro.TextMeshPro text;
     }
-    KeybindButton currentKeybindButton;
-    public KeybindButton[] keybindButtons;
-    bool isBindingButton;
-    [SerializeField] KeyCode[] keyCodes;
+
+    private KeybindButton currentKeybindButton;
+    [SerializeField] private KeybindButton[] keybindButtons;
+    private bool isBindingButton;
+    [SerializeField] private KeyCode[] keyCodes;
+
     [System.Serializable]
-    public class KeybindText
+    private class KeybindText
     {
         public int placeInList;
         public TMPro.TextMeshPro text;
     }
-    [SerializeField] KeybindText[] keybindTexts;
-    [SerializeField] HealthBar hpBar, lvBar;
 
-    void Awake()
+    [SerializeField] private KeybindText[] keybindTexts;
+    [SerializeField] private HealthBar hpBar, lvBar;
+
+    private void Awake()
     {
         infoAnimator.textSpacing = Global.defaultTextSpacing;
         infoBox.SetActive(false);
@@ -95,7 +105,7 @@ public class Inventory : MonoBehaviour
         defaultUIItem.item = currentItems[0].item;
     }
 
-    void Update()
+    private void Update()
     {
         UpdateUI();
     }
@@ -177,7 +187,7 @@ public class Inventory : MonoBehaviour
     #endregion
 
     #region UI
-    void UpdateUI()
+    private void UpdateUI()
     {
         if(InputManager.instance.GetKeyDown("Inventory") && isBindingButton == false) ToggleTab();
 
@@ -397,7 +407,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void ColorLetters()
+    private void ColorLetters()
     {
         if(isInInventoryBox == true)
         {
@@ -410,12 +420,12 @@ public class Inventory : MonoBehaviour
                         if(currentUIItem.ID == thisItem.ID)
                         {
                             thisItem.text.color = Color.yellow;
-                            thisItem.text.font = hpYellow;
+                            thisItem.text.font = Global.hpYellow;
                         }
                         else if(currentUIItem.ID != thisItem.ID)
                         {
                             thisItem.text.color = Color.white;
-                            thisItem.text.font = hpWhite;
+                            thisItem.text.font = Global.hpWhite;
                         }
                     }
                     else if(thisItem.item.itemID == 0)
@@ -423,12 +433,12 @@ public class Inventory : MonoBehaviour
                         if(currentUIItem.ID == thisItem.ID)
                         {
                             thisItem.text.color = Color.yellow;
-                            thisItem.text.font = hp;
+                            thisItem.text.font = Global.hp;
                         }
                         else if(currentUIItem.ID != thisItem.ID)
                         {
                             thisItem.text.color = new Color32(100, 100, 100, 255);
-                            thisItem.text.font = hp;
+                            thisItem.text.font = Global.hp;
                         }
                     }
                 }
@@ -438,35 +448,35 @@ public class Inventory : MonoBehaviour
                 if(usingItemInt == 1)
                 {
                     usingItem1.color = Color.yellow;
-                    usingItem1.font = hpYellow;
+                    usingItem1.font = Global.hpYellow;
 
                     usingItem2.color = Color.white;
-                    usingItem2.font = hpWhite;
+                    usingItem2.font = Global.hpWhite;
                     
                     usingItem3.color = Color.white;
-                    usingItem3.font = hpWhite;
+                    usingItem3.font = Global.hpWhite;
                 }
                 else if(usingItemInt == 2)
                 {
                     usingItem1.color = Color.white;
-                    usingItem1.font = hpWhite;
+                    usingItem1.font = Global.hpWhite;
 
                     usingItem2.color = Color.yellow;
-                    usingItem2.font = hpYellow;
+                    usingItem2.font = Global.hpYellow;
                     
                     usingItem3.color = Color.white;
-                    usingItem3.font = hpWhite;
+                    usingItem3.font = Global.hpWhite;
                 }
                 else if(usingItemInt == 3)
                 {
                     usingItem1.color = Color.white;
-                    usingItem1.font = hpWhite;
+                    usingItem1.font = Global.hpWhite;
 
                     usingItem2.color = Color.white;
-                    usingItem2.font = hpWhite;
+                    usingItem2.font = Global.hpWhite;
                     
                     usingItem3.color = Color.yellow;
-                    usingItem3.font = hpYellow;
+                    usingItem3.font = Global.hpYellow;
                 }
 
                 foreach(UIItem thisItem in uiItems)
@@ -474,27 +484,27 @@ public class Inventory : MonoBehaviour
                     if(currentUIItem.ID == thisItem.ID)
                     {
                         thisItem.text.color = Color.yellow;
-                        thisItem.text.font = hp;
+                        thisItem.text.font = Global.hp;
                     }
                 }
             }
             else if(isInUsingItem == true && isInInfoBox == true)
             {
                 usingItem1.color = Color.white;
-                usingItem1.font = hpWhite;
+                usingItem1.font = Global.hpWhite;
 
                 usingItem2.color = Color.white;
-                usingItem2.font = hpWhite;
+                usingItem2.font = Global.hpWhite;
                     
                 usingItem3.color = Color.white;
-                usingItem3.font = hpWhite;
+                usingItem3.font = Global.hpWhite;
 
                 foreach(UIItem thisItem in uiItems)
                 {
                     if(currentUIItem.ID == thisItem.ID)
                     {
                         thisItem.text.color = Color.yellow;
-                        thisItem.text.font = hp;
+                        thisItem.text.font = Global.hp;
                     }
                 }
             }
@@ -502,7 +512,7 @@ public class Inventory : MonoBehaviour
             foreach(BoxButton thisButton in boxButtons)
             {
                 thisButton.text.color = Color.white;
-                thisButton.text.font = hpWhite;
+                thisButton.text.font = Global.hpWhite;
             }
 
         }
@@ -514,12 +524,12 @@ public class Inventory : MonoBehaviour
                 if(currentBoxButton.buttonName == thisButton.buttonName)
                 {
                     thisButton.text.color = Color.yellow;
-                    thisButton.text.font = hpYellow;
+                    thisButton.text.font = Global.hpYellow;
                 }
                 else if(currentBoxButton.buttonName != thisButton.buttonName)
                 {
                     thisButton.text.color = Color.white;
-                    thisButton.text.font = hpWhite;
+                    thisButton.text.font = Global.hpWhite;
                 }
             }
         }
@@ -529,7 +539,7 @@ public class Inventory : MonoBehaviour
             foreach(BoxButton thisButton in boxButtons)
             {
                 thisButton.text.color = Color.white;
-                thisButton.text.font = hpWhite;
+                thisButton.text.font = Global.hpWhite;
             }
         }
 
@@ -538,7 +548,7 @@ public class Inventory : MonoBehaviour
             foreach(BoxButton thisButton in boxButtons)
             {
                 thisButton.text.color = Color.white;
-                thisButton.text.font = hpWhite;
+                thisButton.text.font = Global.hpWhite;
             }
 
             if(isBindingButton == false)
@@ -548,12 +558,12 @@ public class Inventory : MonoBehaviour
                     if(thisButton.keyName != currentKeybindButton.keyName)
                     {
                         thisButton.text.color = Color.white;
-                        thisButton.text.font = hpWhite;
+                        thisButton.text.font = Global.hpWhite;
                     }
                     else if(thisButton.keyName == currentKeybindButton.keyName)
                     {
                         thisButton.text.color = Color.yellow;
-                        thisButton.text.font = hpYellow;
+                        thisButton.text.font = Global.hpYellow;
                     }
                 }
             }
@@ -564,12 +574,12 @@ public class Inventory : MonoBehaviour
                     if(thisButton.keyName != currentKeybindButton.keyName)
                     {
                         thisButton.text.color = Color.white;
-                        thisButton.text.font = hpWhite;
+                        thisButton.text.font = Global.hpWhite;
                     }
                     else if(thisButton.keyName == currentKeybindButton.keyName)
                     {
                         thisButton.text.color = Color.red;
-                        thisButton.text.font = hpRed;
+                        thisButton.text.font = Global.hpRed;
                     }
                 }
             }
@@ -580,39 +590,38 @@ public class Inventory : MonoBehaviour
             if(quitChoiceInt == 1)
             {
                 quitChoice1.color = Color.yellow;
-                quitChoice1.font = hpYellow;
+                quitChoice1.font = Global.hpYellow;
 
                 quitChoice2.color = Color.white;
-                quitChoice2.font = hpWhite;
+                quitChoice2.font = Global.hpWhite;
             }
             else
             {
                 quitChoice1.color = Color.white;
-                quitChoice1.font = hpWhite;
+                quitChoice1.font = Global.hpWhite;
 
                 quitChoice2.color = Color.yellow;
-                quitChoice2.font = hpYellow;
+                quitChoice2.font = Global.hpYellow;
             }
 
             foreach(BoxButton thisButton in boxButtons)
             {
                 thisButton.text.color = Color.white;
-                thisButton.text.font = hpWhite;
+                thisButton.text.font = Global.hpWhite;
             }
         }
     }
 
-    void ToggleTab()
+    private void ToggleTab()
     {
         if(Global.gameState == GameState.Level) TabOn();
         else if(Global.gameState == GameState.Inventory) TabOff();
     }
 
-    void TabOn()
+    private void TabOn()
     {
         Global.audioManager.Play("confirm");
         Global.gameState = GameState.Inventory;
-        Global.playerController.StopMovement();
         RefreshInventory();
         currentBoxButton = defaultBoxButton;
 
@@ -620,11 +629,10 @@ public class Inventory : MonoBehaviour
         isInBox = true;
     }
 
-    void TabOff()
+    private void TabOff()
     {
         Global.audioManager.Play("confirm");
         Global.gameState = GameState.Level;
-        Global.playerController.StartMovement();
 
         box.SetActive(false);
         isInBox = false;
@@ -648,7 +656,7 @@ public class Inventory : MonoBehaviour
         Global.audioManager.Play(Global.defaultLetterSound);
     }
 
-    void RefreshInventory()
+    private void RefreshInventory()
     {
         foreach(PlaceAndItem thisItem in currentItems)
         {
@@ -657,7 +665,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void OpenInventory()
+    private void OpenInventory()
     {
         isInBox = false;
         isInInventoryBox = true;
@@ -667,7 +675,7 @@ public class Inventory : MonoBehaviour
         defaultUIItem.item = currentItems[0].item;
     }
 
-    void OpenQuitGame()
+    private void OpenQuitGame()
     {
         isInBox = false;
         isInQuitGameBox = true;
@@ -675,7 +683,7 @@ public class Inventory : MonoBehaviour
         quitChoiceInt = 1;
     }
 
-    void OpenControls()
+    private void OpenControls()
     {
         currentKeybindButton = keybindButtons[0];
         isInBox = false;
@@ -684,18 +692,18 @@ public class Inventory : MonoBehaviour
         RefreshControls();
     }
 
-    void OpenBindingKey()
+    private void OpenBindingKey()
     {
         isBindingButton = true;
     }
 
-    void BackToControls()
+    private void BackToControls()
     {
         isBindingButton = false;
         RefreshControls();
     }
 
-    void RefreshControls()
+    private void RefreshControls()
     {
         keybindTexts[0].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Up.ToString();
         keybindTexts[1].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Down.ToString();
@@ -724,7 +732,7 @@ public class Inventory : MonoBehaviour
         InputManager.Save();
     }
 
-    void OpenStats()
+    private void OpenStats()
     {
         isInBox = false;
         isInStatsBox = true;
@@ -762,21 +770,21 @@ public class Inventory : MonoBehaviour
         xpText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.xp;
     }
 
-    void OpenUsingItem()
+    private void OpenUsingItem()
     {
         usingItemObject.SetActive(true);
         isInUsingItem = true;
         usingItemInt = 1;
     }
 
-    void OpenInfoBox()
+    private void OpenInfoBox()
     {
         isInInfoBox = true;
         infoBox.SetActive(true);
         infoText.text = currentUIItem.item.description;
     }
 
-    void DropItem(int placeInInventoryInput)
+    private void DropItem(int placeInInventoryInput)
     {
         isInInfoBox = true;
         infoBox.SetActive(true);
@@ -786,9 +794,9 @@ public class Inventory : MonoBehaviour
         droppedItem = true;
     }
 
-    Item storageItem;
+    private Item storageItem;
 
-    void UseItem(int placeInInventoryInput)
+    private void UseItem(int placeInInventoryInput)
     {
         if(currentUIItem.item.itemType == ItemType.Armor)
         {
@@ -830,7 +838,7 @@ public class Inventory : MonoBehaviour
         RefreshInventory();
     }
 
-    void BackToBox()
+    private void BackToBox()
     {
         isInBox = true;
         isInInventoryBox = false;
@@ -858,7 +866,7 @@ public class Inventory : MonoBehaviour
         infoIsTyping = false;
     }
 
-    void Left()
+    private void Left()
     {
         if(Global.gameState != GameState.Inventory) return;
 
@@ -922,7 +930,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void Right()
+    private void Right()
     {
         if(Global.gameState != GameState.Inventory) return;
 
@@ -986,7 +994,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void Up()
+    private void Up()
     {
         if(Global.gameState != GameState.Inventory) return;
 
@@ -1030,7 +1038,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void Down()
+    private void Down()
     {
         if(Global.gameState != GameState.Inventory) return;
 

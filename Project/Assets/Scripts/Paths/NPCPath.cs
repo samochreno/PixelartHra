@@ -5,65 +5,66 @@ using Yarn.Unity;
 
 public class NPCPath : MonoBehaviour 
 {
-    Animator anim;
-    [SerializeField] float speed;
-    [SerializeField] Vector3 target1, target2;
-    Vector3 dirNormalized1, dirNormalized2;
-    int point;
+    private Animator anim;
+    [SerializeField] private float speed;
 
-    void Awake()
+    [System.Serializable]
+    private class Point
     {
-        anim = GetComponent<Animator>();
+        public Vector3 targetPos;
+        public int pointID;
     }
 
-    void FixedUpdate() 
+    [SerializeField] private Point[] points;
+    private Point currentPoint;
+    private PixelSnapper pixelSnapper;
+    private Vector3 dirNormalized;
+
+    private void Awake()
     {
-        if(point == 1)
+        anim = GetComponent<Animator>();
+        pixelSnapper = GetComponent<PixelSnapper>();
+    }
+
+    private void FixedUpdate()
+    {
+        if(currentPoint != null)
         {
-            if(Vector3.Distance(target1, transform.position) <= 0.2)
+            if(Vector3.Distance(currentPoint.targetPos, transform.position) <= speed / 20)
             {
-                point = 2;
-                dirNormalized2 = (target2 - transform.position).normalized;
-                anim.SetFloat("Horizontal", dirNormalized2.x);
-                anim.SetFloat("Vertical", dirNormalized2.y);
+                try
+                {
+                    dirNormalized = (points[currentPoint.pointID + 1].targetPos - transform.position).normalized;
+                    currentPoint = points[currentPoint.pointID + 1];
+                }
+                catch
+                {
+                    EndPath();
+                }
             }
             else
             {
-                transform.position = transform.position + dirNormalized1 * speed * Time.deltaTime;
+                transform.position = transform.position + dirNormalized * speed * Time.deltaTime;
             }
-        }
-        else if(point == 2)
-        {
-            if(Vector3.Distance(target2, transform.position) <= 0.2)
-            {
-                point = 0;
-                EndPath();
-            }
-            else
-            {
-                transform.position = transform.position + dirNormalized2 * speed * Time.deltaTime;
-            }
+
+            anim.SetFloat("Horizontal", dirNormalized.x);
+            anim.SetFloat("Vertical", dirNormalized.y);
         }
     }
     
-    [YarnCommand("npcpathstart")]
-    public void NPCPathStart()
+    public void StartPath()
     {
-        point = 1;
-        dirNormalized1 = (target1 - transform.position).normalized;
-        anim.SetFloat("Horizontal", dirNormalized1.x);
-        anim.SetFloat("Vertical", dirNormalized1.y);
+        dirNormalized = (points[0].targetPos - transform.position).normalized;
+        currentPoint = points[0];
         anim.SetBool("isMoving", true);
-        Global.playerController.StopMovement();
         Global.gameState = GameState.Cutscene;
     }
 
-// pixelsnapper pridat, kuknut co su namespacy, wyhonit si
-
-    void EndPath() 
+    private void EndPath()
     {
+        currentPoint = null;
         anim.SetBool("isMoving", false);
         Global.gameState = GameState.Level;
-        Global.playerController.StartMovement();
+        pixelSnapper.PixelSnap();
     }
 }

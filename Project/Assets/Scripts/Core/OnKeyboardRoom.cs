@@ -5,11 +5,11 @@ using TMPro;
 
 public class OnKeyboardRoom : MonoBehaviour
 {
-    [SerializeField] Keyboard keyboard;
-    [SerializeField] GameObject player;
-    [SerializeField] Vector2 keyboardRoomPosition;
+    [SerializeField] private Keyboard keyboard;
+    [SerializeField] private GameObject player;
+    [SerializeField] private Vector2 keyboardRoomPosition;
     
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
         {
@@ -17,7 +17,7 @@ public class OnKeyboardRoom : MonoBehaviour
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
         {
@@ -29,7 +29,7 @@ public class OnKeyboardRoom : MonoBehaviour
     {
         keyboard.enabled = true;
         player.GetComponent<SpriteRenderer>().enabled = false;
-        player.GetComponent<PlayerController>().StopMovement();
+        Global.gameState = GameState.KeyboardRoom;
         player.transform.position = keyboardRoomPosition;
         keyboard.ResetText();
     }
@@ -38,7 +38,7 @@ public class OnKeyboardRoom : MonoBehaviour
     {
         keyboard.enabled = false;
         player.GetComponent<SpriteRenderer>().enabled = true;
-        player.GetComponent<PlayerController>().StartMovement();
+        Global.gameState = GameState.Level;
         player.transform.position = player.GetComponent<PlayerController>().startingPosition;
     }
 }

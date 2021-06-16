@@ -5,29 +5,29 @@ using Yarn.Unity;
 
 public class NPCScript : MonoBehaviour
 {
-    bool playerInRange;
+    private bool playerInRange;
     
     [Header("Character info")]
     public string characterName = "";
     [HideInInspector] public string talkToNode;
     public YarnProgram scriptToLoad;
-    DialogueRunner dialogueRunner;
-    Animator anim;
+    private DialogueRunner dialogueRunner;
+    private Animator anim;
     public string letterSound;
     public string textSpacing;
     public string textSpeed;
 
     [Header("Saving stuff (0 = Up, 1 = Down, 2 = Right, 3 = Left)")]
-    public bool isNPC = false;
+    public bool isMoving = false;
     public bool isRotatable = false;
     public bool hasTalkingAnimation = false;
     [HideInInspector] public int facingSide;
     public int startFacingSide;
-    Vector2 facingDirection;
-    PixelSnapper pixelSnapper;
+    private Vector2 facingDirection;
+    private PixelSnapper pixelSnapper;
     [HideInInspector] public bool isOnScreen;
 
-    void Awake()
+    private void Awake()
     {
         talkToNode = characterName + ".Start";
         anim = GetComponent<Animator>();
@@ -40,7 +40,7 @@ public class NPCScript : MonoBehaviour
         pixelSnapper = GetComponent<PixelSnapper>();
     }
 
-    void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
+    private void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
 
     public void UpdateWhenInRange()
     {
@@ -56,14 +56,14 @@ public class NPCScript : MonoBehaviour
                 }
             }
 
-            if(isNPC == true)
+            if(isMoving == true)
             {
                 pixelSnapper.PixelSnap();
             }
         }
     }
     
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
@@ -87,7 +87,7 @@ public class NPCScript : MonoBehaviour
         }
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
@@ -111,7 +111,7 @@ public class NPCScript : MonoBehaviour
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
         {
@@ -119,7 +119,7 @@ public class NPCScript : MonoBehaviour
         }
     }
 
-    void Interact()
+    private void Interact()
     {
         if(InputManager.instance.GetKeyDown("Interact"))
         {
@@ -132,7 +132,7 @@ public class NPCScript : MonoBehaviour
 
     public void StartDialogue()
     {
-        Global.gameState = GameState.Dialogue;
+        if(Global.gameState != GameState.Cutscene) Global.gameState = GameState.Dialogue;
 
         dialogueRunner.StartDialogue(talkToNode);
         Global.playerController.lastNpc = gameObject;
