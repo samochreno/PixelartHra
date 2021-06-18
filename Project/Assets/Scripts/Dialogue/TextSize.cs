@@ -31,13 +31,13 @@ public class TextSize : MonoBehaviour
 
     public void Normal()
     {
-        text.position = new Vector2(dialogueBox.position.x, dialogueBox.position.y);
+        text.position = new Vector2(dialogueBox.position.x, dialogueBox.position.y + 0.05f);
         text.sizeDelta = new Vector2(20f, 5f);
     }
 
     public void Portrait()
     {
-        text.position = new Vector2(dialogueBox.position.x + 1.45f, dialogueBox.position.y);
+        text.position = new Vector2(dialogueBox.position.x + 1.45f, dialogueBox.position.y + 0.05f);
         text.sizeDelta = new Vector2(17.1f, 5f);
     }
 }

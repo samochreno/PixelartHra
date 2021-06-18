@@ -4,34 +4,23 @@ using UnityEngine;
 
 public class FightTransitionAnimator : MonoBehaviour
 {
-    [SerializeField] Animator fullscreenPanel;
+    [SerializeField] Animator fullscreenPanel, fullscreenPanel2;
     [SerializeField] GameObject postProcessing;
 
-    public void Event0()
+    private IEnumerator Transition()
     {
         postProcessing.SetActive(true);
-    }
+        fullscreenPanel.SetTrigger("fadeInTransition");
 
-    public void Event1()
-    {
-        fullscreenPanel.SetTrigger("fadeFightStart");
-    }
+        yield return new WaitForSeconds(0.5f);
 
-    public void Event2()
-    {
+        fullscreenPanel2.SetTrigger("fadeOutTransition");
         Global.gameManager.FightCo1();
         Global.gameManager.fightForeground.enabled = true;
         Global.currentEnemy.GetComponent<Enemy>().ResetDirection();
-    }
 
-    public void Event3()
-    {
-        StartCoroutine(CoEvent3());
-    }
+        yield return new WaitForSeconds(1f);
 
-    IEnumerator CoEvent3()
-    {
-        yield return new WaitForSeconds(0.5f);
         Global.gameManager.ActualFightStart();
         Global.gameManager.HPBarsAndFacesOn();
         postProcessing.SetActive(false);

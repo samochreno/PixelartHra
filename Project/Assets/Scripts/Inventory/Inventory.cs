@@ -79,7 +79,7 @@ public class Inventory : MonoBehaviour
 
     private KeybindButton currentKeybindButton;
     [SerializeField] private KeybindButton[] keybindButtons;
-    private bool isBindingButton;
+    [HideInInspector] public bool isBindingButton;
     [SerializeField] private KeyCode[] keyCodes;
 
     [System.Serializable]

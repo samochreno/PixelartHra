@@ -3,7 +3,7 @@ tags:
 colorID: 0
 position: -80,40
 ---
-<<setsprite DialogueFace invis>>
+<<setsprite DialogueFace jebanehovno>>
 Cau chces kupit daco
 -> Hej
    <<openshop Shop ShopTest>>

@@ -17,6 +17,8 @@ public class QuitButton : MonoBehaviour
 
     private void Update()
     {
+        if(Global.inventory != null && Global.inventory.isBindingButton == true) return;
+
         if(InputManager.instance.GetKeyDown("Quit"))
         {
             startTime = Time.time;
