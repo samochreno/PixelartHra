@@ -411,11 +411,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyName: Enemy Prefab
-  maxHP: 1000
+  maxHP: 500
   damage: 20
   xpDrop: 10
   goldDrop: 2
-  tiredPoints: 2.8
+  tiredPoints: 3.1
   spawnX: 2
   spawnY: -71.666664
   hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
@@ -439,6 +439,8 @@ MonoBehaviour:
   faceDead: {fileID: 21300000, guid: dad93b3e8f51a274ebdc0b0a84820d52, type: 3}
   faceAsleepDamaged: {fileID: 21300000, guid: 294c7deefba7fa9428562270f35449ed, type: 3}
   faceAsleepNormal: {fileID: 21300000, guid: 4eb4be0a0941fc149a9de9ef4b527e4d, type: 3}
+  fightScene: {fileID: 3542941943028347430, guid: 957af8da3c37f5144a5abd109f974207,
+    type: 3}
 --- !u!212 &4445399627581730044
 SpriteRenderer:
   m_ObjectHideFlags: 0

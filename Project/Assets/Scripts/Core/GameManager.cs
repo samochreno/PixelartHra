@@ -12,13 +12,12 @@ public class GameManager : MonoBehaviour
     #region Variables
     private SaveSystem saveScript;
     private GameObject reset;
-    [SerializeField] private GameObject inputManager;
     [SerializeField] private PlayerController playerMovement;
     [SerializeField] private FightPlayerController fightPlayerController;
     [SerializeField] private GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
     [SerializeField] private FightManager fightManager;
     [SerializeField] private DialogueUI dialogueUI;
-    [SerializeField] private Animator countdownPanel, fullscreenPanel, fullscreenPanel2;
+    [SerializeField] private Animator fullscreenPanel, fullscreenPanel2;
     [SerializeField] private Image[] hpBarImages;
     [SerializeField] private SpriteRenderer playerFace, enemyFace;
     [SerializeField] private TextAnimatorPlayer dialogueAnimatorPlayer;
@@ -45,13 +44,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextAnimator fightEndTextAnimator;
     [SerializeField] private TMPro.TextMeshPro fightEndText;
     [SerializeField] private GameObject blackscreen;
+    public float floatik;
     private string fightEndTextString;
     public bool fightEndIsTyping { private get; set; }
     private bool isInFightEnd;
     [SerializeField] private TMPro.TMP_FontAsset hp, hpBlue, hpGreen, hpOrange, hpPurple, hpRed, hpWhite, hpYellow;
+    [SerializeField] private GameObject fightSceneParent;
 
     private void Awake()
     {
+        Global.fightForegroundAnim = fightForeground.GetComponent<Animator>();
+        Global.fightSceneParent = fightSceneParent;
         Global.hp = hp;
         Global.hpBlue = hpBlue;
         Global.hpGreen = hpGreen;
@@ -60,7 +63,7 @@ public class GameManager : MonoBehaviour
         Global.hpRed = hpRed;
         Global.hpWhite = hpWhite;
         Global.hpYellow = hpYellow;
-        Global.gameState = GameState.Level;
+        Global.gameState = GameState.Overworld;
         Global.tiredBarAnimation = tiredBarAnimation;
         Global.activatorStorage = activatorStorage;
         Global.playerFace = playerFace;
@@ -82,7 +85,6 @@ public class GameManager : MonoBehaviour
         Global.damageParticlePlayerPos = damageParticlePlayerPos;
         Global.particleParentObject = particleParentObject;
         Global.gameManager = this;
-        Global.audioManager = GetComponent<AudioManager>();
         Global.enemyHealthBar = enemyHealthBar;
         Global.tiredBar = tiredBar;
         Global.playerHealthBar = playerHealthBar;
@@ -99,14 +101,13 @@ public class GameManager : MonoBehaviour
         dialogueTextAnimator.textSpacing = Global.defaultTextSpacing;
         fightForeground.enabled = false;
         fightEndTextAnimator.textSpacing = Global.defaultTextSpacing;
-        if(GameObject.FindObjectOfType<InputManager>() == null) Instantiate(inputManager, gameObject.transform);
     }
 
     private void Start()
     {
-        fightPlayerController.StopMovement();
+        fullscreenPanel2.SetTrigger("fadeOutTransition");
 
-        fullscreenPanel.SetTrigger("fadeGameStart");
+        fightPlayerController.StopMovement();
 
         if(PlayerPrefs.GetInt("Reset") == 0)
         {
@@ -124,7 +125,7 @@ public class GameManager : MonoBehaviour
 
         if(isInFightEnd == true)
         {
-            if(InputManager.instance.GetKeyDown("Interact"))
+            if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
             {
                 if(fightEndIsTyping == true) fightEndTextAnimatorPlayer.SkipTypewriter();
                 else if(fightEndIsTyping == false)
@@ -134,6 +135,11 @@ public class GameManager : MonoBehaviour
                     isInFightEnd = false;
                 }
             }
+
+            if(Global.inputManager.GetKey("Cancel") || Input.GetButton("Cancel"))
+            {
+                if(fightEndIsTyping == true) fightEndTextAnimatorPlayer.SkipTypewriter();
+            }
         }
     }
     #endregion
@@ -141,7 +147,7 @@ public class GameManager : MonoBehaviour
     #region Fight Manager
     public void FightStart()
     {
-        if(Global.gameState == GameState.Level)
+        if(Global.gameState == GameState.Overworld)
         {
             Global.gameState = GameState.Fight;
             fightTransition.SetTrigger("Transition");
@@ -184,28 +190,37 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         StartCoroutine(CoFightEnd());
-        fullscreenPanel.SetTrigger("fadeFightEnd");
+        Global.fightForegroundAnim.SetTrigger("transitionout");
     }
 
     private IEnumerator CoFightEnd()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.75f);
         fightPlayerController.StopMovement(); // Stop fightplayer's movement
 
         fightEndIsTyping = true;
         isInFightEnd = true;
+        
         fightEndTextString = "<color=yellow><font=hpyellow>YOU WON!</color></font>\n";
+        
+        if(Global.statsManager.gold - PlayerPrefs.GetInt("GoldBeforeFight") > 0)
+        {
+            fightEndTextString += "You gained <color=yellow><font=hpyellow>" + (Global.statsManager.gold - PlayerPrefs.GetInt("GoldBeforeFight")).ToString() + " GOLD</color></font>.\n";
+        }
+
+        if(Global.statsManager.xp - PlayerPrefs.GetInt("XPBeforeFight") > 0)
+        {
+            fightEndTextString += "You gained <color=yellow><font=hpyellow>" + (Global.statsManager.xp - PlayerPrefs.GetInt("XPBeforeFight")).ToString() + " XP</color></font>.\n";
+        }
 
         if(Global.statsManager.currentLevel().levelID > PlayerPrefs.GetInt("LevelBeforeFight"))
         {
-            fightEndTextString += "Your <color=yellow><font=hpyellow>level</color></font> increased to <color=yellow><font=hpyellow>" + Global.statsManager.currentLevel().levelID.ToString() + "</color></font>.\n";
-            fightEndTextString += "Your <color=yellow><font=hpyellow>damage</color></font> increased by <color=yellow><font=hpyellow>" + (PlayerPrefs.GetInt("DamageBeforeFight") - Global.statsManager.baseDamage()) + "</color></font>.\n";
-            fightEndTextString += "Your <color=yellow><font=hpyellow>HP</color></font> increased by <color=yellow><font=hpyellow>" + (PlayerPrefs.GetInt("HPBeforeFight") - Global.statsManager.baseHP()) + "</color></font>.\n";
+            fightEndTextString += "Your <color=yellow><font=hpyellow>LEVEL</color></font> increased to <color=yellow><font=hpyellow>" + Global.statsManager.currentLevel().levelID.ToString() + "</color></font>.\n";
+            fightEndTextString += "Your <color=yellow><font=hpyellow>DAMAGE</color></font> increased by <color=yellow><font=hpyellow>" + (Global.statsManager.baseDamage() - PlayerPrefs.GetInt("DamageBeforeFight")) + "</color></font>.\n";
+            fightEndTextString += "Your <color=yellow><font=hpyellow>HP</color></font> increased by <color=yellow><font=hpyellow>" + (Global.statsManager.baseHP() - PlayerPrefs.GetInt("HPBeforeFight")) + "</color></font>.\n";
         }
 
-        fightEndTextString += "Gain <color=yellow><font=hpyellow>" + (Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.xp).ToString() + "</color></font> more<color=yellow><font=hpyellow> XP</color></font> to level up.\n";
-        fightEndTextString += "You gained <color=yellow><font=hpyellow>" + (Global.statsManager.xp - PlayerPrefs.GetInt("XPBeforeFight")).ToString() + " XP</color></font>.\n";
-        fightEndTextString += "You gained <color=yellow><font=hpyellow>" + (Global.statsManager.gold - PlayerPrefs.GetInt("GoldBeforeFight")).ToString() + " gold</color></font>.\n";
+        fightEndTextString += "Gain <color=yellow><font=hpyellow>" + (Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.xp).ToString() + " XP</color></font> to <color=yellow><font=hpyellow>LEVEL UP</color></font>.\n";
 
         blackscreen.SetActive(true);
         fightEndText.SetText(fightEndTextString);
@@ -215,7 +230,7 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
 
-        Global.gameState = GameState.Level;
+        Global.gameState = GameState.Overworld;
 
         fightPlayerController.StopMovement();
 
@@ -230,13 +245,15 @@ public class GameManager : MonoBehaviour
 
         fightEndText.ClearMesh(true);
         blackscreen.SetActive(false);
+
+        foreach(Transform child in fightSceneParent.transform) Destroy(child.gameObject);
     }
 
     public void InstantFightEnd()
     {
         if(Global.gameState == GameState.Fight)
         {
-            Global.gameState = GameState.Level;
+            Global.gameState = GameState.Overworld;
 
             fightPlayerController.StopMovement();
 
@@ -248,6 +265,8 @@ public class GameManager : MonoBehaviour
 
             HPBarsAndFacesOff();
             fightForeground.enabled = false;
+
+            foreach(Transform child in fightSceneParent.transform) Destroy(child.gameObject);
         }
     }
 

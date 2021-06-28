@@ -23,7 +23,7 @@ public class ItemDescription : MonoBehaviour
 
         if(playerInDialogueWithThis == true)
         {
-            if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKey("Cancel"))
+            if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKey("Cancel") || Input.GetButtonDown("Interact") || Input.GetButton("Cancel"))
             {
                 if(Global.dialogueIsTyping  == true)
                 {
@@ -31,12 +31,12 @@ public class ItemDescription : MonoBehaviour
                 }
                 else if(Global.dialogueIsTyping == false)
                 {
-                    if(InputManager.instance.GetKeyDown("Interact"))
+                    if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
                     {
                         Global.dialogueText.ClearMesh(true);
                         Global.dialogueContainer.SetActive(false);
                         playerInDialogueWithThis = false;
-                        Global.gameState = GameState.Level;
+                        Global.gameState = GameState.Overworld;
                     }
                 }
             }
@@ -69,9 +69,9 @@ public class ItemDescription : MonoBehaviour
 
     private void Interact()
     {
-        if(InputManager.instance.GetKeyDown("Interact"))
+        if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact") == true)
         {
-            if(Global.gameState == GameState.Level)
+            if(Global.gameState == GameState.Overworld)
             {
                 StartDialogue();
             }

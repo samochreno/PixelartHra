@@ -6,15 +6,16 @@ using System;
 
 public class AudioManager : MonoBehaviour
 {
-    [SerializeField] private GameObject soundPlayer;
     [SerializeField] private AudioMixerGroup audioMixer;
     public Sound[] sounds;
 
     private void Awake()
     {
+        Global.audioManager = this;
+
         foreach(Sound s in sounds)
         {
-            s.source = soundPlayer.AddComponent<AudioSource>();
+            s.source = gameObject.AddComponent<AudioSource>();
             s.source.clip = s.clip;
             s.source.volume = s.volume;
             s.source.pitch = s.pitch;
@@ -33,7 +34,11 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        s.source.Play();
+        try
+        {
+            s.source.Play();
+        }
+        catch {}
     }
 
     public void StopOtherLetterSounds(string soundName)

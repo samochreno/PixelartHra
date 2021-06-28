@@ -22,7 +22,7 @@ public class DebugSpriteRenderer : MonoBehaviour
         DebugSwitch.OnDrawHitboxesToggle += TestOnDebugMode;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         DebugSwitch.OnDrawHitboxesToggle -= TestOnDebugMode;
     }

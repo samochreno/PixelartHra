@@ -15,7 +15,8 @@ public class Keybindings : ScriptableObject
     Inventory,
     Attack1,
     Attack2,
-    Fullscreen;
+    Fullscreen,
+    Block;
 
     public KeyCode CheckKey(string key)
     {
@@ -43,6 +44,8 @@ public class Keybindings : ScriptableObject
                 return Attack2;
             case "Fullscreen":
                 return Fullscreen;
+            case "Block":
+                return Block;
             default:
                 return KeyCode.None;
         }

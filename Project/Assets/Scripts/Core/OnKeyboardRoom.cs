@@ -38,7 +38,7 @@ public class OnKeyboardRoom : MonoBehaviour
     {
         keyboard.enabled = false;
         player.GetComponent<SpriteRenderer>().enabled = true;
-        Global.gameState = GameState.Level;
+        Global.gameState = GameState.Overworld;
         player.transform.position = player.GetComponent<PlayerController>().startingPosition;
     }
 }

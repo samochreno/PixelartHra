@@ -4,7 +4,19 @@ using UnityEngine;
 
 public class FightCameraFollow : MonoBehaviour
 {
+    private PixelSnapper pixelSnapper;
+
+    private void Awake()
+    {
+        pixelSnapper = GetComponent<PixelSnapper>();
+    }
+
     private void FixedUpdate()
+    {
+        Snap();
+    }
+
+    private void Snap()
     {
         if(Global.gameState == GameState.Fight)
         {
@@ -21,5 +33,7 @@ public class FightCameraFollow : MonoBehaviour
                 else transform.position = new Vector3(Global.fightPlayer.transform.position.x, -70, 0);
             }
         }
+
+        pixelSnapper.PixelSnap();
     }
 }

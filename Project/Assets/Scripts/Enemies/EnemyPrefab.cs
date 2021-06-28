@@ -32,6 +32,7 @@ public class EnemyPrefab : MonoBehaviour
 	private int tiredValue;
 	[SerializeField] private Sprite faceNormal, faceDamaged, faceDead, faceAsleepDamaged, faceAsleepNormal;
 	private bool isDead, isAsleep;
+	[SerializeField] private GameObject fightScene;
 
     private void Awake()
     {
@@ -46,16 +47,21 @@ public class EnemyPrefab : MonoBehaviour
 		playerPos = Global.fightPlayer.transform;
 		fightPlayerController = Global.fightPlayerController;
 		RefreshFace();
+		Instantiate(fightScene, Global.fightSceneParent.transform);
     }
-
-	private void Update()
-	{
-		if(isDead == false && isAsleep == false) _AI();
-	}
 
 	private void FixedUpdate()
 	{
-		if(isDead == false && isAsleep == false) _RandomAI();
+		if(isDead == false && isAsleep == false)
+		{
+			_AI();
+			_RandomAI();
+		}
+	}
+
+	private void Update()
+	{
+		pixelSnapper.PixelSnap();
 	}
     #endregion
 
@@ -202,8 +208,6 @@ public class EnemyPrefab : MonoBehaviour
 		anim.SetBool("PlayerInRange", playerInRange);
 		anim.SetBool("Movement", isMovement);
 		anim.SetBool("PlayerPunchInProgress", fightPlayerController.punchInProgress);
-
-		pixelSnapper.PixelSnap();
 
 		if(moveValue != 0 && punchInProgress == false && blocking == false && isMovement == true) anim.SetFloat("AnimSpeed", 1);
 		else anim.SetFloat("AnimSpeed", 0);

@@ -64,7 +64,7 @@ public class NPCPath : MonoBehaviour
     {
         currentPoint = null;
         anim.SetBool("isMoving", false);
-        Global.gameState = GameState.Level;
+        Global.gameState = GameState.Overworld;
         pixelSnapper.PixelSnap();
     }
 }

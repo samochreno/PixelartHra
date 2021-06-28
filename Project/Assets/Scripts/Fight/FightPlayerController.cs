@@ -20,6 +20,7 @@ public class FightPlayerController : MonoBehaviour
 	private PixelSnapper pixelSnapper;
 	private int moveValue;
 	private bool canDoubleJump;
+	private bool jumpButtonDown;
 
 	public int minDamage()
 	{
@@ -55,7 +56,13 @@ public class FightPlayerController : MonoBehaviour
 	private void Update() 
 	{
 		RefreshInput();
-		Move();
+		pixelSnapper.PixelSnap();
+		Move(false);
+	}
+
+	private void FixedUpdate()
+	{
+		Move(true);
 	}
 	#endregion
 
@@ -64,19 +71,28 @@ public class FightPlayerController : MonoBehaviour
 	{
 		if(isMovement == true)
 		{
-			if(grounded == true && punchInProgress == false) block = InputManager.instance.GetKeyDown("Down");
+			if(grounded == true && punchInProgress == false)
+			{
+				if(Global.inputManager.GetKeyDown("Block") || Input.GetButtonDown("Cancel")) block = true;
+				else block = false;
+			}
 			else block = false;
 
-			punch = InputManager.instance.GetKeyDown("Attack1");
+			if(Global.inputManager.GetKeyDown("Attack1") || Input.GetButtonDown("Attack1")) punch = true;
+			else punch = false;
 
-			kick = InputManager.instance.GetKeyDown("Attack2");
+			if(Global.inputManager.GetKeyDown("Attack2") || Input.GetButtonDown("Attack2")) kick = true;
+			else kick = false;
 
 			if(block == false)
 			{
-				if(InputManager.instance.GetKey("Right") == false && InputManager.instance.GetKey("Left") == false) horizontalMove = 0;
-				else if(InputManager.instance.GetKey("Right") == true && InputManager.instance.GetKey("Left") == false) horizontalMove = 1 * Global.statsManager.runSpeed();
-				else if(InputManager.instance.GetKey("Right") == false && InputManager.instance.GetKey("Left") == true) horizontalMove = -1 * Global.statsManager.runSpeed();
-				else if(InputManager.instance.GetKey("Right") == true && InputManager.instance.GetKey("Left") == true) horizontalMove = 0;
+				if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == false) horizontalMove = 0;
+				else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == false) horizontalMove = 1 * Global.statsManager.runSpeed();
+				else if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == true) horizontalMove = -1 * Global.statsManager.runSpeed();
+				else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == true) horizontalMove = 0;
+
+				if(Input.GetAxis("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed();
+				else if(Input.GetAxis("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed();
 			}
 			else
 			{
@@ -85,15 +101,24 @@ public class FightPlayerController : MonoBehaviour
 
 			move = horizontalMove * Time.fixedDeltaTime;
 
-			if(block == false && InputManager.instance.GetKey("Up") == true && grounded == true || block == false && InputManager.instance.GetKeyDown("Up"))
-			{
-				jump = true;
-			}
+			if(block == false && Global.inputManager.GetKeyDown("Up") && grounded == false) jump = true;
+			else if(block == false && Global.inputManager.GetKey("Up") == true && grounded == true) jump = true;
+			else if(block == false && Input.GetButtonDown("Interact") && grounded == false) jump = true;
+			else if(block == false && Input.GetButton("Interact") == true && grounded == true) jump = true;
 			else jump = false;
+
+			if(Global.inputManager.GetKeyDown("Up") == true || Input.GetButtonDown("Interact") == true)
+			{
+				jumpButtonDown = true;
+			}
+			else
+			{
+				jumpButtonDown = false;
+			}
 		}
 	}
 
-	public void Move()
+	public void Move(bool inputFixedUpdate)
 	{
 		pixelSnapper.PixelSnap();
 
@@ -121,6 +146,8 @@ public class FightPlayerController : MonoBehaviour
 				else if(kick == true && kickInt % 2 == 1) JumpRKick();
 			}
 		}
+
+		if(inputFixedUpdate == true) return; // RETURN AK JE TO VO FIXEDUPDATE LEBO SA BUGUJE BLOCK A JUMP BEZ TOHO
 		
 		if(grounded == true)
 		{
@@ -156,11 +183,14 @@ public class FightPlayerController : MonoBehaviour
 			}
 			else if(canDoubleJump == true)
 			{
-				GameObject doubleJumpParticleInstance = Instantiate(Global.doubleJumpParticle, doubleJumpParticlePos) as GameObject;
-				doubleJumpParticleInstance.transform.parent = Global.particleParentObject;
-				doubleJumpParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
-				Jump();
-				canDoubleJump = false;
+				if(jumpButtonDown == true)
+				{
+					GameObject doubleJumpParticleInstance = Instantiate(Global.doubleJumpParticle, doubleJumpParticlePos) as GameObject;
+					doubleJumpParticleInstance.transform.parent = Global.particleParentObject;
+					doubleJumpParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
+					Jump();
+					canDoubleJump = false;
+				}
 			}
 		}
 	}
@@ -389,6 +419,7 @@ public class FightPlayerController : MonoBehaviour
 			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
 			RefreshHPBar();
 			Global.audioManager.Play("hit");
+			Global.fightForegroundAnim.SetTrigger("hit");
 
 			// Hit particle
 			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;

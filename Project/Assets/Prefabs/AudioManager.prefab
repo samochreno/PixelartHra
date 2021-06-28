@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8073001662495682176
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4782144944213447590}
+  - component: {fileID: 5833760669454274459}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &4782144944213447590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8073001662495682176}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5833760669454274459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8073001662495682176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f692717e674e36646989daac10a92a0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioMixer: {fileID: 24300002, guid: e0cbbd38dee1cfd4bb7b90c256a22d00, type: 2}
+  sounds:
+  - soundName: silence
+    isLetterSound: 1
+    clip: {fileID: 8300000, guid: 0dae724cb893d234693f768c9f4c20b9, type: 3}
+    volume: 0
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: typewriter1
+    isLetterSound: 1
+    clip: {fileID: 8300000, guid: 0dae724cb893d234693f768c9f4c20b9, type: 3}
+    volume: 0.1
+    pitch: 2
+    loop: 0
+    source: {fileID: 0}
+  - soundName: typewriter2
+    isLetterSound: 1
+    clip: {fileID: 8300000, guid: d3c5a7d075f462748a9f67e19486a473, type: 3}
+    volume: 0.05
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: typewriter3
+    isLetterSound: 1
+    clip: {fileID: 8300000, guid: 27be0fc570c61ad4b8c2f9a60fb87896, type: 3}
+    volume: 0.1
+    pitch: 0.5
+    loop: 0
+    source: {fileID: 0}
+  - soundName: switch
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 6a668c3a3a64ff34c8cffac315a12940, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: confirm
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 6a668c3a3a64ff34c8cffac315a12940, type: 3}
+    volume: 0.7
+    pitch: 1.25
+    loop: 0
+    source: {fileID: 0}
+  - soundName: hit
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 96bf4213a7c2bb54d9c1a7f0f04127bc, type: 3}
+    volume: 0.15
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: critHit
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 96bf4213a7c2bb54d9c1a7f0f04127bc, type: 3}
+    volume: 0.15
+    pitch: 1.25
+    loop: 0
+    source: {fileID: 0}
+  - soundName: blockhit
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 5c714e52ca6ebf64d83a06d343efc0a3, type: 3}
+    volume: 0.15
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: die
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: e8afe6fcb4b5f64488e6f27d75c6fe39, type: 3}
+    volume: 0.15
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: fighttransition
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 445e0ed3a8784fd4491d0dc18aa14626, type: 3}
+    volume: 0.15
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: defaulttypewriter
+    isLetterSound: 1
+    clip: {fileID: 8300000, guid: 0046358970f48a5409a90ba68548ae68, type: 3}
+    volume: 0.4
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}

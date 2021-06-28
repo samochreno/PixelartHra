@@ -8,7 +8,7 @@ using TMPro;
 
 public enum GameState
 {
-    Level,
+    Overworld,
     Fight,
     RoomTransition,
     Cutscene,
@@ -29,7 +29,7 @@ public class Global : MonoBehaviour
     public static CinemachineVirtualCamera currentCam;
     public static double pixelSnap = 0.055555555555556;
     public static bool debugMode = false;
-    public static string defaultLetterSound = "typewriter2";
+    public static string defaultLetterSound = "defaulttypewriter";
     public static string currentLetterSound;
     public static Vector2 fightPlayerSpawnPos = new Vector2(-2f, -71.777782f);
     public static Animator fullscreenPanel;
@@ -74,4 +74,7 @@ public class Global : MonoBehaviour
     public static TMP_FontAsset hpRed;
     public static TMP_FontAsset hpWhite;
     public static TMP_FontAsset hpYellow;
+    public static InputManager inputManager;
+    public static GameObject fightSceneParent;
+    public static Animator fightForegroundAnim;
 }

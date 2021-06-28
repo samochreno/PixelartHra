@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemType: 2
   itemID: 5
-  itemName: MalJabl
-  description: Mensie jablko, dava iba 250 armoru jj to dava zmysel aj.
+  itemName: Bandage
+  description: It has already been used several times. Adds 5% defense.
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}
   shakeIntensity: 0
   shakeTime: 0
   hitFlashDuration: 0
-  armor: 250
+  defense: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
   hpHeal: 0

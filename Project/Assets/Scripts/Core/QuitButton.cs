@@ -19,13 +19,13 @@ public class QuitButton : MonoBehaviour
     {
         if(Global.inventory != null && Global.inventory.isBindingButton == true) return;
 
-        if(InputManager.instance.GetKeyDown("Quit"))
+        if(Global.inputManager.GetKeyDown("Quit"))
         {
             startTime = Time.time;
             timer = startTime;
         }
 
-        if (InputManager.instance.GetKey("Quit") && held == false)
+        if (Global.inputManager.GetKey("Quit") && held == false)
         {
             timer += Time.deltaTime;
             if (timer > (startTime + holdTime))
@@ -35,7 +35,7 @@ public class QuitButton : MonoBehaviour
             }
         }
         
-        quitting.SetBool("Holding", InputManager.instance.GetKey("Quit"));
+        quitting.SetBool("Holding", Global.inputManager.GetKey("Quit"));
     }
 
     private void ButtonHeld()

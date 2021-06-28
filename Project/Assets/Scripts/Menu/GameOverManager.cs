@@ -8,7 +8,7 @@ public class GameOverManager : MonoBehaviour
 {
     [SerializeField] private TextAnimator textAnimator;
     [SerializeField] private TextAnimatorPlayer textAnimatorPlayer;
-    private bool isTyping;
+    public bool isTyping { get; set; }
     [SerializeField] private GameObject inputManager;
     
 
@@ -16,31 +16,25 @@ public class GameOverManager : MonoBehaviour
     {
         textAnimator.textSpacing = Global.defaultTextSpacing;
         textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>().
-        SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress (" + InputManager.instance.keybindings.Interact.ToString() + ") to continue.");
-        if(GameObject.FindObjectOfType<InputManager>() == null) Instantiate(inputManager, gameObject.transform);
+        SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress (" + Global.inputManager.keybindings.Interact.ToString() + ") to continue.");
     }
 
     private void Update()
     {
-        if(InputManager.instance.GetKeyDown("Interact"))
+        if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
         {
             if(isTyping == true) textAnimatorPlayer.SkipTypewriter();
             else SceneManager.LoadScene("Level");
         }
 
-        if(InputManager.instance.GetKey("Cancel"))
+        if(Global.inputManager.GetKey("Cancel") || Input.GetButton("Cancel"))
         {
             if(isTyping == true) textAnimatorPlayer.SkipTypewriter();
         }
     }
 
-    public void IsTypingTrue()
+    public void PlayLetterSound()
     {
-        isTyping = true;
-    }
-
-    public void IsTypingFalse()
-    {
-        isTyping = false;
+        Global.audioManager.Play("defaulttypewriter");
     }
 }

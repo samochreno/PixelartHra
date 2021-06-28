@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
 
     private bool isMovement()
     {
-        if(Global.gameState == GameState.Level) return true;
+        if(Global.gameState == GameState.Overworld) return true;
         else return false;
     }
 
@@ -77,17 +77,23 @@ public class PlayerController : MonoBehaviour
 
     private void Movement2()
     {
-        if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == false) movementDirection.x = 0;
-        else if(InputManager.instance.GetKey("Left") == true && InputManager.instance.GetKey("Right") == false) movementDirection.x = -1f;
-        else if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == true) movementDirection.x = 1f;
-        else if(InputManager.instance.GetKey("Left") == true && InputManager.instance.GetKey("Right") == true) movementDirection.x = 0;
-        else if(InputManager.instance.GetKey("Left") == false && InputManager.instance.GetKey("Right") == false) movementDirection.x = 0;
+        if(Global.inputManager.GetKey("Left") == false && Global.inputManager.GetKey("Right") == false) movementDirection.x = 0;
+        else if(Global.inputManager.GetKey("Left") == true && Global.inputManager.GetKey("Right") == false) movementDirection.x = -1f;
+        else if(Global.inputManager.GetKey("Left") == false && Global.inputManager.GetKey("Right") == true) movementDirection.x = 1f;
+        else if(Global.inputManager.GetKey("Left") == true && Global.inputManager.GetKey("Right") == true) movementDirection.x = 0;
+        else if(Global.inputManager.GetKey("Left") == false && Global.inputManager.GetKey("Right") == false) movementDirection.x = 0;
 
-        if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == false) movementDirection.y = 0;
-        else if(InputManager.instance.GetKey("Down") == true && InputManager.instance.GetKey("Up") == false) movementDirection.y = -1f;
-        else if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == true) movementDirection.y = 1f;
-        else if(InputManager.instance.GetKey("Down") == true && InputManager.instance.GetKey("Up") == true) movementDirection.y = 0;
-        else if(InputManager.instance.GetKey("Down") == false && InputManager.instance.GetKey("Up") == false) movementDirection.y = 0;
+        if(Global.inputManager.GetKey("Down") == false && Global.inputManager.GetKey("Up") == false) movementDirection.y = 0;
+        else if(Global.inputManager.GetKey("Down") == true && Global.inputManager.GetKey("Up") == false) movementDirection.y = -1f;
+        else if(Global.inputManager.GetKey("Down") == false && Global.inputManager.GetKey("Up") == true) movementDirection.y = 1f;
+        else if(Global.inputManager.GetKey("Down") == true && Global.inputManager.GetKey("Up") == true) movementDirection.y = 0;
+        else if(Global.inputManager.GetKey("Down") == false && Global.inputManager.GetKey("Up") == false) movementDirection.y = 0;
+
+        if(Input.GetAxisRaw("Horizontal") > 0) movementDirection.x = 1;
+        else if(Input.GetAxisRaw("Horizontal") < 0) movementDirection.x = -1;
+
+        if(Input.GetAxisRaw("Vertical") < 0) movementDirection.y = 1;
+        else if(Input.GetAxisRaw("Vertical") > 0) movementDirection.y = -1;
     }
     #endregion
     
@@ -101,7 +107,7 @@ public class PlayerController : MonoBehaviour
     {
         if(Global.gameState != GameState.Cutscene)
         {
-            Global.gameState = GameState.Level;
+            Global.gameState = GameState.Overworld;
         }
         
         NPCStopTalkingAnimation();

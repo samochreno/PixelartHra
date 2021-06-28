@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -85,16 +86,59 @@ public class Shop : MonoBehaviour
         descriptionBox.SetActive(false);
     }
 
+    private void OnEnable()
+    {
+        InputManager.OnControllerLeft += ControllerLeft;
+        InputManager.OnControllerRight += ControllerRight;
+        InputManager.OnControllerUp += ControllerUp;
+        InputManager.OnControllerDown += ControllerDown;
+    }
+
+    private void OnDisable()
+    {
+        InputManager.OnControllerLeft -= ControllerLeft;
+        InputManager.OnControllerRight -= ControllerRight;
+        InputManager.OnControllerUp -= ControllerUp;
+        InputManager.OnControllerDown -= ControllerDown;
+    }
+
+    private void ControllerLeft(object sender, EventArgs e)
+    {
+        Left();
+        Switch();
+    }
+
+    private void ControllerRight(object sender, EventArgs e)
+    {
+        Right();
+        Switch();
+    }
+
+    private void ControllerUp(object sender, EventArgs e)
+    {
+        Up();
+    }
+
+    private void ControllerDown(object sender, EventArgs e)
+    {
+        Down();
+    }
+
     private void Update()
     {
-        if(InputManager.instance.GetKeyDown("Left") == true) Left();
-        if(InputManager.instance.GetKeyDown("Right") == true) Right();
-        if(InputManager.instance.GetKeyDown("Up") == true) Up();
-        if(InputManager.instance.GetKeyDown("Down") == true) Down();
+        if(Global.inputManager.GetKeyDown("Left") == true) Left();
+        if(Global.inputManager.GetKeyDown("Right") == true) Right();
+        if(Global.inputManager.GetKeyDown("Up") == true) Up();
+        if(Global.inputManager.GetKeyDown("Down") == true) Down();
+
+        if(Global.inputManager.GetKeyDown("Left") || Global.inputManager.GetKeyDown("Right"))
+        {
+            Switch();
+        }
 
         if(Global.gameState != GameState.Shop) return;
 
-        if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKey("Cancel"))
+        if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKey("Cancel") || Input.GetButtonDown("Interact") || Input.GetButton("Cancel"))
         {
             if(shopState == ShopState.StartDialogue)
             {
@@ -105,21 +149,21 @@ public class Shop : MonoBehaviour
             {
                 if(dialogueIsTyping == true)
                 {
-                    if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKeyDown("Cancel")) dialogueTextAnimatorPlayer.SkipTypewriter();
+                    if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Interact") || Input.GetButtonDown("Cancel")) dialogueTextAnimatorPlayer.SkipTypewriter();
                 }
                 else if(dialogueIsTyping == false)
                 {
-                    if(InputManager.instance.GetKeyDown("Interact")) CloseShop();
+                    if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact")) CloseShop();
                 }
             }
             else if(shopState == ShopState.Box)
             {
-                if(InputManager.instance.GetKeyDown("Cancel")) ConfirmClose();
-                if(InputManager.instance.GetKeyDown("Interact")) OpenBuying();
+                if(Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Cancel")) ConfirmClose();
+                if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact")) OpenBuying();
             }
             else if(shopState == ShopState.ConfirmClose)
             {
-                if(InputManager.instance.GetKeyDown("Interact"))
+                if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
                 {
                     if(exitInt == 0) ClosingShop();
                     else if(exitInt == 1) OpenShopBox();
@@ -127,13 +171,13 @@ public class Shop : MonoBehaviour
             }
             else if(shopState == ShopState.Buying)
             {
-                if(InputManager.instance.GetKeyDown("Interact"))
+                if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
                 {
                     if(buyInt == 0) BuyItem();
                     else if(buyInt == 1) OpenShopBox();
                 }
 
-                if(InputManager.instance.GetKeyDown("Cancel"))
+                if(Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Cancel"))
                 {
                     OpenShopBox();
                 }
@@ -142,51 +186,51 @@ public class Shop : MonoBehaviour
             {
                 if(buyTextIsTyping == true)
                 {
-                    if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKeyDown("Cancel")) buyTextAnimatorPlayer.SkipTypewriter();
+                    if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Interact") || Input.GetButtonDown("Cancel")) buyTextAnimatorPlayer.SkipTypewriter();
                 }
                 else if(buyTextIsTyping == false)
                 {
-                    if(InputManager.instance.GetKeyDown("Interact")) OpenShopBox();
-                }
-            }
-        }
-
-        if(InputManager.instance.GetKeyDown("Left") || InputManager.instance.GetKeyDown("Right"))
-        {
-            if(shopState == ShopState.ConfirmClose)
-            {
-                if(exitInt == 0) 
-                {
-                    exitInt = 1;
-                    choiceText.SetText("<cspace=" + Global.defaultTextSpacing + ">Exit           <color=yellow><font=hpyellow>Don't exit");
-                    Global.audioManager.Play("switch");
-                    
-                }
-                else if(exitInt == 1)
-                {
-                    exitInt = 0;
-                    choiceText.SetText("<cspace=" + Global.defaultTextSpacing + "><color=yellow><font=hpyellow>Exit</color></font>           Don't exit");
-                    Global.audioManager.Play("switch");
-                }
-            }
-            else if(shopState == ShopState.Buying)
-            {
-                if(buyInt == 0) 
-                {
-                    buyInt = 1;
-                    choiceText.SetText("<cspace=" + Global.defaultTextSpacing + ">Buy           <color=yellow><font=hpyellow>Don't buy");
-                    Global.audioManager.Play("switch");
-                }
-                else if(buyInt == 1)
-                {
-                    buyInt = 0;
-                    choiceText.SetText("<cspace=" + Global.defaultTextSpacing + "><color=yellow><font=hpyellow>Buy</color></font>           Don't buy");
-                    Global.audioManager.Play("switch");
+                    if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact")) OpenShopBox();
                 }
             }
         }
 
         ColorLetters();
+    }
+
+    private void Switch()
+    {
+        if(shopState == ShopState.ConfirmClose)
+        {
+            if(exitInt == 0) 
+            {
+                exitInt = 1;
+                choiceText.SetText("<cspace=" + Global.defaultTextSpacing + ">Exit           <color=yellow><font=hpyellow>Don't exit");
+                Global.audioManager.Play("switch");
+                
+            }
+            else if(exitInt == 1)
+            {
+                exitInt = 0;
+                choiceText.SetText("<cspace=" + Global.defaultTextSpacing + "><color=yellow><font=hpyellow>Exit</color></font>           Don't exit");
+                Global.audioManager.Play("switch");
+            }
+        }
+        else if(shopState == ShopState.Buying)
+        {
+            if(buyInt == 0) 
+            {
+                buyInt = 1;
+                choiceText.SetText("<cspace=" + Global.defaultTextSpacing + ">Buy           <color=yellow><font=hpyellow>Don't buy");
+                Global.audioManager.Play("switch");
+            }
+            else if(buyInt == 1)
+            {
+                buyInt = 0;
+                choiceText.SetText("<cspace=" + Global.defaultTextSpacing + "><color=yellow><font=hpyellow>Buy</color></font>           Don't buy");
+                Global.audioManager.Play("switch");
+            }
+        }
     }
 
     [YarnCommand("openshop")]    
@@ -333,7 +377,7 @@ public class Shop : MonoBehaviour
     {
         dialogueText.ClearMesh(true);
         dialogueBox.SetActive(false);
-        Global.gameState = GameState.Level;
+        Global.gameState = GameState.Overworld;
     }
 
     private void RefreshStats()

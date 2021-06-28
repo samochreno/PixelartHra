@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Febucci.UI;
+using System;
 
 public class Inventory : MonoBehaviour
 {
@@ -105,6 +106,42 @@ public class Inventory : MonoBehaviour
         defaultUIItem.item = currentItems[0].item;
     }
 
+    private void OnEnable()
+    {
+        InputManager.OnControllerLeft += ControllerLeft;
+        InputManager.OnControllerRight += ControllerRight;
+        InputManager.OnControllerUp += ControllerUp;
+        InputManager.OnControllerDown += ControllerDown;
+    }
+
+    private void OnDisable()
+    {
+        InputManager.OnControllerLeft -= ControllerLeft;
+        InputManager.OnControllerRight -= ControllerRight;
+        InputManager.OnControllerUp -= ControllerUp;
+        InputManager.OnControllerDown -= ControllerDown;
+    }
+    
+    private void ControllerLeft(object sender, EventArgs e)
+    {
+        Left();
+    }
+
+    private void ControllerRight(object sender, EventArgs e)
+    {
+        Right();
+    }
+
+    private void ControllerUp(object sender, EventArgs e)
+    {
+        Up();
+    }
+
+    private void ControllerDown(object sender, EventArgs e)
+    {
+        Down();
+    }
+
     private void Update()
     {
         UpdateUI();
@@ -189,14 +226,13 @@ public class Inventory : MonoBehaviour
     #region UI
     private void UpdateUI()
     {
-        if(InputManager.instance.GetKeyDown("Inventory") && isBindingButton == false) ToggleTab();
+        if(Global.inputManager.GetKeyDown("Inventory") && isBindingButton == false) ToggleTab();
+        if(Input.GetButtonDown("Inventory") && isBindingButton == false) ToggleTab();
 
-        #region Input
-        if(InputManager.instance.GetKeyDown("Left") == true) Left();
-        if(InputManager.instance.GetKeyDown("Right") == true) Right();
-        if(InputManager.instance.GetKeyDown("Up") == true) Up();
-        if(InputManager.instance.GetKeyDown("Down") == true) Down();
-        #endregion
+        if(Global.inputManager.GetKeyDown("Left") == true) Left();
+        if(Global.inputManager.GetKeyDown("Right") == true) Right();
+        if(Global.inputManager.GetKeyDown("Up") == true) Up();
+        if(Global.inputManager.GetKeyDown("Down") == true) Down();
 
         if(Global.gameState == GameState.Inventory)
         {
@@ -209,52 +245,56 @@ public class Inventory : MonoBehaviour
                 {
                     Global.audioManager.Play("confirm");
 
-                    if(InputManager.instance.keybindings.Up == key) InputManager.instance.keybindings.Up = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Down == key) InputManager.instance.keybindings.Down = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Left == key) InputManager.instance.keybindings.Left = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Right == key) InputManager.instance.keybindings.Right = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Interact == key) InputManager.instance.keybindings.Interact = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Cancel == key) InputManager.instance.keybindings.Cancel = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Inventory == key) InputManager.instance.keybindings.Inventory = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Fullscreen == key) InputManager.instance.keybindings.Fullscreen = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Attack1 == key) InputManager.instance.keybindings.Attack1 = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Attack2 == key) InputManager.instance.keybindings.Attack2 = currentKeybindButton.keyCode;
-                    if(InputManager.instance.keybindings.Quit == key) InputManager.instance.keybindings.Quit = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Up == key) Global.inputManager.keybindings.Up = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Down == key) Global.inputManager.keybindings.Down = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Left == key) Global.inputManager.keybindings.Left = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Right == key) Global.inputManager.keybindings.Right = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Interact == key) Global.inputManager.keybindings.Interact = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Cancel == key) Global.inputManager.keybindings.Cancel = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Inventory == key) Global.inputManager.keybindings.Inventory = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Fullscreen == key) Global.inputManager.keybindings.Fullscreen = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Attack1 == key) Global.inputManager.keybindings.Attack1 = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Attack2 == key) Global.inputManager.keybindings.Attack2 = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Quit == key) Global.inputManager.keybindings.Quit = currentKeybindButton.keyCode;
+                    if(Global.inputManager.keybindings.Block == key) Global.inputManager.keybindings.Block = currentKeybindButton.keyCode;
 
                     switch(currentKeybindButton.keyName)
                     {
                         case "Up":
-                            InputManager.instance.keybindings.Up = key;
+                            Global.inputManager.keybindings.Up = key;
                             break;
                         case "Down":
-                            InputManager.instance.keybindings.Down = key;
+                            Global.inputManager.keybindings.Down = key;
                             break;
                         case "Left":
-                            InputManager.instance.keybindings.Left = key;
+                            Global.inputManager.keybindings.Left = key;
                             break;
                         case "Right":
-                            InputManager.instance.keybindings.Right = key;
+                            Global.inputManager.keybindings.Right = key;
                             break;
                         case "Interact":
-                            InputManager.instance.keybindings.Interact = key;
+                            Global.inputManager.keybindings.Interact = key;
                             break;
                         case "Cancel":
-                            InputManager.instance.keybindings.Cancel = key;
+                            Global.inputManager.keybindings.Cancel = key;
                             break;
                         case "Inventory":
-                            InputManager.instance.keybindings.Inventory = key;
+                            Global.inputManager.keybindings.Inventory = key;
                             break;
                         case "Fullscreen":
-                            InputManager.instance.keybindings.Fullscreen = key;
+                            Global.inputManager.keybindings.Fullscreen = key;
                             break;
                         case "Attack1":
-                            InputManager.instance.keybindings.Attack1 = key;
+                            Global.inputManager.keybindings.Attack1 = key;
                             break;
                         case "Attack2":
-                            InputManager.instance.keybindings.Attack2 = key;
+                            Global.inputManager.keybindings.Attack2 = key;
                             break;
                         case "Quit":
-                            InputManager.instance.keybindings.Quit = key;
+                            Global.inputManager.keybindings.Quit = key;
+                            break;
+                        case "Block":
+                            Global.inputManager.keybindings.Block = key;
                             break;
                         default:
                             break;
@@ -263,7 +303,7 @@ public class Inventory : MonoBehaviour
                     BackToControls();
                 }
             }
-            else if(InputManager.instance.GetKeyDown("Interact"))
+            else if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
             {
                 if(isInBox == true)
                 {
@@ -361,7 +401,7 @@ public class Inventory : MonoBehaviour
                     }
                 }
             }
-            else if(InputManager.instance.GetKeyDown("Cancel"))
+            else if(Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Cancel"))
             {
                 if(isInInventoryBox == true && isInUsingItem == false && isInInfoBox == false || isInStatsBox == true || isInQuitGameBox == true)
                 {
@@ -614,7 +654,7 @@ public class Inventory : MonoBehaviour
 
     private void ToggleTab()
     {
-        if(Global.gameState == GameState.Level) TabOn();
+        if(Global.gameState == GameState.Overworld) TabOn();
         else if(Global.gameState == GameState.Inventory) TabOff();
     }
 
@@ -632,7 +672,7 @@ public class Inventory : MonoBehaviour
     private void TabOff()
     {
         Global.audioManager.Play("confirm");
-        Global.gameState = GameState.Level;
+        Global.gameState = GameState.Overworld;
 
         box.SetActive(false);
         isInBox = false;
@@ -705,29 +745,31 @@ public class Inventory : MonoBehaviour
 
     private void RefreshControls()
     {
-        keybindTexts[0].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Up.ToString();
-        keybindTexts[1].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Down.ToString();
-        keybindTexts[2].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Left.ToString();
-        keybindTexts[3].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Right.ToString();
-        keybindTexts[4].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Interact.ToString();
-        keybindTexts[5].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Cancel.ToString();
-        keybindTexts[6].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Inventory.ToString();
-        keybindTexts[7].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Fullscreen.ToString();
-        keybindTexts[8].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Attack1.ToString();
-        keybindTexts[9].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Attack2.ToString();
-        keybindTexts[10].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + InputManager.instance.keybindings.Quit.ToString();
+        keybindTexts[0].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Up.ToString();
+        keybindTexts[1].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Down.ToString();
+        keybindTexts[2].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Left.ToString();
+        keybindTexts[3].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Right.ToString();
+        keybindTexts[4].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Interact.ToString();
+        keybindTexts[5].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Cancel.ToString();
+        keybindTexts[6].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Inventory.ToString();
+        keybindTexts[7].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Fullscreen.ToString();
+        keybindTexts[8].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Attack1.ToString();
+        keybindTexts[9].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Attack2.ToString();
+        keybindTexts[10].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Quit.ToString();
+        keybindTexts[11].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Block.ToString();
 
-        keybindButtons[0].keyCode = InputManager.instance.keybindings.Up;
-        keybindButtons[1].keyCode = InputManager.instance.keybindings.Down;
-        keybindButtons[2].keyCode = InputManager.instance.keybindings.Left;
-        keybindButtons[3].keyCode = InputManager.instance.keybindings.Right;
-        keybindButtons[4].keyCode = InputManager.instance.keybindings.Interact;
-        keybindButtons[5].keyCode = InputManager.instance.keybindings.Cancel;
-        keybindButtons[6].keyCode = InputManager.instance.keybindings.Inventory;
-        keybindButtons[7].keyCode = InputManager.instance.keybindings.Fullscreen;
-        keybindButtons[8].keyCode = InputManager.instance.keybindings.Attack1;
-        keybindButtons[9].keyCode = InputManager.instance.keybindings.Attack2;
-        keybindButtons[10].keyCode = InputManager.instance.keybindings.Quit;
+        keybindButtons[0].keyCode = Global.inputManager.keybindings.Up;
+        keybindButtons[1].keyCode = Global.inputManager.keybindings.Down;
+        keybindButtons[2].keyCode = Global.inputManager.keybindings.Left;
+        keybindButtons[3].keyCode = Global.inputManager.keybindings.Right;
+        keybindButtons[4].keyCode = Global.inputManager.keybindings.Interact;
+        keybindButtons[5].keyCode = Global.inputManager.keybindings.Cancel;
+        keybindButtons[6].keyCode = Global.inputManager.keybindings.Inventory;
+        keybindButtons[7].keyCode = Global.inputManager.keybindings.Fullscreen;
+        keybindButtons[8].keyCode = Global.inputManager.keybindings.Attack1;
+        keybindButtons[9].keyCode = Global.inputManager.keybindings.Attack2;
+        keybindButtons[10].keyCode = Global.inputManager.keybindings.Quit;
+        keybindButtons[11].keyCode = Global.inputManager.keybindings.Block;
 
         InputManager.Save();
     }

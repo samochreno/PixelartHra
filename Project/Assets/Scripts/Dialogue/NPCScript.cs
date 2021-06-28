@@ -40,6 +40,14 @@ public class NPCScript : MonoBehaviour
         pixelSnapper = GetComponent<PixelSnapper>();
     }
 
+    private void Start() { if(isMoving == true) StartCoroutine(CoPixelSnap()); }
+
+    private IEnumerator CoPixelSnap()
+    {
+        yield return new WaitForSeconds(0.05f);
+        pixelSnapper.PixelSnap();
+    }
+
     private void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
 
     public void UpdateWhenInRange()
@@ -50,7 +58,7 @@ public class NPCScript : MonoBehaviour
             
             if(isRotatable == true)
             {
-                if(InputManager.instance.GetKeyDown("Interact"))
+                if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
                 {
                     Face();
                 }
@@ -121,9 +129,9 @@ public class NPCScript : MonoBehaviour
 
     private void Interact()
     {
-        if(InputManager.instance.GetKeyDown("Interact"))
+        if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact") == true)
         {
-            if(Global.gameState == GameState.Level)
+            if(Global.gameState == GameState.Overworld)
             {
                 StartDialogue();
             }

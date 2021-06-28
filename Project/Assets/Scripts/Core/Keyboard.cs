@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,6 +28,42 @@ public class Keyboard : MonoBehaviour
     {
         ResetText();
     }
+    
+    private void OnEnable()
+    {
+        InputManager.OnControllerLeft += ControllerLeft;
+        InputManager.OnControllerRight += ControllerRight;
+        InputManager.OnControllerUp += ControllerUp;
+        InputManager.OnControllerDown += ControllerDown;
+    }
+
+    private void OnDisable()
+    {
+        InputManager.OnControllerLeft -= ControllerLeft;
+        InputManager.OnControllerRight -= ControllerRight;
+        InputManager.OnControllerUp -= ControllerUp;
+        InputManager.OnControllerDown -= ControllerDown;
+    }
+
+    private void ControllerLeft(object sender, EventArgs e)
+    {
+        Left();
+    }
+
+    private void ControllerRight(object sender, EventArgs e)
+    {
+        Right();
+    }
+
+    private void ControllerUp(object sender, EventArgs e)
+    {
+        Up();
+    }
+
+    private void ControllerDown(object sender, EventArgs e)
+    {
+        Down();
+    }
 
     private void Update()
     {
@@ -37,12 +74,12 @@ public class Keyboard : MonoBehaviour
 
     private void RefreshInput()
     {
-        if(InputManager.instance.GetKeyDown("Left") == true) Left();
-        if(InputManager.instance.GetKeyDown("Right") == true) Right();
-        if(InputManager.instance.GetKeyDown("Up") == true) Up();
-        if(InputManager.instance.GetKeyDown("Down") == true) Down();
+        if(Global.inputManager.GetKeyDown("Left") == true) Left();
+        if(Global.inputManager.GetKeyDown("Right") == true) Right();
+        if(Global.inputManager.GetKeyDown("Up") == true) Up();
+        if(Global.inputManager.GetKeyDown("Down") == true) Down();
 
-        if(InputManager.instance.GetKeyDown("Interact"))
+        if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
         {
             if(currentLetter.letter != "Done" && currentLetter.letter != "Backspace")
             {
@@ -76,6 +113,8 @@ public class Keyboard : MonoBehaviour
 
     private void Left()
     {
+        if(Global.gameState != GameState.KeyboardRoom) return;
+
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
@@ -89,6 +128,8 @@ public class Keyboard : MonoBehaviour
 
     private void Right()
     {
+        if(Global.gameState != GameState.KeyboardRoom) return;
+
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
@@ -102,6 +143,8 @@ public class Keyboard : MonoBehaviour
 
     private void Up()
     {
+        if(Global.gameState != GameState.KeyboardRoom) return;
+
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {
@@ -115,6 +158,8 @@ public class Keyboard : MonoBehaviour
 
     private void Down()
     {
+        if(Global.gameState != GameState.KeyboardRoom) return;
+
         Global.audioManager.Play("switch");
         foreach(Letter s in letters)
         {

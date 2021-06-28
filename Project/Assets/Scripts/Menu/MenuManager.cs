@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,49 +18,108 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private CinemachineVirtualCamera menuCam, resetConfirmCam;
     [SerializeField] private SceneSwitcher sceneSwitcher;
     [SerializeField] private Animator screenFade;
-    [SerializeField] private NewGameButton newGameButton;
-    [SerializeField] private AudioManager audioManager;
     private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
     [HideInInspector] public Button currentButton;
     public Button[] buttons;
     [HideInInspector] public Button currentChoice;
     public Button[] choices;
-    private bool isInMenu = true, isInResetConfirm;
+    private bool refreshButtons = true;
+
+    private enum MenuState
+    {
+        Menu,
+        ConfirmReset,
+        Keybindings
+    }
+
+    private MenuState menuState;
     [SerializeField] private GameObject inputManager;
     [SerializeField] private TMP_FontAsset hpWhite, hpYellow, hp;
+    [SerializeField] GameObject keybindingsObj;
+    [SerializeField] private TextMeshPro resetText;
 
-    private void Awake()
+    private void Start()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         PlayerPrefs.SetInt("Reset", 0);
         currentButton = buttons[0];
         currentChoice = choices[1];
-        if(GameObject.FindObjectOfType<InputManager>() == null) Instantiate(inputManager, gameObject.transform);
+
+        if(PlayerPrefs.GetInt("NewGame") == 0)
+        {
+            menuState = MenuState.Keybindings;
+            keybindingsObj.SetActive(true);
+
+            currentButton = buttons[1];
+            buttons[1].buttonUp = "Reset";
+            buttons[1].buttonDown = "Reset";
+            resetText.SetText("\n\n\n\n\n\n\n<cspace=0.25>New Game");
+
+            refreshButtons = false;
+        }
+        else if(PlayerPrefs.GetInt("NewGame") == 1)
+        {
+            menuState = MenuState.Menu;
+            Menu();
+        }
+
+        ColorButtons();
+    }
+
+    private void OnEnable()
+    {
+        InputManager.OnControllerLeft += ControllerLeft;
+        InputManager.OnControllerRight += ControllerRight;
+        InputManager.OnControllerUp += ControllerUp;
+        InputManager.OnControllerDown += ControllerDown;
+    }
+
+    private void OnDisable()
+    {
+        InputManager.OnControllerLeft -= ControllerLeft;
+        InputManager.OnControllerRight -= ControllerRight;
+        InputManager.OnControllerUp -= ControllerUp;
+        InputManager.OnControllerDown -= ControllerDown;
+    }
+
+    private void ControllerLeft(object sender, EventArgs e)
+    {
+        Left();
+    }
+
+    private void ControllerRight(object sender, EventArgs e)
+    {
+        Right();
+    }
+
+    private void ControllerUp(object sender, EventArgs e)
+    {
+        Up();
+    }
+
+    private void ControllerDown(object sender, EventArgs e)
+    {
+        Down();
     }
 
     private void Update()
     {
         RefreshInput();
-        if(isInMenu) ColorButtons();
-        if(isInResetConfirm) ColorChoices();
-    }
-
-    private void SetReset()
-    {
-        PlayerPrefs.SetInt("Reset", 1);
+        if(menuState == MenuState.Menu && refreshButtons == true) ColorButtons();
+        if(menuState == MenuState.ConfirmReset) ColorChoices();
     }
 
     private void RefreshInput()
     {
-        if(InputManager.instance.GetKeyDown("Left") == true) Left();
-        if(InputManager.instance.GetKeyDown("Right") == true) Right();
-        if(InputManager.instance.GetKeyDown("Up") == true) Up();
-        if(InputManager.instance.GetKeyDown("Down") == true) Down();
+        if(Global.inputManager.GetKeyDown("Left") == true) Left();
+        if(Global.inputManager.GetKeyDown("Right") == true) Right();
+        if(Global.inputManager.GetKeyDown("Up") == true) Up();
+        if(Global.inputManager.GetKeyDown("Down") == true) Down(); 
 
-        if(InputManager.instance.GetKeyDown("Interact"))
+        if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
         {
-            if(isInMenu == true)
+            if(menuState == MenuState.Menu)
             {
                 if(currentButton.button == "Continue")
                 {
@@ -70,7 +130,7 @@ public class MenuManager : MonoBehaviour
                     ResetConfirm();
                 }
             }
-            else if(isInResetConfirm == true)
+            else if(menuState == MenuState.ConfirmReset)
             {
                 if(currentChoice.button == "Yes")
                 {
@@ -79,15 +139,22 @@ public class MenuManager : MonoBehaviour
                 else if(currentChoice.button == "No")
                 {
                     Menu();
+                    Global.audioManager.Play("confirm");
                 }
+            }
+            else if(menuState == MenuState.Keybindings)
+            {
+                Menu();
+                Global.audioManager.Play("confirm");
             }
         }
 
-        if(InputManager.instance.GetKeyDown("Cancel"))
+        if(Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Cancel"))
         {
-            if(isInResetConfirm == true)
+            if(menuState == MenuState.ConfirmReset)
             {
                 Menu();
+                Global.audioManager.Play("confirm");
             }
         }
     }
@@ -143,9 +210,14 @@ public class MenuManager : MonoBehaviour
     {
         if(PlayerPrefs.GetInt("NewGame") != 1) return;
         
-        if(isInMenu == true)
+        if(menuState == MenuState.Menu)
         {
-            audioManager.Play("switch");
+            try
+            {
+               Global.audioManager.Play("switch"); 
+            }
+            catch {}
+
             foreach(Button s in buttons)
             {
                 if(s.button == currentButton.buttonUp)
@@ -161,9 +233,14 @@ public class MenuManager : MonoBehaviour
     {
         if(PlayerPrefs.GetInt("NewGame") != 1) return;
 
-        if(isInMenu == true)
+        if(menuState == MenuState.Menu)
         {
-            audioManager.Play("switch");
+            try
+            {
+               Global.audioManager.Play("switch"); 
+            }
+            catch {}
+
             foreach(Button s in buttons)
             {
                 if(s.button == currentButton.buttonDown)
@@ -179,9 +256,14 @@ public class MenuManager : MonoBehaviour
     {
         if(PlayerPrefs.GetInt("NewGame") != 1) return;
 
-        if(isInResetConfirm == true)
+        if(menuState == MenuState.ConfirmReset)
         {
-            audioManager.Play("switch");
+            try
+            {
+               Global.audioManager.Play("switch"); 
+            }
+            catch {}
+
             foreach(Button s in choices)
             {
                 if(s.button == currentChoice.buttonRight)
@@ -197,9 +279,14 @@ public class MenuManager : MonoBehaviour
     {
         if(PlayerPrefs.GetInt("NewGame") != 1) return;
 
-        if(isInResetConfirm == true)
+        if(menuState == MenuState.ConfirmReset)
         {
-            audioManager.Play("switch");
+            try
+            {
+               Global.audioManager.Play("switch"); 
+            }
+            catch {}
+            
             foreach(Button s in choices)
             {
                 if(s.button == currentChoice.buttonLeft)
@@ -213,36 +300,34 @@ public class MenuManager : MonoBehaviour
 
     private void Continue()
     {
-        audioManager.Play("confirm");
+        Global.audioManager.Play("confirm");
         sceneSwitcher.LoadLevel();
         screenFade.SetTrigger("Blackscreen");
     }
 
     private void NewGame()
     {
-        audioManager.Play("confirm");
-        SetReset();
-        sceneSwitcher.LoadLevel();
-        newGameButton.NewGame();
+        Global.audioManager.Play("confirm");
         screenFade.SetTrigger("Blackscreen");
+        PlayerPrefs.SetInt("Reset", 1);
+        PlayerPrefs.SetInt("NewGame", 1);
+        sceneSwitcher.LoadLevel();
     }
 
     private void Menu()
     {
-        audioManager.Play("confirm");
-        isInMenu = true;
-        isInResetConfirm = false;
+        menuState = MenuState.Menu;
         menuCam.enabled = true;
         resetConfirmCam.enabled = false;
+        keybindingsObj.SetActive(false);
     }
 
     private void ResetConfirm()
     {
         if(PlayerPrefs.GetInt("NewGame") == 1)
         {
-            audioManager.Play("confirm");
-            isInMenu = false;
-            isInResetConfirm = true;
+            Global.audioManager.Play("confirm");
+            menuState = MenuState.ConfirmReset;
             menuCam.enabled = false;
             resetConfirmCam.enabled = true;
             currentChoice = choices[1];

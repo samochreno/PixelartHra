@@ -23,7 +23,7 @@ MonoBehaviour:
   shakeIntensity: 1
   shakeTime: 0.05
   hitFlashDuration: 0.075
-  armor: 0
+  defense: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
   hpHeal: 0

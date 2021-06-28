@@ -2,6 +2,7 @@ using Yarn.Unity;
 using UnityEngine;
 using Febucci.UI;
 using TMPro;
+using System;
 
 public class DialogueControls : MonoBehaviour
 {
@@ -19,18 +20,37 @@ public class DialogueControls : MonoBehaviour
         currentOption = 0;
     }
 
+    private void OnEnable()
+    {
+        InputManager.OnControllerLeft += ControllerLeft;
+        InputManager.OnControllerRight += ControllerRight;
+    }
+
+    private void OnDisable()
+    {
+        InputManager.OnControllerLeft -= ControllerLeft;
+        InputManager.OnControllerRight -= ControllerRight;
+    }
+
+    private void ControllerLeft(object sender, EventArgs e)
+    {
+        ChangeOption();
+    }
+
+    private void ControllerRight(object sender, EventArgs e)
+    {
+        ChangeOption();
+    }
+
     private void Update()
     {
-        if(isOptionDisplayed)
-        {
-            ChangeOptions();
-        }
+        ChangeOptions();
 
-        if(InputManager.instance.GetKeyDown("Interact") || InputManager.instance.GetKey("Cancel"))
+        if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKey("Cancel") || Input.GetButtonDown("Interact") || Input.GetButton("Cancel"))
         {
             if(isOptionDisplayed)
             {
-                if(InputManager.instance.GetKeyDown("Interact")) SelectCurrentOption();
+                if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact")) SelectCurrentOption();
             }
             else
             {
@@ -40,7 +60,7 @@ public class DialogueControls : MonoBehaviour
                 }
                 else
                 {
-                    if(InputManager.instance.GetKeyDown("Interact")) Global.dialogueUI.MarkLineComplete();
+                    if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact")) Global.dialogueUI.MarkLineComplete();
                 }
             }
         }
@@ -48,12 +68,14 @@ public class DialogueControls : MonoBehaviour
 
     private void ChangeOptions()
     {
-        if(InputManager.instance.GetKeyDown("Left")) ChangeOption();
-        if(InputManager.instance.GetKeyDown("Right")) ChangeOption();
+        if(Global.inputManager.GetKeyDown("Left")) ChangeOption();
+        if(Global.inputManager.GetKeyDown("Right")) ChangeOption();
     }
 
     private void ChangeOption()
     {
+        if(isOptionDisplayed == false) return;
+        
         Global.audioManager.Play("switch");
 
         if(currentOption == 0) currentOption = 1;
@@ -73,9 +95,9 @@ public class DialogueControls : MonoBehaviour
 
     private void SelectCurrentOption()
     {
+        Global.audioManager.Play("confirm");
         Global.dialogueUI.SelectOption(currentOption);
         ResetCurrentOption();
-        Global.audioManager.Play("confirm");
     }
 
     private void ResetCurrentOption()

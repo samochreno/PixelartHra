@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 using Yarn.Unity;
-using System;
 
 public class NPCSave : MonoBehaviour
 {
@@ -72,7 +71,7 @@ public class NPCSave : MonoBehaviour
 
     private void LoadDialogue()
     {
-        if(String.IsNullOrEmpty(PlayerPrefs.GetString(characterName + "DialogueSave")))
+        if(PlayerPrefs.GetString(characterName + "DialogueSave") == "")
         {
             PlayerPrefs.SetString(characterName + "DialogueSave", characterName + ".Start");
             LoadDialogue();
