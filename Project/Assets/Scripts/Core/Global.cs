@@ -5,6 +5,7 @@ using Cinemachine;
 using Febucci.UI;
 using Yarn.Unity;
 using TMPro;
+using UnityEngine.UI;
 
 public enum GameState
 {
@@ -34,13 +35,13 @@ public class Global : MonoBehaviour
     public static Vector2 fightPlayerSpawnPos = new Vector2(-2f, -71.777782f);
     public static Animator fullscreenPanel;
     public static Animator fullscreenPanel2;
-    public static FightManager fightManager;
+    public static SpawnManager spawnManager;
     public static Material flashMaterial;
     public static LayerMask fightPlayerLayers;
     public static FightPlayerController fightPlayerController;
     public static HealthBar enemyHealthBar;
     public static HealthBar playerHealthBar;
-    public static HealthBar tiredBar;
+    public static HealthBar dashBar;
     public static AudioManager audioManager;
     public static GameManager gameManager;
     public static Transform particleParentObject;
@@ -77,4 +78,11 @@ public class Global : MonoBehaviour
     public static InputManager inputManager;
     public static GameObject fightSceneParent;
     public static Animator fightForegroundAnim;
+    public static bool fastGame;
+    public static Image dashIcon;
+    public static Sprite dashIcon1;
+    public static Sprite dashIcon2;
+    public static TMPro.TMP_Text choiceText1;
+    public static TMPro.TMP_Text choiceText2;
+    public static CustomVariableStorage variableStorage;
 }

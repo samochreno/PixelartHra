@@ -7,8 +7,9 @@ public class PlayerController : MonoBehaviour
 {
     #region Variables
     private Rigidbody2D body;
-    private Animator animator;
-    private float speed = 4.75f, playerX, playerY, playerHorizontal, playerVertical;
+    [HideInInspector] public Animator animator;
+    private float playerX, playerY, playerHorizontal, playerVertical;
+    public float speed = 4.75f;
     [HideInInspector] public Vector2 movementDirection, movement;
 
     private bool isMovement()
@@ -37,7 +38,12 @@ public class PlayerController : MonoBehaviour
     #region Movement 
     private void Update()
     {
-        animator.SetFloat("AnimSpeed", body.velocity.magnitude);
+        if(Global.gameState != GameState.Cutscene)
+        {
+            if(body.velocity.magnitude > 0.1) animator.SetBool("isMoving", true);
+            else animator.SetBool("isMoving", false);
+            pixelSnapper.PixelSnap();
+        }
 
         if(isMovement() == true)
         {
@@ -50,8 +56,6 @@ public class PlayerController : MonoBehaviour
             body.velocity = new Vector2(0,0);
             interactObject.SetActive(false);
         }
-
-        pixelSnapper.PixelSnap();
     }
 
     private void FixedUpdate()
@@ -60,8 +64,11 @@ public class PlayerController : MonoBehaviour
         {
             Movement1();
         }
-        
-        pixelSnapper.PixelSnap();
+
+        if(Global.gameState != GameState.Cutscene)
+        {
+            pixelSnapper.PixelSnap();
+        }
     }
 
     private void Movement1()

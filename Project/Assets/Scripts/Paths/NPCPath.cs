@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Yarn.Unity;
+using UnityEngine.Events;
 
+[RequireComponent(typeof(PixelSnapper))]
 public class NPCPath : MonoBehaviour 
 {
     private Animator anim;
@@ -12,18 +14,30 @@ public class NPCPath : MonoBehaviour
     private class Point
     {
         public Vector3 targetPos;
-        public int pointID;
+        [HideInInspector] public int pointID;
     }
 
     [SerializeField] private Point[] points;
     private Point currentPoint;
     private PixelSnapper pixelSnapper;
     private Vector3 dirNormalized;
+    private Point lastPoint;
+    [SerializeField] private UnityEvent onEndPath;
 
     private void Awake()
     {
         anim = GetComponent<Animator>();
         pixelSnapper = GetComponent<PixelSnapper>();
+
+        try
+        {
+            for(int i = 0; points[i] != null; i++)
+            {
+                points[i].pointID = i;
+                lastPoint = points[i];
+            }   
+        }
+        catch {}
     }
 
     private void FixedUpdate()
@@ -65,6 +79,8 @@ public class NPCPath : MonoBehaviour
         currentPoint = null;
         anim.SetBool("isMoving", false);
         Global.gameState = GameState.Overworld;
+        transform.position = lastPoint.targetPos;
         pixelSnapper.PixelSnap();
+        if(onEndPath != null) onEndPath.Invoke();
     }
 }

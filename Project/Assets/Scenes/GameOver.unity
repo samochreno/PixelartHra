@@ -436,8 +436,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   waitForNormalChars: 0.03
-  waitLong: 0.06
-  waitMiddle: 0.09
+  waitLong: 0.21
+  waitMiddle: 0.1
   avoidMultiplePunctuactionWait: 1
   waitForNewLines: 1
   waitForLastCharacter: 1

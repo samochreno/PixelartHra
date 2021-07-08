@@ -6,13 +6,16 @@ public class ItemDescription : MonoBehaviour
 {
     public string description = "Type item description here";
     private bool playerInRange;
-    public string letterSound;
-    public string textSpacing;
-    public string textSpeed;
+    public string letterSound = "defaulttypewriter";
+    public string textSpacing = "0.25";
+    public string textSpeed = "1";
     private bool playerInDialogueWithThis;
     [HideInInspector] public bool isOnScreen;
 
-    private void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
+    private void Update() 
+    { 
+        if(isOnScreen == true) UpdateWhenInRange(); 
+    }
 
     public void UpdateWhenInRange()
     {

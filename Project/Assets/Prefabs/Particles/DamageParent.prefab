@@ -101,7 +101,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <cspace=0.25><color=yellow><font=hpyellow>10
+  m_text: <cspace=0.25><color=red><font=hpred>10
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0fe476da51b2acf4f8c0f0bb6d7cf0a0, type: 2}
   m_sharedMaterial: {fileID: -7982450602025114377, guid: 0fe476da51b2acf4f8c0f0bb6d7cf0a0,

@@ -110,6 +110,12 @@ TextureImporter:
   - first:
       213: 9033618137344760379
     second: FightPlayer_25
+  - first:
+      213: -8144975201487205918
+    second: dash1
+  - first:
+      213: 3613445017634363075
+    second: dash2
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -921,7 +927,7 @@ TextureImporter:
         width: 36
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -942,7 +948,7 @@ TextureImporter:
         width: 37
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -950,6 +956,48 @@ TextureImporter:
       bones: []
       spriteID: b3ad5f075dbdd5d70800000000000000
       internalID: 9033618137344760379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash1
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e94dfa453c37fe80800000000000000
+      internalID: -8144975201487205918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash2
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 300
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c650834919852230800000000000000
+      internalID: 3613445017634363075
       vertices: []
       indices: 
       edges: []

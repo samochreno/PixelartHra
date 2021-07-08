@@ -21,12 +21,12 @@ public class UpdateWhenInRange : MonoBehaviour
     {
         if(other.gameObject.tag == "NPC")
         {
-            other.gameObject.GetComponent<NPCScript>().isOnScreen = true;
+            other.gameObject.GetComponent<NPCScript>().isOnScreen = false;
         }
 
         if(other.gameObject.tag == "ItemDescription")
         {
-            other.gameObject.GetComponent<ItemDescription>().isOnScreen = true;
+            other.gameObject.GetComponent<ItemDescription>().isOnScreen = false;
         }
     }
 }

@@ -700,7 +700,7 @@ public class Inventory : MonoBehaviour
     {
         foreach(PlaceAndItem thisItem in currentItems)
         {
-            uiItems[thisItem.placeInList].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + currentItems[thisItem.placeInList].item.itemName;
+            uiItems[thisItem.placeInList].text.text = $"<cspace={Global.defaultTextSpacing}>{currentItems[thisItem.placeInList].item.itemName}";
             uiItems[thisItem.placeInList].item = thisItem.item;
         }
     }
@@ -745,18 +745,18 @@ public class Inventory : MonoBehaviour
 
     private void RefreshControls()
     {
-        keybindTexts[0].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Up.ToString();
-        keybindTexts[1].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Down.ToString();
-        keybindTexts[2].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Left.ToString();
-        keybindTexts[3].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Right.ToString();
-        keybindTexts[4].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Interact.ToString();
-        keybindTexts[5].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Cancel.ToString();
-        keybindTexts[6].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Inventory.ToString();
-        keybindTexts[7].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Fullscreen.ToString();
-        keybindTexts[8].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Attack1.ToString();
-        keybindTexts[9].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Attack2.ToString();
-        keybindTexts[10].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Quit.ToString();
-        keybindTexts[11].text.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.inputManager.keybindings.Block.ToString();
+        keybindTexts[0].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Up.ToString()}";
+        keybindTexts[1].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Down.ToString()}";
+        keybindTexts[2].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Left.ToString()}";
+        keybindTexts[3].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Right.ToString()}";
+        keybindTexts[4].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Interact.ToString()}";
+        keybindTexts[5].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Cancel.ToString()}";
+        keybindTexts[6].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Inventory.ToString()}";
+        keybindTexts[7].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Fullscreen.ToString()}";
+        keybindTexts[8].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Attack1.ToString()}";
+        keybindTexts[9].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Attack2.ToString()}";
+        keybindTexts[10].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Quit.ToString()}";
+        keybindTexts[11].text.text = $"<cspace={Global.defaultTextSpacing}>{Global.inputManager.keybindings.Block.ToString()}";
 
         keybindButtons[0].keyCode = Global.inputManager.keybindings.Up;
         keybindButtons[1].keyCode = Global.inputManager.keybindings.Down;
@@ -780,36 +780,72 @@ public class Inventory : MonoBehaviour
         isInStatsBox = true;
         statsBox.SetActive(true);
 
-        weaponText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentWeapon.itemName;
+        if(currentArmor.itemID == 0)
+        {
+            armorText.font = Global.hp;
+            armorText.color = new Color32(100, 100, 100, 255);
+        }
+        else
+        {
+            armorText.font = Global.hpYellow;
+            armorText.color = Color.yellow;
+        }
+
+        if(currentBoots.itemID == 0)
+        {
+            bootsText.font = Global.hp;
+            bootsText.color = new Color32(100, 100, 100, 255);
+        }
+        else
+        {
+            bootsText.font = Global.hpYellow;
+            bootsText.color = Color.yellow;
+        }
+
+        if(currentWeapon.itemID == 0)
+        {
+            weaponText.font = Global.hp;
+            weaponText.color = new Color32(100, 100, 100, 255);
+        }
+        else
+        {
+            weaponText.font = Global.hpYellow;
+            weaponText.color = Color.yellow;
+        }
+
+        weaponText.text = $"<cspace={Global.defaultTextSpacing}>{currentWeapon.itemName}";
 
         if(currentWeapon.itemID != 0)
         {
-            damageText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.baseDamage().ToString() + "(+" + currentWeapon.damage.ToString() + ")";
+            damageText.text = $"<cspace={Global.defaultTextSpacing}>{Global.statsManager.baseDamage().ToString()} (+{currentWeapon.damage.ToString()})";
         }
-        else if(currentWeapon.itemID == 0) damageText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.baseDamage().ToString();
+        else if(currentWeapon.itemID == 0) 
+        {
+            damageText.text = $"<color=yellow><cspace={Global.defaultTextSpacing}>{Global.statsManager.baseDamage().ToString()}";
+        }
 
-        armorText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentArmor.itemName;
+        armorText.text = $"<cspace={Global.defaultTextSpacing}>{currentArmor.itemName}";
 
-        bootsText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + currentBoots.itemName;
+        bootsText.text = $"<cspace={Global.defaultTextSpacing}>{currentBoots.itemName}";
 
         if(currentBoots.itemID != 0)
         {
-            runspeedText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + 
-            Global.statsManager.defaultRunSpeed.ToString() + "(+" + currentBoots.bonusRunSpeed.ToString() + ")";
+            runspeedText.text = $"<color=yellow><cspace={Global.defaultTextSpacing}>{Global.statsManager.defaultRunSpeed.ToString()}(+{currentBoots.bonusRunSpeed.ToString()})";
         }
-        else if(currentBoots.itemID == 0) runspeedText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.defaultRunSpeed.ToString();
+        else if(currentBoots.itemID == 0) 
+        {
+            runspeedText.text = $"<color=yellow><cspace={Global.defaultTextSpacing}>{Global.statsManager.defaultRunSpeed.ToString()}";
+        }
 
-        defenseText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.defense().ToString() + "<size=7>%";
-        currentHpText.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.currentHP.ToString();
-        maxHpText.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.maxHP().ToString();
+        defenseText.text = $"<color=yellow><cspace={Global.defaultTextSpacing}>{Global.statsManager.defense().ToString()}<size=7>%";
+        currentHpText.text = $"<cspace={Global.defaultTextSpacing}>{Global.statsManager.currentHP.ToString()}";
+        maxHpText.text = $"<cspace={Global.defaultTextSpacing}>{Global.statsManager.maxHP().ToString()}";
         hpBar.SetHealth(Global.statsManager.maxHP(), Global.statsManager.currentHP);
-        currentLvText.text = "<cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.currentLevel().levelID.ToString();
-        nextLvText.text = "<cspace=" + Global.defaultTextSpacing + ">" + (Global.statsManager.currentLevel().levelID + 1).ToString();
-        lvBar.SetHealth
-        (Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.currentLevel().xpRequired, 
-        Global.statsManager.xp - Global.statsManager.currentLevel().xpRequired);
-        goldText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.gold;
-        xpText.text = "<color=yellow><cspace=" + Global.defaultTextSpacing + ">" + Global.statsManager.xp;
+        currentLvText.text = $"<cspace={Global.defaultTextSpacing}>{Global.statsManager.currentLevel().levelID.ToString()}";
+        nextLvText.text = $"<cspace={Global.defaultTextSpacing}>{(Global.statsManager.currentLevel().levelID + 1).ToString()}";
+        lvBar.SetHealth(Global.statsManager.Levels[Global.statsManager.currentLevel().levelID + 1].xpRequired - Global.statsManager.currentLevel().xpRequired, Global.statsManager.xp - Global.statsManager.currentLevel().xpRequired);
+        goldText.text = $"<color=yellow><cspace={Global.defaultTextSpacing}>{Global.statsManager.gold}";
+        xpText.text = $"<color=yellow><cspace={Global.defaultTextSpacing}>{Global.statsManager.xp}";
     }
 
     private void OpenUsingItem()
@@ -830,7 +866,7 @@ public class Inventory : MonoBehaviour
     {
         isInInfoBox = true;
         infoBox.SetActive(true);
-        infoText.text = "You dropped " + currentItems[placeInInventoryInput].item.itemName + ".";
+        infoText.text = $"You dropped {currentItems[placeInInventoryInput].item.itemName}.";
         currentItems[placeInInventoryInput].item = emptyItem;
         RefreshInventory();
         droppedItem = true;
@@ -843,7 +879,7 @@ public class Inventory : MonoBehaviour
         if(currentUIItem.item.itemType == ItemType.Armor)
         {
             if(currentArmor.itemID == 0) droppedItem = true;
-            infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
+            infoText.text = $"You eqiupped {currentItems[placeInInventoryInput].item.itemName}.";
             storageItem = currentArmor;
             currentArmor = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
@@ -852,7 +888,7 @@ public class Inventory : MonoBehaviour
         else if(currentUIItem.item.itemType == ItemType.Boots)
         {
             if(currentBoots.itemID == 0) droppedItem = true;
-            infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
+            infoText.text = $"You eqiupped {currentItems[placeInInventoryInput].item.itemName}.";
             storageItem = currentBoots;
             currentBoots = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
@@ -860,7 +896,7 @@ public class Inventory : MonoBehaviour
         else if(currentUIItem.item.itemType == ItemType.Weapon)
         {
             if(currentWeapon.itemID == 0) droppedItem = true;
-            infoText.text = "You eqiupped " + currentItems[placeInInventoryInput].item.itemName + ".";
+            infoText.text = $"You eqiupped {currentItems[placeInInventoryInput].item.itemName}.";
             storageItem = currentWeapon;
             currentWeapon = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
@@ -868,7 +904,7 @@ public class Inventory : MonoBehaviour
         else if(currentUIItem.item.itemType == ItemType.Consumable)
         {
             droppedItem = true;
-            infoText.text = "You consumed " + currentItems[placeInInventoryInput].item.itemName + ".";
+            infoText.text = $"You consumed {currentItems[placeInInventoryInput].item.itemName}.";
             if(Global.statsManager.currentHP + currentItems[placeInInventoryInput].item.hpHeal < Global.statsManager.maxHP())
             Global.statsManager.currentHP = Global.statsManager.currentHP + currentItems[placeInInventoryInput].item.hpHeal;
             else Global.statsManager.MaxOutHP();

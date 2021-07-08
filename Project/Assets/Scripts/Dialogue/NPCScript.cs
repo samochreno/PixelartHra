@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using Yarn.Unity;
 
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(AutoSpriteSorter))]
+[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(NPCSave))]
 public class NPCScript : MonoBehaviour
 {
     private bool playerInRange;
@@ -12,10 +16,10 @@ public class NPCScript : MonoBehaviour
     [HideInInspector] public string talkToNode;
     public YarnProgram scriptToLoad;
     private DialogueRunner dialogueRunner;
-    private Animator anim;
-    public string letterSound;
-    public string textSpacing;
-    public string textSpeed;
+    [HideInInspector] public Animator anim;
+    public string letterSound = "defaulttypewriter";
+    public string textSpacing = "0.25";
+    public string textSpeed = "1";
 
     [Header("Saving stuff (0 = Up, 1 = Down, 2 = Right, 3 = Left)")]
     public bool isMoving = false;
@@ -34,13 +38,22 @@ public class NPCScript : MonoBehaviour
         if(scriptToLoad != null)
         {
             Yarn.Unity.DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
-            dialogueRunner.Add(scriptToLoad);
+
+            try
+            {
+                dialogueRunner.Add(scriptToLoad);  
+            }
+            catch {}
         }
         dialogueRunner = FindObjectOfType<DialogueRunner>();
-        pixelSnapper = GetComponent<PixelSnapper>();
+        if(isMoving == true && GetComponent<PixelSnapper>() == null) pixelSnapper = gameObject.AddComponent<PixelSnapper>();
+        else if(isMoving == true && GetComponent<PixelSnapper>() != null) pixelSnapper = GetComponent<PixelSnapper>();
     }
 
-    private void Start() { if(isMoving == true) StartCoroutine(CoPixelSnap()); }
+    private void Start() 
+    { 
+        if(isMoving == true) StartCoroutine(CoPixelSnap());
+    }
 
     private IEnumerator CoPixelSnap()
     {
@@ -48,7 +61,10 @@ public class NPCScript : MonoBehaviour
         pixelSnapper.PixelSnap();
     }
 
-    private void Update() { if(isOnScreen == true) UpdateWhenInRange(); }
+    private void Update() 
+    { 
+        if(isOnScreen == true) UpdateWhenInRange(); 
+    }
 
     public void UpdateWhenInRange()
     {

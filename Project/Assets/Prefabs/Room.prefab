@@ -116,7 +116,6 @@ GameObject:
   - component: {fileID: 8605030451538239503}
   - component: {fileID: 8605030451538239488}
   - component: {fileID: 8605030451538239489}
-  - component: {fileID: 8605030451538239502}
   m_Layer: 0
   m_Name: Camera
   m_TagString: VCam
@@ -194,18 +193,6 @@ MonoBehaviour:
   m_BoundingShape2D: {fileID: 8605030451736064249}
   m_ConfineScreenEdges: 1
   m_Damping: 0
---- !u!114 &8605030451538239502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8605030451538239500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a8a05de0ac134f4f9d01bef6b9da077, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &8605030451736064231
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,6 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65a8cc320800c3a49b5d414ec84de18b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  roomType: 0
 --- !u!1 &8605030452017685962
 GameObject:
   m_ObjectHideFlags: 0

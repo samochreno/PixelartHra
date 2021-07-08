@@ -23,6 +23,7 @@ MonoBehaviour:
   shakeTime: 0
   hitFlashDuration: 0
   defense: 0
+  canDash: 0
   bonusRunSpeed: 10
   canDoubleJump: 1
   hpHeal: 0

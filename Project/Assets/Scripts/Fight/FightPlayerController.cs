@@ -21,6 +21,21 @@ public class FightPlayerController : MonoBehaviour
 	private int moveValue;
 	private bool canDoubleJump;
 	private bool jumpButtonDown;
+	private float doubleTapRightTimer, doubleTapLeftTimer;
+	[SerializeField] private float doubleTapDelay;
+	private bool dashing;
+	private float dashTimer;
+	[SerializeField] private float dashLenght, dashSpeed;
+	private float dashTrailTimer;
+	[SerializeField] private GameObject dashTrail;
+	[SerializeField] private float dashTrailRate;
+	public float dashPoints = 100;
+	private int lastDashPoints;
+
+	public bool canDash()
+	{
+		return Global.inventory.currentArmor.canDash;
+	}
 
 	public int minDamage()
 	{
@@ -63,135 +78,220 @@ public class FightPlayerController : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Move(true);
+
+		if(canDash() == true)
+		{
+			if(dashPoints < 100)
+			{
+				dashPoints += 0.75f;
+			}
+			else if(dashPoints > 100) dashPoints = 100;
+
+			Global.dashBar.SetHealth(100, Mathf.RoundToInt(dashPoints));
+
+			if(dashPoints >= 50) Global.dashIcon.sprite = Global.dashIcon1;
+			else if(dashPoints < 50) Global.dashIcon.sprite = Global.dashIcon2;
+		}
 	}
 	#endregion
 
 	#region Movement
 	private void RefreshInput()
 	{
-		if(isMovement == true)
+		if(isMovement == false) return;
+		if(dashing == true) return;
+
+		if(grounded == true && punchInProgress == false)
 		{
-			if(grounded == true && punchInProgress == false)
-			{
-				if(Global.inputManager.GetKeyDown("Block") || Input.GetButtonDown("Cancel")) block = true;
-				else block = false;
-			}
+			if(Global.inputManager.GetKeyDown("Block") || Input.GetButtonDown("Cancel")) block = true;
 			else block = false;
+		}
+		else block = false;
 
-			if(Global.inputManager.GetKeyDown("Attack1") || Input.GetButtonDown("Attack1")) punch = true;
-			else punch = false;
+		if(Global.inputManager.GetKeyDown("Attack1") || Input.GetButtonDown("Attack1")) punch = true;
+		else punch = false;
 
-			if(Global.inputManager.GetKeyDown("Attack2") || Input.GetButtonDown("Attack2")) kick = true;
-			else kick = false;
+		if(Global.inputManager.GetKeyDown("Attack2") || Input.GetButtonDown("Attack2")) kick = true;
+		else kick = false;
 
-			if(block == false)
+		if(block == false)
+		{
+			if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == false) horizontalMove = 0;
+			else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == false) horizontalMove = 1 * Global.statsManager.runSpeed();
+			else if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == true) horizontalMove = -1 * Global.statsManager.runSpeed();
+			else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == true) horizontalMove = 0;
+
+			if(Input.GetAxis("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed();
+			else if(Input.GetAxis("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed();
+		}
+		else
+		{
+			horizontalMove = 0f;
+		}
+
+		move = horizontalMove * Time.fixedDeltaTime;
+
+		if(block == false && Global.inputManager.GetKeyDown("Up") && grounded == false) jump = true;
+		else if(block == false && Global.inputManager.GetKey("Up") == true && grounded == true) jump = true;
+		else if(block == false && Input.GetButtonDown("Interact") && grounded == false) jump = true;
+		else if(block == false && Input.GetButton("Interact") == true && grounded == true) jump = true;
+		else jump = false;
+
+		if(Global.inputManager.GetKeyDown("Up") == true || Input.GetButtonDown("Interact") == true)
+		{
+			jumpButtonDown = true;
+		}
+		else
+		{
+			jumpButtonDown = false;
+		}
+
+		if(canDash() == false) return;
+
+		if(punchInProgress == false)
+		{
+			bool doubleTapRight = false;
+		
+			if(Input.GetKeyDown(KeyCode.D))
 			{
-				if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == false) horizontalMove = 0;
-				else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == false) horizontalMove = 1 * Global.statsManager.runSpeed();
-				else if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == true) horizontalMove = -1 * Global.statsManager.runSpeed();
-				else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == true) horizontalMove = 0;
-
-				if(Input.GetAxis("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed();
-				else if(Input.GetAxis("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed();
+				if(Time.time < doubleTapRightTimer + doubleTapDelay) doubleTapRight = true;
+				doubleTapRightTimer = Time.time;
 			}
-			else
+		
+			if(doubleTapRight == true) Dash();
+
+			bool doubleTapLeft = false;
+		
+			if(Input.GetKeyDown(KeyCode.A))
 			{
-				horizontalMove = 0f;
+				if(Time.time < doubleTapLeftTimer + doubleTapDelay) doubleTapLeft = true;
+				doubleTapLeftTimer = Time.time;
+			}
+		
+			if(doubleTapLeft == true) Dash();
+		}
+	}
+
+	private void Dash()
+	{
+		if(dashPoints < 50) return;
+
+		lastDashPoints = Mathf.RoundToInt(dashPoints);
+		dashPoints = 0;
+		dashPoints = 0;
+		dashing = true;
+		dashTimer = Time.time + dashLenght;
+		anim.SetTrigger("Dash");
+	}
+
+	private void Move(bool inputFixedUpdate)
+	{
+		if(dashing == false)
+		{
+			pixelSnapper.PixelSnap();
+
+			if(grounded == true || airControl == true)
+			{
+				if(facingRight == true) anim.SetFloat("AnimSpeed", body.velocity.x);
+				else if(facingRight == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
+				else anim.SetFloat("AnimSpeed", 0);
+
+				body.velocity = new Vector2(move * 10f, body.velocity.y);
+
+				if(move > 0 && !facingRight) Flip();
+				else if(move < 0 && facingRight) Flip();
 			}
 
-			move = horizontalMove * Time.fixedDeltaTime;
-
-			if(block == false && Global.inputManager.GetKeyDown("Up") && grounded == false) jump = true;
-			else if(block == false && Global.inputManager.GetKey("Up") == true && grounded == true) jump = true;
-			else if(block == false && Input.GetButtonDown("Interact") && grounded == false) jump = true;
-			else if(block == false && Input.GetButton("Interact") == true && grounded == true) jump = true;
-			else jump = false;
-
-			if(Global.inputManager.GetKeyDown("Up") == true || Input.GetButtonDown("Interact") == true)
+			if(grounded == false)
 			{
-				jumpButtonDown = true;
+				anim.SetBool("Grounded", false);
+				
+				if(blocking == false && punchInProgress == false)
+				{
+					if(punch == true && punchInt % 2 == 0) JumpLPunch(); 
+					else if(punch == true && punchInt % 2 == 1) JumpRPunch();
+					else if(kick == true && kickInt % 2 == 0) JumpLKick();
+					else if(kick == true && kickInt % 2 == 1) JumpRKick();
+				}
 			}
-			else
+
+			if(inputFixedUpdate == true) return; // RETURN AK JE TO VO FIXEDUPDATE LEBO SA BUGUJE BLOCK A JUMP BEZ TOHO
+
+			if(grounded == true)
 			{
-				jumpButtonDown = false;
+				anim.SetBool("Grounded", true);
+
+				if(block == true && blocking == false)
+				{
+					Block();
+				}
+
+				if(blocking == false && punchInProgress == false)
+				{
+					if(punch == true && punchInt % 2 == 0) LPunch();
+					else if(punch == true && punchInt % 2 == 1) RPunch();
+					else if(kick == true && kickInt % 2 == 0) LKick();
+					else if(kick == true && kickInt % 2 == 1) RKick();
+				}
+
+				if(punchInProgress == true)
+				{
+					move = 0;
+					grounded = true;
+				}
+
+				if(Global.statsManager.canDoubleJump() == true) canDoubleJump = true;
+			}
+
+			if(jump == true)
+			{
+				if(grounded == true)
+				{
+					Jump();
+				}
+				else if(canDoubleJump == true)
+				{
+					if(jumpButtonDown == true)
+					{
+						GameObject doubleJumpParticleInstance = Instantiate(Global.doubleJumpParticle, doubleJumpParticlePos) as GameObject;
+						doubleJumpParticleInstance.transform.parent = Global.particleParentObject;
+						doubleJumpParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
+						Jump();
+						canDoubleJump = false;
+					}
+				}
+			}
+		}
+		else if(dashing == true)
+		{
+			if(dashTimer > Time.time)
+			{
+				if(facingRight == true)
+				{
+					body.velocity = (Vector2.right * dashSpeed) / 100 * lastDashPoints;
+				}
+				else if(facingRight == false)
+				{
+					body.velocity = (Vector2.left * dashSpeed) / 100 * lastDashPoints;
+				}
+
+				DashTrail();
+			}
+			else if(dashTimer <= Time.time)
+			{
+				dashing = false;
+				body.velocity = Vector2.zero;
 			}
 		}
 	}
 
-	public void Move(bool inputFixedUpdate)
+	private void DashTrail()
 	{
-		pixelSnapper.PixelSnap();
-
-		if(grounded == true || airControl == true)
+		if(dashTrailTimer <= Time.time)
 		{
-			if(facingRight == true) anim.SetFloat("AnimSpeed", body.velocity.x);
-			else if(facingRight == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
-			else anim.SetFloat("AnimSpeed", 0);
-
-			body.velocity = new Vector2(move * 10f, body.velocity.y);
-
-			if(move > 0 && !facingRight) Flip();
-			else if(move < 0 && facingRight) Flip();
-		}
-
-		if(grounded == false)
-		{
-			anim.SetBool("Grounded", false);
-			
-			if(blocking == false && punchInProgress == false)
-			{
-				if(punch == true && punchInt % 2 == 0) JumpLPunch(); 
-				else if(punch == true && punchInt % 2 == 1) JumpRPunch();
-				else if(kick == true && kickInt % 2 == 0) JumpLKick();
-				else if(kick == true && kickInt % 2 == 1) JumpRKick();
-			}
-		}
-
-		if(inputFixedUpdate == true) return; // RETURN AK JE TO VO FIXEDUPDATE LEBO SA BUGUJE BLOCK A JUMP BEZ TOHO
-		
-		if(grounded == true)
-		{
-			anim.SetBool("Grounded", true);
-
-			if(block == true && blocking == false)
-			{
-				Block();
-			}
-
-			if(blocking == false && punchInProgress == false)
-			{
-				if(punch == true && punchInt % 2 == 0) LPunch();
-				else if(punch == true && punchInt % 2 == 1) RPunch();
-				else if(kick == true && kickInt % 2 == 0) LKick();
-				else if(kick == true && kickInt % 2 == 1) RKick();
-			}
-
-			if(punchInProgress == true)
-			{
-				move = 0;
-				grounded = true;
-			}
-
-			if(Global.statsManager.canDoubleJump() == true) canDoubleJump = true;
-		}
-
-		if(jump == true)
-		{
-			if(grounded == true)
-			{
-				Jump();
-			}
-			else if(canDoubleJump == true)
-			{
-				if(jumpButtonDown == true)
-				{
-					GameObject doubleJumpParticleInstance = Instantiate(Global.doubleJumpParticle, doubleJumpParticlePos) as GameObject;
-					doubleJumpParticleInstance.transform.parent = Global.particleParentObject;
-					doubleJumpParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
-					Jump();
-					canDoubleJump = false;
-				}
-			}
+			GameObject dashTrailInstance = Instantiate(dashTrail, transform);
+			dashTrailInstance.transform.parent = Global.particleParentObject;
+			dashTrailTimer = Time.time + dashTrailRate;
 		}
 	}
 
@@ -425,18 +525,33 @@ public class FightPlayerController : MonoBehaviour
 			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
 			hitParticleInstance.transform.parent = Global.particleParentObject;
 			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
+			int randomRotate = Random.Range(0, 4);
+			switch(randomRotate)
+			{
+				case 0: 
+					hitParticleInstance.transform.Rotate(0, 0, 0);
+					break;
+				case 1:
+					hitParticleInstance.transform.Rotate(0, 0, 90);
+					break;
+				case 2:
+					hitParticleInstance.transform.Rotate(0, 0, 180);
+					break;
+				case 3:
+					hitParticleInstance.transform.Rotate(0, 0, 270);
+					break;
+			}
 
 			// Damage text
 			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticlePlayerPos) as GameObject;
 			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
 			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
 			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
-			"<cspace=" + Global.defaultTextSpacing + "><font=hpyellow><color=yellow>" + damageToTake.ToString();
+			$"<cspace={Global.defaultTextSpacing}><font=hpyellow><color=yellow>{damageToTake.ToString()}";
 		}
 		else if(blocking == true)
 		{
 			Global.audioManager.Play("blockhit");
-			enemy.GetComponent<Enemy>().PlayerBlock();
 		}
 	}
 

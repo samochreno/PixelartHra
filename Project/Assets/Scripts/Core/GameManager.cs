@@ -15,17 +15,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerController playerMovement;
     [SerializeField] private FightPlayerController fightPlayerController;
     [SerializeField] private GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
-    [SerializeField] private FightManager fightManager;
+    [SerializeField] private SpawnManager spawnManager;
     [SerializeField] private DialogueUI dialogueUI;
     [SerializeField] private Animator fullscreenPanel, fullscreenPanel2;
     [SerializeField] private Image[] hpBarImages;
+    [SerializeField] private Image[] dashBarImages;
     [SerializeField] private SpriteRenderer playerFace, enemyFace;
     [SerializeField] private TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] private TextAnimator dialogueTextAnimator;
     [SerializeField] private Animator fightTransition;
     [SerializeField] private Material flashMaterial;
     [SerializeField] private LayerMask fightPlayerLayers;
-    [SerializeField] private HealthBar playerHealthBar, enemyHealthBar, tiredBar;
+    [SerializeField] private HealthBar playerHealthBar, enemyHealthBar, dashBar;
     [SerializeField] private Transform particleParentObject;
     [SerializeField] private Transform damageParticlePlayerPos, damageParticleEnemyPos;
     public SpriteRenderer fightForeground;
@@ -44,15 +45,24 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextAnimator fightEndTextAnimator;
     [SerializeField] private TMPro.TextMeshPro fightEndText;
     [SerializeField] private GameObject blackscreen;
-    public float floatik;
     private string fightEndTextString;
     public bool fightEndIsTyping { private get; set; }
     private bool isInFightEnd;
     [SerializeField] private TMPro.TMP_FontAsset hp, hpBlue, hpGreen, hpOrange, hpPurple, hpRed, hpWhite, hpYellow;
     [SerializeField] private GameObject fightSceneParent;
+    [SerializeField] private Image dashIcon;
+    [SerializeField] private Sprite dashIcon1, dashIcon2;
+    [SerializeField] private CustomVariableStorage variableStorage;
+    [SerializeField] private bool firstFight;
+    [SerializeField] private Animator tutorialText;
 
     private void Awake()
     {
+        Global.variableStorage = variableStorage;
+        Global.dashIcon2 = dashIcon2;
+        Global.dashIcon1 = dashIcon1;
+        Global.dashIcon = dashIcon;
+        Global.dashBar = dashBar;
         Global.fightForegroundAnim = fightForeground.GetComponent<Animator>();
         Global.fightSceneParent = fightSceneParent;
         Global.hp = hp;
@@ -86,11 +96,10 @@ public class GameManager : MonoBehaviour
         Global.particleParentObject = particleParentObject;
         Global.gameManager = this;
         Global.enemyHealthBar = enemyHealthBar;
-        Global.tiredBar = tiredBar;
         Global.playerHealthBar = playerHealthBar;
         Global.fightPlayerLayers = fightPlayerLayers;
         Global.flashMaterial = flashMaterial;
-        Global.fightManager = fightManager;
+        Global.spawnManager = spawnManager;
         Global.fullscreenPanel = fullscreenPanel;
         Global.fullscreenPanel2 = fullscreenPanel2;
         TAnimBuilder.InitializeGlobalDatabase();
@@ -105,7 +114,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        fullscreenPanel2.SetTrigger("fadeOutTransition");
+        fullscreenPanel.SetTrigger("gameStart");
 
         fightPlayerController.StopMovement();
 
@@ -152,12 +161,12 @@ public class GameManager : MonoBehaviour
             Global.gameState = GameState.Fight;
             fightTransition.SetTrigger("Transition");
             fightPlayerController.RefreshHPBar();
-            Global.tiredBar.SetHealth(1, 0);
             PlayerPrefs.SetInt("LevelBeforeFight", Global.statsManager.currentLevel().levelID);
             PlayerPrefs.SetInt("XPBeforeFight", Global.statsManager.xp);
             PlayerPrefs.SetInt("GoldBeforeFight", Global.statsManager.gold);
             PlayerPrefs.SetInt("DamageBeforeFight", Global.statsManager.baseDamage());
             PlayerPrefs.SetInt("HPBeforeFight", Global.statsManager.baseHP());
+            Global.fightPlayerController.dashPoints = 100f;
         }
     }
 
@@ -169,13 +178,13 @@ public class GameManager : MonoBehaviour
         fightPlayersHitbox.SetActive(true);
         fightPlayersHolder.SetActive(false);
         fightPlayerController.ResetDirection();
-        fightManager.SpawnEnemy(Global.publicEnemyID);
+        spawnManager.SpawnEnemy(Global.publicEnemyID);
     }
 
     public void ActualFightStart()
     {
         fightPlayerController.StartMovement();
-        Global.fightManager.StartEnemyMovement();
+        Global.spawnManager.StartEnemyMovement();
     }
 
     public void FightEnd()
@@ -238,7 +247,7 @@ public class GameManager : MonoBehaviour
         fightPlayersHitbox.SetActive(false);
         fightPlayersHolder.SetActive(true);
 
-        fightManager.DestroyEnemies();
+        spawnManager.DestroyEnemies();
 
         HPBarsAndFacesOff();
         fightForeground.enabled = false;
@@ -261,7 +270,7 @@ public class GameManager : MonoBehaviour
             fightPlayersHitbox.SetActive(false);
             fightPlayersHolder.SetActive(true);
 
-            fightManager.DestroyEnemies();
+            spawnManager.DestroyEnemies();
 
             HPBarsAndFacesOff();
             fightForeground.enabled = false;
@@ -273,6 +282,7 @@ public class GameManager : MonoBehaviour
     public void HPBarsAndFacesOn()
     {
         foreach(Image image in hpBarImages) image.enabled = true;
+        if(Global.inventory.currentArmor.canDash == true) foreach(Image image in dashBarImages) image.enabled = true;
         playerFace.enabled = true;
         enemyFace.enabled = true;
     }
@@ -280,6 +290,7 @@ public class GameManager : MonoBehaviour
     public void HPBarsAndFacesOff()
     {
         foreach(Image image in hpBarImages) image.enabled = false;
+        foreach(Image image in dashBarImages) image.enabled = false;
         playerFace.enabled = false;
         enemyFace.enabled = false;
     }
@@ -292,8 +303,8 @@ public class GameManager : MonoBehaviour
     {
         textSpeed = float.Parse(textSpeedInput);
         dialogueAnimatorPlayer.waitForNormalChars = (Global.defaultTextSpeed * 1 / textSpeed);
-        dialogueAnimatorPlayer.waitMiddle = (Global.defaultTextSpeed * 1 / textSpeed * 1.5f);
-        dialogueAnimatorPlayer.waitLong = (Global.defaultTextSpeed * 1 / textSpeed * 2f);
+        dialogueAnimatorPlayer.waitMiddle = (Global.defaultTextSpeed * 1 / textSpeed * 3.5f);
+        dialogueAnimatorPlayer.waitLong = (Global.defaultTextSpeed * 1 / textSpeed * 7f);
     }
 
     public void ResetTextSpeed()

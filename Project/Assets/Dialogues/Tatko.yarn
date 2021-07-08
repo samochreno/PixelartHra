@@ -1,0 +1,20 @@
+title: Tatko.Event0
+tags: 
+colorID: 0
+position: 320,-600
+---
+<<setsprite DialogueFace TatkoNormal>>
+Hey son!
+Help me out, could you?
+<<saveandload Tatko Event0>>
+===
+title: Tatko.Event1
+tags: 
+colorID: 0
+position: 320,-360
+---
+<<setsprite DialogueFace TatkoNormal>>
+Please hold this thing for a second.
+<<startpath Player 0>>
+<<saveandload Tatko Event1>>
+===

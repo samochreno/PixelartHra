@@ -56,14 +56,12 @@ public class SaveSystem : MonoBehaviour // Save / Load system
 
         foreach(Transform child in characters.transform) // NPCs
         {
-            NPCSave npcscript = child.GetComponent<NPCSave>();
-            npcscript.Load();
+            child.GetComponent<NPCSave>().Load();
         }
 
         foreach(Transform child in dialogueZones.transform) // Objects
         {
-            NPCSave npcscript = child.GetComponent<NPCSave>();
-            npcscript.Load();
+            child.GetComponent<NPCSave>().Load();
         }
 
         variableStorage.Load();

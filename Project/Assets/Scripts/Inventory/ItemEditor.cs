@@ -33,6 +33,7 @@ public class ItemEditor : Editor
         else if(Item.itemType == ItemType.Armor)
         {
             Item.defense = EditorGUILayout.IntSlider(Item.defense, 0, 100);
+            Item.canDash = EditorGUILayout.Toggle("Can you dash", Item.canDash);
         }
 
         // Boots

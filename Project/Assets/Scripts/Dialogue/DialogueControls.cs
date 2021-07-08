@@ -11,7 +11,12 @@ public class DialogueControls : MonoBehaviour
     private int optionSize;
     private int currentOption;
     private bool isOptionDisplayed;
-    private bool isAxisInUseController, isAxisInUse, isAxisInUseController2;
+
+    private void Awake()
+    {
+        Global.choiceText1 = choiceText1;
+        Global.choiceText2 = choiceText2;
+    }
 
     private void Start()
     {
@@ -48,7 +53,7 @@ public class DialogueControls : MonoBehaviour
 
         if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKey("Cancel") || Input.GetButtonDown("Interact") || Input.GetButton("Cancel"))
         {
-            if(isOptionDisplayed)
+            if(isOptionDisplayed == true)
             {
                 if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact")) SelectCurrentOption();
             }
@@ -109,10 +114,10 @@ public class DialogueControls : MonoBehaviour
 
     public void SetStartingOption()
     {
-        dialogue.text = "";
+        dialogue.SetText("");
         Choice1();
-        choiceText1.SetText("<cspace=" + Global.defaultTextSpacing + ">" + option1.text);
-        choiceText2.SetText("<cspace=" + Global.defaultTextSpacing + ">" + option2.text);
+        choiceText1.SetText($"<cspace={Global.defaultTextSpacing}>{option1.text}");
+        choiceText2.SetText($"<cspace={Global.defaultTextSpacing}>{option2.text}");
         Global.audioManager.Play("switch");
     }
 
@@ -139,8 +144,8 @@ public class DialogueControls : MonoBehaviour
 
     private void ClearChoices()
     {
-        choiceText1.text = "";
-        choiceText2.text = "";
+        choiceText1.SetText("");
+        choiceText2.SetText("");
     }
 
     public static void SkipDialogueTypewriter()

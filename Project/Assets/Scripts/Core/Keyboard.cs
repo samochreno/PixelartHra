@@ -3,9 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class Keyboard : MonoBehaviour
 {
+    private enum KeyboardState
+    {
+        Keyboard,
+        Confirm,
+    }
+
     [System.Serializable]
     public class Letter
     {
@@ -14,19 +21,25 @@ public class Keyboard : MonoBehaviour
         public TMPro.TextMeshPro text;
     }
 
-    [SerializeField] private CustomVariableStorage variableStorage;
     [SerializeField] private TMPro.TextMeshPro visibleText;
     [SerializeField] private string textBeforeName;
-    [SerializeField] private int maxLenght;
-    public string text;
+    [SerializeField] private int maxLength;
+    [SerializeField] private string text;
     [SerializeField] private OnKeyboardRoom onKeyboardRoom;
     private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
     private Letter currentLetter;
     public Letter[] letters;
+    [SerializeField] private GameObject confirmObj, blackscreen;
+    private KeyboardState state;
+    private int choiceInt;
+    [SerializeField] private TextMeshPro choiceText1, choiceText2, confirmText;
+    [SerializeField] private Sprite introImage;
 
     private void Awake()
     {
         ResetText();
+        confirmObj.SetActive(false);
+        blackscreen.SetActive(false);
     }
     
     private void OnEnable()
@@ -81,32 +94,64 @@ public class Keyboard : MonoBehaviour
 
         if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
         {
-            if(currentLetter.letter != "Done" && currentLetter.letter != "Backspace")
+            if(state == KeyboardState.Keyboard)
             {
-                SelectLetter();
+                if(currentLetter.letter != "Done" && currentLetter.letter != "Backspace")
+                {
+                    SelectLetter();
+                }
+                else if(currentLetter.letter == "Done")
+                {
+                    Confirm();
+                }
+                else if(currentLetter.letter == "Backspace")
+                {
+                    Backspace();
+                }
             }
-            else if(currentLetter.letter == "Done")
+            else if(state == KeyboardState.Confirm)
             {
-                Done();
-            }
-            else if(currentLetter.letter == "Backspace")
-            {
-                Backspace();
+                if(choiceInt == 0)
+                {
+                    Global.audioManager.Play("confirm");
+                    confirmObj.SetActive(false);
+                    state = KeyboardState.Keyboard;
+                }
+                else if(choiceInt == 1)
+                {
+                    StartCoroutine(CoDone());
+                }
             }
         }
     }
 
     private void ColorLetters()
     {
-        foreach(Letter s in letters)
+        if(state == KeyboardState.Keyboard)
         {
-            if(currentLetter.letter == s.text.text)
+            foreach(Letter s in letters)
             {
-                s.text.color = Color.yellow;
+                if(currentLetter.letter == s.text.text)
+                {
+                    s.text.color = Color.yellow;
+                }
+                else
+                {
+                    s.text.color = Color.white;
+                }
             }
-            else
+        }
+        else if(state == KeyboardState.Confirm)
+        {
+            if(choiceInt == 0)
             {
-                s.text.color = Color.white;
+                choiceText1.color = Color.yellow;
+                choiceText2.color = Color.white;
+            }
+            else if(choiceInt == 1)
+            {
+                choiceText1.color = Color.white;
+                choiceText2.color = Color.yellow;
             }
         }
     }
@@ -116,13 +161,22 @@ public class Keyboard : MonoBehaviour
         if(Global.gameState != GameState.KeyboardRoom) return;
 
         Global.audioManager.Play("switch");
-        foreach(Letter s in letters)
+
+        if(state == KeyboardState.Keyboard)
         {
-            if(s.letter == currentLetter.letterLeft)
+            foreach(Letter s in letters)
             {
-                currentLetter = s;
-                break;
+                if(s.letter == currentLetter.letterLeft)
+                {
+                    currentLetter = s;
+                    break;
+                }
             }
+        }
+        else if(state == KeyboardState.Confirm)
+        {
+            if(choiceInt == 0) choiceInt = 1;
+            else if(choiceInt == 1) choiceInt = 0;
         }
     }
 
@@ -131,21 +185,32 @@ public class Keyboard : MonoBehaviour
         if(Global.gameState != GameState.KeyboardRoom) return;
 
         Global.audioManager.Play("switch");
-        foreach(Letter s in letters)
+
+        if(state == KeyboardState.Keyboard)
         {
-            if(s.letter == currentLetter.letterRight)
+            foreach(Letter s in letters)
             {
-                currentLetter = s;
-                break;
+                if(s.letter == currentLetter.letterRight)
+                {
+                    currentLetter = s;
+                    break;
+                }
             }
+        }
+        else if(state == KeyboardState.Confirm)
+        {
+            if(choiceInt == 0) choiceInt = 1;
+            else if(choiceInt == 1) choiceInt = 0;
         }
     }
 
     private void Up()
     {
         if(Global.gameState != GameState.KeyboardRoom) return;
+        if(state != KeyboardState.Keyboard) return;
 
         Global.audioManager.Play("switch");
+
         foreach(Letter s in letters)
         {
             if(s.letter == currentLetter.letterUp)
@@ -159,8 +224,10 @@ public class Keyboard : MonoBehaviour
     private void Down()
     {
         if(Global.gameState != GameState.KeyboardRoom) return;
+        if(state != KeyboardState.Keyboard) return;
 
         Global.audioManager.Play("switch");
+
         foreach(Letter s in letters)
         {
             if(s.letter == currentLetter.letterDown)
@@ -180,19 +247,57 @@ public class Keyboard : MonoBehaviour
         }
     }
 
-    private void Done()
+    private void Confirm()
     {
         if(text.Length > 0)
         {
+            state = KeyboardState.Confirm;
             Global.audioManager.Play("confirm");
-            variableStorage.TempSave("playerName_" + text);
-            onKeyboardRoom.Exit();
+            confirmObj.SetActive(true);
+            choiceInt = 0;
+            confirmText.SetText($"<cspace={Global.defaultTextSpacing}>Is <color=yellow>{text}</color> correct?");
         }
+    }
+
+    private IEnumerator CoDone()
+    {
+        Global.gameState = GameState.Cutscene;
+        Global.audioManager.Play("confirm");
+        Global.gameManager.ShakeCamera(1f, 0.2f);
+        yield return new WaitForSeconds(0.2f);
+        Global.gameManager.ShakeCamera(5f, 0.2f);
+        yield return new WaitForSeconds(0.2f);
+        Global.gameManager.ShakeCamera(10f, 0.2f);
+        yield return new WaitForSeconds(0.2f);
+        Global.gameManager.ShakeCamera(20f, 0.2f);
+        yield return new WaitForSeconds(0.2f);
+        Global.gameManager.ShakeCamera(10f, 0.2f);
+        yield return new WaitForSeconds(0.2f);
+        Global.gameManager.ShakeCamera(5f, 0.2f);
+        yield return new WaitForSeconds(0.2f);
+        Global.audioManager.Play("hit");
+        blackscreen.SetActive(true);
+        yield return new WaitForSeconds(2.5f);
+        Global.audioManager.Play("hit");
+        blackscreen.GetComponent<SpriteRenderer>().sprite = introImage;
+        yield return new WaitForSeconds(2.5f);
+        Done();
+        Global.audioManager.Play("hit");
+        yield return new WaitForSeconds(0.05f);
+        blackscreen.SetActive(false);
+        Global.gameState = GameState.Overworld;
+    }
+
+    private void Done()
+    {
+        confirmObj.SetActive(false);
+        Global.variableStorage.TempSave("playerName_" + text);
+        onKeyboardRoom.Exit();
     }
 
     private void SelectLetter()
     {
-        if(text.Length < maxLenght)
+        if(text.Length < maxLength)
         {
             text = text + currentLetter.letter;
             Global.audioManager.Play("confirm");
@@ -208,5 +313,6 @@ public class Keyboard : MonoBehaviour
     {
         text = "";
         currentLetter = letters[0];
+        state = KeyboardState.Keyboard;
     }
 }

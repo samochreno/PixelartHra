@@ -32,6 +32,7 @@ public class Item : ScriptableObject
 
     // Armor
         public int defense;
+        public bool canDash;
 
     // Boots
         public float bonusRunSpeed;

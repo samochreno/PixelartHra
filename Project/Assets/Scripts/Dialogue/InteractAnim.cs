@@ -19,7 +19,5 @@ public class InteractAnim : MonoBehaviour
         interactAnim.SetFloat("Horizontal", playerHorizontal);
         playerVertical = playerAnim.GetFloat("Vertical");
         interactAnim.SetFloat("Vertical", playerVertical);
-        playerSpeed = playerAnim.GetFloat("AnimSpeed");
-        interactAnim.SetFloat("AnimSpeed", playerSpeed);
     }
 }

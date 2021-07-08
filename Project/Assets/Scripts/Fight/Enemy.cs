@@ -324,19 +324,4 @@ public class Enemy : MonoBehaviour
 				return;
 		}
 	}
-
-	public void PlayerBlock()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._PlayerBlock();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._PlayerBlock();
-				break;
-			default:
-				return;
-		}
-	}
 }

@@ -361,6 +361,7 @@ GameObject:
   - component: {fileID: 2480075341083670940}
   - component: {fileID: 1347468001704911916}
   - component: {fileID: 4668221511199278331}
+  - component: {fileID: 3741875495591614563}
   m_Layer: 0
   m_Name: EnemyPrefab
   m_TagString: Untagged
@@ -415,7 +416,6 @@ MonoBehaviour:
   damage: 20
   xpDrop: 10
   goldDrop: 2
-  tiredPoints: 3.1
   spawnX: 2
   spawnY: -71.666664
   hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
@@ -437,8 +437,6 @@ MonoBehaviour:
   faceNormal: {fileID: 21300000, guid: 48eda21f5aa862c4abd067bce05d6d0d, type: 3}
   faceDamaged: {fileID: 21300000, guid: d94e405adc7f5574ab8234c6b4c2e491, type: 3}
   faceDead: {fileID: 21300000, guid: dad93b3e8f51a274ebdc0b0a84820d52, type: 3}
-  faceAsleepDamaged: {fileID: 21300000, guid: 294c7deefba7fa9428562270f35449ed, type: 3}
-  faceAsleepNormal: {fileID: 21300000, guid: 4eb4be0a0941fc149a9de9ef4b527e4d, type: 3}
   fightScene: {fileID: 3542941943028347430, guid: 957af8da3c37f5144a5abd109f974207,
     type: 3}
 --- !u!212 &4445399627581730044
@@ -556,5 +554,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcdcb71c38603864eab18e729d5386bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3741875495591614563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6683179789092334337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8e3d83c0a8822479eab2a3e78f3efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

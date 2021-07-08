@@ -100,6 +100,20 @@ public class DebugSwitch : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.Alpha1)) Global.gameManager.FightStart();
         if(Input.GetKeyDown(KeyCode.Alpha2)) Global.gameManager.InstantFightEnd();
+
+        if(Input.GetKeyDown(KeyCode.CapsLock))
+        {
+            Global.fastGame = !Global.fastGame;
+
+            if(Global.fastGame == true)
+            {
+                Time.timeScale = 3;
+            }
+            else
+            {
+                Time.timeScale = 1;
+            }
+        }
     }
 
     private void OnGUI()

@@ -12,6 +12,7 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
 		public string name;
 		public string defaultValue;
         public string currentValue;
+        public bool neverReset;
 	}
 
     private Dictionary<string, Yarn.Value> variables = new Dictionary<string, Yarn.Value>();
@@ -69,6 +70,22 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
         }
     }
 
+    [YarnCommand("hardsave")]
+    public void HardSave(string nameValueString)
+    {
+        string[] nameValueStrings = nameValueString.Split(char.Parse("_"));
+        SetValue("$" + nameValueStrings[0], nameValueStrings[1]);
+        foreach(DefaultVariable variable in defaultVariables)
+        {
+            if(variable.name == nameValueStrings[0])
+            {
+                variable.currentValue = nameValueStrings[1];
+                PlayerPrefs.SetString(variable.name, nameValueStrings[1]);
+                break;
+            }
+        }
+    }
+
     public void Save()
     {
         foreach(DefaultVariable variable in defaultVariables)
@@ -94,9 +111,19 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
 
     public void Reset()
     {
-        foreach(DefaultVariable variable in defaultVariables)
+        if(PlayerPrefs.GetInt("FirstSession") == 1)
         {
-            PlayerPrefs.SetString(variable.name, variable.defaultValue);
+            foreach(DefaultVariable variable in defaultVariables)
+            {
+                PlayerPrefs.SetString(variable.name, variable.defaultValue);
+            }
+        }
+        else if(PlayerPrefs.GetInt("FirstSession") == 0)
+        {
+            foreach(DefaultVariable variable in defaultVariables)
+            {
+                if(variable.neverReset == false) PlayerPrefs.SetString(variable.name, variable.defaultValue);
+            }
         }
     }
     #endregion

@@ -40,6 +40,8 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
+        PlayerPrefs.SetInt("FirstSession", 0);
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         PlayerPrefs.SetInt("Reset", 0);
@@ -307,6 +309,7 @@ public class MenuManager : MonoBehaviour
 
     private void NewGame()
     {
+        if(PlayerPrefs.GetInt("NewGame") == 0) PlayerPrefs.SetInt("FirstSession", 1);
         Global.audioManager.Play("confirm");
         screenFade.SetTrigger("Blackscreen");
         PlayerPrefs.SetInt("Reset", 1);

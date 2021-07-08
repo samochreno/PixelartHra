@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using Yarn.Unity;
 
+[RequireComponent(typeof(PixelSnapper))]
 public class PathController : MonoBehaviour
 {
     [SerializeField] private NPCPath[] paths;

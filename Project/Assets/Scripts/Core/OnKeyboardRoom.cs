@@ -7,7 +7,6 @@ public class OnKeyboardRoom : MonoBehaviour
 {
     [SerializeField] private Keyboard keyboard;
     [SerializeField] private GameObject player;
-    [SerializeField] private Vector2 keyboardRoomPosition;
     
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -30,7 +29,7 @@ public class OnKeyboardRoom : MonoBehaviour
         keyboard.enabled = true;
         player.GetComponent<SpriteRenderer>().enabled = false;
         Global.gameState = GameState.KeyboardRoom;
-        player.transform.position = keyboardRoomPosition;
+        player.transform.position = Global.playerController.keyboardRoomPosition;
         keyboard.ResetText();
     }
 
@@ -38,7 +37,6 @@ public class OnKeyboardRoom : MonoBehaviour
     {
         keyboard.enabled = false;
         player.GetComponent<SpriteRenderer>().enabled = true;
-        Global.gameState = GameState.Overworld;
         player.transform.position = player.GetComponent<PlayerController>().startingPosition;
     }
 }
