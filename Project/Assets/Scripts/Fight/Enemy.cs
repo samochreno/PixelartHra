@@ -8,65 +8,52 @@ public enum EnemyType
 	EnemyPrefab2
 }
 
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(SimpleFlash))]
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(PixelSnapper))]
+[RequireComponent(typeof(AnimationSound))]
 public class Enemy : MonoBehaviour
 {
 	[SerializeField] private EnemyType enemyType;
+	private EnemyPrefab enemyPrefab;
+	private EnemyPrefab2 enemyPrefab2;
 
-	public bool grounded
-	{
-		get
-		{
-			switch(enemyType)
-			{
-				case EnemyType.EnemyPrefab:
-					return GetComponent<EnemyPrefab>().grounded;
-				case EnemyType.EnemyPrefab2:
-					return GetComponent<EnemyPrefab2>().grounded;
-				default:
-					return false;
-			}
-		}
-		set
-		{
-			switch(enemyType)
-			{
-				case EnemyType.EnemyPrefab:
-					if(value == true) GetComponent<EnemyPrefab>().grounded = true;
-					else if(value == false) GetComponent<EnemyPrefab>().grounded = false;
-					break;
-				case EnemyType.EnemyPrefab2:
-					if(value == true) GetComponent<EnemyPrefab2>().grounded = true;
-					else if(value == false) GetComponent<EnemyPrefab2>().grounded = false;
-					break;
-				default:
-					return;
-			}
-		}
-	}
+	public string enemyName;
+	public float spawnX, spawnY;
+    public int maxHP;
+	public int damage;
+	public int xpDrop;
+	public int goldDrop;
+	public float runSpeed = 11;
+	public float jumpVelocity = 11;
+	public GameObject hitParticle;
+	public float attackPointRange = 0.30f;
+    public float range = 1.1f;
+    public float camShakeIntensity = 1f;
+	public float camShakeDuration = 0.05f;
+	public float hitFlashDuration = 0.08f;
+	[SerializeField] private GameObject fightScene;
 
-	public float spawnX()
+	[HideInInspector] public bool grounded;
+	[HideInInspector] public int currentHP;
+
+	private void Awake()
 	{
+		currentHP = maxHP;
+		Instantiate(fightScene, Global.fightSceneParent.transform);
+
 		switch(enemyType)
 		{
 			case EnemyType.EnemyPrefab:
-				return GetComponent<EnemyPrefab>().spawnX;
+				enemyPrefab = GetComponent<EnemyPrefab>();
+				break;
 			case EnemyType.EnemyPrefab2:
-				return GetComponent<EnemyPrefab2>().spawnX;
+				enemyPrefab2 = GetComponent<EnemyPrefab2>();
+				break;
 			default:
-				return 0;
-		}
-	}
-
-	public float spawnY()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				return GetComponent<EnemyPrefab>().spawnY;
-			case EnemyType.EnemyPrefab2:
-				return GetComponent<EnemyPrefab2>().spawnY;
-			default:
-				return 0;
+				break;
 		}
 	}
 
@@ -75,250 +62,25 @@ public class Enemy : MonoBehaviour
 		switch(enemyType)
 		{
 			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
+				enemyPrefab._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
 				break;
 			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
+				enemyPrefab2._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
 				break;
 			default:
 				return;
 		}
     }
 
-	public void ResetDirection()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._ResetDirection();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._ResetDirection();
-				break;
-			default:
-				return;
-		}
-	}
-
-    public void StartMovement()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._StartMovement();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._StartMovement();
-				break;
-			default:
-				return;
-		}	
-	}
-
-    public void StopMovement()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._StopMovement();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._StopMovement();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void Jump()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._Jump();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._Jump();
-				break;
-			default:
-				return;
-		}
-	}
-
 	public void Landed()
 	{
 		switch(enemyType)
 		{
 			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._Landed();
+				enemyPrefab._Landed();
 				break;
 			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._Landed();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void BlockOn()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._BlockOn();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._BlockOn();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void BlockOff()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._BlockOff();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._BlockOff();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void LPunch()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._LPunch();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._LPunch();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void RPunch()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._RPunch();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._RPunch();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void LKick()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._LKick();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._LKick();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void RKick()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._RKick();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._RKick();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void JumpLPunch()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._JumpLPunch();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._JumpLPunch();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void JumpRPunch()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._JumpRPunch();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._JumpRPunch();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void JumpLKick()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._JumpLKick();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._JumpLKick();
-				break;
-			default:
-				return;
-		}
-	}
-	
-	private void JumpRKick()
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._JumpRKick();
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._JumpRKick();
-				break;
-			default:
-				return;
-		}
-	}
-
-	private void CoAttack(string attackPoint)
-	{
-		switch(enemyType)
-		{
-			case EnemyType.EnemyPrefab:
-				GetComponent<EnemyPrefab>()._CoAttack(attackPoint);
-				break;
-			case EnemyType.EnemyPrefab2:
-				GetComponent<EnemyPrefab2>()._CoAttack(attackPoint);
+				enemyPrefab2._Landed();
 				break;
 			default:
 				return;

@@ -10,7 +10,8 @@ using UnityEngine.UI;
 public enum GameState
 {
     Overworld,
-    Fight,
+    FightPaused,
+    Fighting,
     RoomTransition,
     Cutscene,
     Dialogue,
@@ -56,7 +57,7 @@ public class Global : MonoBehaviour
     public static TextAnimatorPlayer dialogueAnimatorPlayer;
     public static DialogueUI dialogueUI;
     public static GameObject dialogueContainer;
-    public static TMPro.TextMeshPro dialogueText;
+    public static TextMeshPro dialogueText;
     public static bool dialogueIsTyping;
     public static GameObject doubleJumpParticle;
     public static Transform fightCameraFollow;
@@ -82,7 +83,10 @@ public class Global : MonoBehaviour
     public static Image dashIcon;
     public static Sprite dashIcon1;
     public static Sprite dashIcon2;
-    public static TMPro.TMP_Text choiceText1;
-    public static TMPro.TMP_Text choiceText2;
+    public static TMP_Text choiceText1;
+    public static TMP_Text choiceText2;
     public static CustomVariableStorage variableStorage;
+    public static TextMeshPro enemyFightName;
+    public static GameObject defaultHitParticle;
+    public static float defaultPlayerSpeed = 4.75f;
 }

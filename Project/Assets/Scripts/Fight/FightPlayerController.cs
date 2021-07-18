@@ -61,6 +61,7 @@ public class FightPlayerController : MonoBehaviour
 		flashEffect = GetComponent<SimpleFlash>();
 		pixelSnapper = GetComponent<PixelSnapper>();
 		anim = GetComponent<Animator>();
+		StartMovement();
 	}
 
 	private void Start()
@@ -98,6 +99,7 @@ public class FightPlayerController : MonoBehaviour
 	#region Movement
 	private void RefreshInput()
 	{
+		if(Global.gameState != GameState.Fighting) return;
 		if(isMovement == false) return;
 		if(dashing == true) return;
 

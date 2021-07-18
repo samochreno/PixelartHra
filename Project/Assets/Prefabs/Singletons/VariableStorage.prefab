@@ -52,3 +52,7 @@ MonoBehaviour:
     defaultValue: false
     currentValue: 
     neverReset: 0
+  - name: FirstFight
+    defaultValue: true
+    currentValue: 
+    neverReset: 0

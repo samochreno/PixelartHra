@@ -17,8 +17,8 @@ public class Item : ScriptableObject
     public ItemType itemType;
 
     public int itemID;
-    public string itemName;
-    public string description;
+    public string itemName = "Item name";
+    public string description = "Item description";
 
     // Empty
 

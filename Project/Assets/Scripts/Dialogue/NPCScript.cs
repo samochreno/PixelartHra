@@ -7,6 +7,7 @@ using Yarn.Unity;
 [RequireComponent(typeof(AutoSpriteSorter))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(NPCSave))]
+[RequireComponent(typeof(PixelSnapper))]
 public class NPCScript : MonoBehaviour
 {
     private bool playerInRange;

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
+using UnityEngine.Events;
 
 public enum RoomType
 {
@@ -13,7 +14,9 @@ public enum RoomType
 
 public class Room : MonoBehaviour
 {
-    public RoomType roomType;
+    [SerializeField] private RoomType roomType;
+    [SerializeField] private UnityEvent onRoomEnter;
+    [SerializeField] private UnityEvent onRoomExit;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -33,6 +36,8 @@ public class Room : MonoBehaviour
                 GetComponent<Parallax>().enabled = true;
                 GetComponent<Parallax>().Enable();
             }
+
+            if(onRoomEnter != null) onRoomEnter.Invoke();
 
             Global.currentRoom = this;
         }
@@ -55,6 +60,8 @@ public class Room : MonoBehaviour
                 GetComponent<Parallax>().Disable();
                 GetComponent<Parallax>().enabled = false;
             }
+
+            if(onRoomExit != null) onRoomExit.Invoke();
         }
     }
 }

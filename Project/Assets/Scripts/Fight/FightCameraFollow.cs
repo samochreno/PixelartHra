@@ -18,7 +18,7 @@ public class FightCameraFollow : MonoBehaviour
 
     private void Snap()
     {
-        if(Global.gameState == GameState.Fight)
+        if(Global.gameState == GameState.Fighting || Global.gameState == GameState.FightPaused)
         {
             try
             {

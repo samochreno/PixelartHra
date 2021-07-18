@@ -11,6 +11,7 @@ public class EnemyGroundCheck : MonoBehaviour
 
     private void Awake()
     {
+        enemy = transform.parent.GetComponent<Enemy>();
         groundCheck = GetComponent<BoxCollider2D>();
 
 		if(bodyHitbox.offset.y > 0)

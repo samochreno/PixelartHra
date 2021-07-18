@@ -22,8 +22,9 @@ MonoBehaviour:
     type: 3}
   shakeIntensity: 1
   shakeTime: 0.05
-  hitFlashDuration: 0.075
+  hitFlashDuration: 0.08
   defense: 0
+  canDash: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
   hpHeal: 0

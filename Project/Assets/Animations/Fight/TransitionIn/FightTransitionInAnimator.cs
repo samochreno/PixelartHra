@@ -17,7 +17,6 @@ public class FightTransitionInAnimator : MonoBehaviour
         fullscreenPanel2.SetTrigger("fadeOutTransition");
         Global.gameManager.FightCo1();
         Global.gameManager.fightForeground.enabled = true;
-        Global.currentEnemy.GetComponent<Enemy>().ResetDirection();
 
         yield return new WaitForSeconds(1f);
 

@@ -7,9 +7,9 @@ public class PlayerController : MonoBehaviour
 {
     #region Variables
     private Rigidbody2D body;
-    [HideInInspector] public Animator animator;
+    public Animator animator;
     private float playerX, playerY, playerHorizontal, playerVertical;
-    public float speed = 4.75f;
+    public float speed;
     [HideInInspector] public Vector2 movementDirection, movement;
 
     private bool isMovement()
@@ -32,18 +32,17 @@ public class PlayerController : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         pixelSnapper = GetComponent<PixelSnapper>();
+        speed = Global.defaultPlayerSpeed;
     }
     #endregion
 
     #region Movement 
     private void Update()
     {
-        if(Global.gameState != GameState.Cutscene)
-        {
-            if(body.velocity.magnitude > 0.1) animator.SetBool("isMoving", true);
-            else animator.SetBool("isMoving", false);
-            pixelSnapper.PixelSnap();
-        }
+        if(Global.gameState == GameState.Cutscene) return;
+
+        if(body.velocity.magnitude > 0) animator.SetBool("isMoving", true);
+        else if(body.velocity.magnitude == 0) animator.SetBool("isMoving", false);
 
         if(isMovement() == true)
         {
@@ -56,19 +55,20 @@ public class PlayerController : MonoBehaviour
             body.velocity = new Vector2(0,0);
             interactObject.SetActive(false);
         }
+
+        pixelSnapper.PixelSnap();
     }
 
     private void FixedUpdate()
     {
+        if(Global.gameState == GameState.Cutscene) return;
+
         if(isMovement() == true)
         {
             Movement1();
         }
-
-        if(Global.gameState != GameState.Cutscene)
-        {
-            pixelSnapper.PixelSnap();
-        }
+        
+        pixelSnapper.PixelSnap();
     }
 
     private void Movement1()

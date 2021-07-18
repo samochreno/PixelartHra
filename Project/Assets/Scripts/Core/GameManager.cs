@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using Febucci.UI;
 using Febucci.UI.Core;
 using Cinemachine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -35,7 +36,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject damageParticle;
     private float shakeTimer;
     [SerializeField] private Inventory inventory;
-    [SerializeField] private TMPro.TextMeshPro dialogueText;
+    [SerializeField] private TextMeshPro dialogueText;
     [SerializeField] private GameObject dialogueContainer;
     [SerializeField] private GameObject doubleJumpParticle;
     [SerializeField] private Transform fightCameraFollow;
@@ -43,21 +44,24 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TiredBarAnimation tiredBarAnimation;
     [SerializeField] private TextAnimatorPlayer fightEndTextAnimatorPlayer;
     [SerializeField] private TextAnimator fightEndTextAnimator;
-    [SerializeField] private TMPro.TextMeshPro fightEndText;
+    [SerializeField] private TextMeshPro fightEndText;
     [SerializeField] private GameObject blackscreen;
     private string fightEndTextString;
     public bool fightEndIsTyping { private get; set; }
     private bool isInFightEnd;
-    [SerializeField] private TMPro.TMP_FontAsset hp, hpBlue, hpGreen, hpOrange, hpPurple, hpRed, hpWhite, hpYellow;
+    [SerializeField] private TMP_FontAsset hp, hpBlue, hpGreen, hpOrange, hpPurple, hpRed, hpWhite, hpYellow;
     [SerializeField] private GameObject fightSceneParent;
     [SerializeField] private Image dashIcon;
     [SerializeField] private Sprite dashIcon1, dashIcon2;
     [SerializeField] private CustomVariableStorage variableStorage;
-    [SerializeField] private bool firstFight;
     [SerializeField] private Animator tutorialText;
+    [SerializeField] private TextMeshPro playerFightName, enemyFightName;
+    [SerializeField] private GameObject defaultHitParticle;
 
     private void Awake()
     {
+        Global.defaultHitParticle = defaultHitParticle;
+        Global.enemyFightName = enemyFightName;
         Global.variableStorage = variableStorage;
         Global.dashIcon2 = dashIcon2;
         Global.dashIcon1 = dashIcon1;
@@ -116,8 +120,6 @@ public class GameManager : MonoBehaviour
     {
         fullscreenPanel.SetTrigger("gameStart");
 
-        fightPlayerController.StopMovement();
-
         if(PlayerPrefs.GetInt("Reset") == 0)
         {
             saveScript.Load();
@@ -158,7 +160,7 @@ public class GameManager : MonoBehaviour
     {
         if(Global.gameState == GameState.Overworld)
         {
-            Global.gameState = GameState.Fight;
+            Global.gameState = GameState.FightPaused;
             fightTransition.SetTrigger("Transition");
             fightPlayerController.RefreshHPBar();
             PlayerPrefs.SetInt("LevelBeforeFight", Global.statsManager.currentLevel().levelID);
@@ -167,6 +169,17 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("DamageBeforeFight", Global.statsManager.baseDamage());
             PlayerPrefs.SetInt("HPBeforeFight", Global.statsManager.baseHP());
             Global.fightPlayerController.dashPoints = 100f;
+            playerFightName.SetText(Global.variableStorage.GetStringValue("playerName"));
+
+            if(Global.variableStorage.GetStringValue("FirstFight") == "true")
+            {
+                print("true");
+                Global.variableStorage.TempSave("FirstFight_false");
+            }
+            else if(Global.variableStorage.GetStringValue("FirstFight") == "false")
+            {
+                print("false");
+            }
         }
     }
 
@@ -183,13 +196,12 @@ public class GameManager : MonoBehaviour
 
     public void ActualFightStart()
     {
-        fightPlayerController.StartMovement();
-        Global.spawnManager.StartEnemyMovement();
+        Global.gameState = GameState.Fighting;
     }
 
     public void FightEnd()
     {
-        if(Global.gameState == GameState.Fight)
+        if(Global.gameState == GameState.Fighting)
         {
             StartCoroutine(CoPreFightEnd());
         }
@@ -205,7 +217,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator CoFightEnd()
     {
         yield return new WaitForSeconds(0.75f);
-        fightPlayerController.StopMovement(); // Stop fightplayer's movement
+
+        Global.gameState = GameState.FightPaused;
 
         fightEndIsTyping = true;
         isInFightEnd = true;
@@ -241,8 +254,6 @@ public class GameManager : MonoBehaviour
 
         Global.gameState = GameState.Overworld;
 
-        fightPlayerController.StopMovement();
-
         playersHitbox.SetActive(true);
         fightPlayersHitbox.SetActive(false);
         fightPlayersHolder.SetActive(true);
@@ -260,11 +271,9 @@ public class GameManager : MonoBehaviour
 
     public void InstantFightEnd()
     {
-        if(Global.gameState == GameState.Fight)
+        if(Global.gameState == GameState.Fighting)
         {
             Global.gameState = GameState.Overworld;
-
-            fightPlayerController.StopMovement();
 
             playersHitbox.SetActive(true);
             fightPlayersHitbox.SetActive(false);

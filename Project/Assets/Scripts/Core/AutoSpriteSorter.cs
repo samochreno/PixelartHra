@@ -19,12 +19,12 @@ public class AutoSpriteSorter : MonoBehaviour
     
     private void Update()
     {
-        if (movingObject) SortBasedOnY();
+        if(movingObject == true) SortBasedOnY();
     }
 
     private void SortBasedOnY()
     {
-        var bottom = spriteRenderer.bounds.min.y;
+        float bottom = spriteRenderer.bounds.min.y;
         spriteRenderer.sortingOrder = (int)(bottom * -100);
     }
 }

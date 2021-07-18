@@ -3,8 +3,20 @@ using System.Collections;
 using System.Collections.Generic;
 using Yarn.Unity;
 
-public class CustomVariableStorage : VariableStorageBehaviour // Event manager -> if(defaultVariables[int].currentValue == ...)
+public class CustomVariableStorage : VariableStorageBehaviour
 {
+
+    /*
+
+        Get value => if(Global.variableStorage.GetStringValue("variableName") == "string")
+        Normal set value saved only after a savepoint => Global.variableStorage.TempSave("FirstFight_false");
+        Value automatically saved without a savepoint only a reset undoes it => Global.variableStorage.HardSave("FirstFight_false"); 
+        
+        If a variable is marked 'neverReset' it will never reset value.
+        If a variable is NOT marked 'neverReset' it will be set to its 'defaultValue' after a save reset.
+
+    */
+
     #region Variable storage
 	[System.Serializable]
 	public class DefaultVariable
@@ -56,9 +68,9 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
 
     #region Saving
     [YarnCommand("tempsave")]
-    public void TempSave(string nameValueString)
+    public void TempSave(string name_value)
     {
-        string[] nameValueStrings = nameValueString.Split(char.Parse("_"));
+        string[] nameValueStrings = name_value.Split(char.Parse("_"));
         SetValue("$" + nameValueStrings[0], nameValueStrings[1]);
         foreach(DefaultVariable variable in defaultVariables)
         {
@@ -71,9 +83,9 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
     }
 
     [YarnCommand("hardsave")]
-    public void HardSave(string nameValueString)
+    public void HardSave(string name_value)
     {
-        string[] nameValueStrings = nameValueString.Split(char.Parse("_"));
+        string[] nameValueStrings = name_value.Split(char.Parse("_"));
         SetValue("$" + nameValueStrings[0], nameValueStrings[1]);
         foreach(DefaultVariable variable in defaultVariables)
         {
@@ -84,6 +96,21 @@ public class CustomVariableStorage : VariableStorageBehaviour // Event manager -
                 break;
             }
         }
+    }
+
+    public string GetStringValue(string variableName)
+    {
+        string returnString = null;
+
+        foreach(DefaultVariable variable in defaultVariables)
+        {
+            if(variable.name == variableName)
+            {
+                returnString = variable.currentValue;
+            }
+        }
+
+        return returnString;
     }
 
     public void Save()

@@ -10,9 +10,10 @@ public class SpawnManager : MonoBehaviour
     public void SpawnEnemy(int enemyID)
     {
         GameObject enemyInstance = Instantiate(enemyList[enemyID]) as GameObject;
-        enemyInstance.transform.position = new Vector2(enemyInstance.GetComponent<Enemy>().spawnX(), enemyInstance.GetComponent<Enemy>().spawnY());
+        enemyInstance.transform.position = new Vector2(enemyInstance.GetComponent<Enemy>().spawnX, enemyInstance.GetComponent<Enemy>().spawnY);
         enemyInstance.transform.parent = parentEnemyObj.transform;
         Global.currentEnemy = enemyInstance;
+        Global.enemyFightName.SetText(enemyList[enemyID].GetComponent<Enemy>().enemyName);
     }
 
     public void DestroyEnemies()
@@ -20,14 +21,6 @@ public class SpawnManager : MonoBehaviour
         foreach(Transform enemy in parentEnemyObj.transform)
         {
             Destroy(enemy.gameObject);
-        }
-    }
-
-    public void StartEnemyMovement()
-    {
-        foreach(Transform enemy in parentEnemyObj.transform)
-        {
-            if(enemy.GetComponent<Enemy>() != null) enemy.GetComponent<Enemy>().StartMovement();
         }
     }
 }

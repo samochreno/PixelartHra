@@ -7,6 +7,13 @@ using Yarn.Unity;
 
 public class DialogueFace : MonoBehaviour
 {
+    private SpriteRenderer spriteRenderer;
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
     [SerializeField] private TextSize textSize;
     [SerializeField] private Sprite dialogueOptionsSprite;
     [System.Serializable]
@@ -45,7 +52,7 @@ public class DialogueFace : MonoBehaviour
             return;
         }
 
-        GetComponent<SpriteRenderer>().sprite = s;
+        spriteRenderer.sprite = s;
     }
 
     public void InvisibleDialogueFace()

@@ -8,7 +8,7 @@ public class InteractAnim : MonoBehaviour
     private Animator interactAnim;
     private float playerHorizontal, playerVertical, playerSpeed;
 
-    private void Start()
+    private void Awake()
     {
         interactAnim = gameObject.GetComponent<Animator>();
     }

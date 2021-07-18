@@ -15,7 +15,7 @@ ScriptedImporter:
   - Gorilla-Gorilla.Start-2
   - Gorilla-Gorilla.OKCAU-3
   compilationStatus: 1
-  isSuccesfullyCompiled: 1
+  isSuccesfullyCompiled: 2
   compilationErrorMessage: 
   baseLanguage: {fileID: 7128917941130120860, guid: 41e6cf840aa98d94f9341385ec87a9ad,
     type: 3}

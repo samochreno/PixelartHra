@@ -5,7 +5,6 @@ using UnityEngine;
 public class EnemyPrefab2 : MonoBehaviour
 {
     #region Variables
-    public string enemyName;
     private int currentHP;
     public int maxHP;
 	public int damage;
@@ -91,19 +90,15 @@ public class EnemyPrefab2 : MonoBehaviour
 			{
 				case 0: 
 					hitParticleInstance.transform.Rotate(0, 0, 0);
-					print(0);
 					break;
 				case 1:
 					hitParticleInstance.transform.Rotate(0, 0, 90);
-					print(90);
 					break;
 				case 2:
 					hitParticleInstance.transform.Rotate(0, 0, 180);
-					print(180);
 					break;
 				case 3:
 					hitParticleInstance.transform.Rotate(0, 0, 270);
-					print(270);
 					break;
 			}
 
@@ -112,7 +107,7 @@ public class EnemyPrefab2 : MonoBehaviour
 			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
 			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
 			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
-			"<cspace=" + Global.defaultTextSpacing + "><font=hpyellow><color=yellow>" + inputDamage.ToString();
+			$"<cspace={Global.defaultTextSpacing}><font=hpyellow><color=yellow>{inputDamage.ToString()}";
 			RefreshFace();
 		}
 		else if(blocking == true)

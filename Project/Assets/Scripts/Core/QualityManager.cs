@@ -89,7 +89,7 @@ public class QualityManager : MonoBehaviour
     private void FullscreenNO()
     {
         PlayerPrefs.SetInt("Fullscreen", 0);
-        Screen.SetResolution(resolutions[1].x, resolutions[1].y, false);
+        Screen.SetResolution(resolutions[0].x, resolutions[0].y, false);
         RefreshFPS();
     }
 

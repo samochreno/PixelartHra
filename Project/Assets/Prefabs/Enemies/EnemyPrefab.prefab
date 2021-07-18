@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2480661574109351896}
   - component: {fileID: 2851258030569861675}
   m_Layer: 10
-  m_Name: FullHitbox
+  m_Name: Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -307,7 +307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4770602a8c73e964f89c372ec720cce3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy: {fileID: 3266209072723959790}
+  enemy: {fileID: 0}
   bodyHitbox: {fileID: 2851258030569861675}
 --- !u!1 &3771726546935954181
 GameObject:
@@ -354,7 +354,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3623238356282722078}
-  - component: {fileID: 3266209072723959790}
+  - component: {fileID: -5236768751065048822}
   - component: {fileID: 5902155856080620232}
   - component: {fileID: 4445399627581730044}
   - component: {fileID: 4573288829974854223}
@@ -386,7 +386,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3266209072723959790
+--- !u!114 &-5236768751065048822
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -399,6 +399,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyType: 0
+  enemyName: Zewty
+  spawnX: 2
+  spawnY: -71.5
+  maxHP: 500
+  damage: 20
+  xpDrop: 10
+  goldDrop: 2
+  runSpeed: 11
+  jumpVelocity: 11
+  hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
+    type: 3}
+  attackPointRange: 0.3
+  range: 1.1
+  camShakeIntensity: 1
+  camShakeDuration: 0.05
+  hitFlashDuration: 0.08
+  fightScene: {fileID: 3542941943028347430, guid: 957af8da3c37f5144a5abd109f974207,
+    type: 3}
+  grounded: 0
+  currentHP: 0
 --- !u!114 &5902155856080620232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -411,23 +431,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a646e292419c4c149aa63c86e4f72658, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: Enemy Prefab
-  maxHP: 500
-  damage: 20
-  xpDrop: 10
-  goldDrop: 2
-  spawnX: 2
-  spawnY: -71.666664
-  hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
-    type: 3}
-  runSpeed: 11
-  range: 1.1
-  grounded: 0
-  camShakeIntensity: 1
-  camShakeDuration: 0.05
-  hitFlashDuration: 0.075
-  attackPointRange: 0.3
-  jumpVelocity: 10
   lPunchAttackPoint: {fileID: 2274571995820024870}
   rPunchAttackPoint: {fileID: 4114484557442842806}
   lKickAttackPoint: {fileID: 1918375343426429024}
@@ -437,8 +440,6 @@ MonoBehaviour:
   faceNormal: {fileID: 21300000, guid: 48eda21f5aa862c4abd067bce05d6d0d, type: 3}
   faceDamaged: {fileID: 21300000, guid: d94e405adc7f5574ab8234c6b4c2e491, type: 3}
   faceDead: {fileID: 21300000, guid: dad93b3e8f51a274ebdc0b0a84820d52, type: 3}
-  fightScene: {fileID: 3542941943028347430, guid: 957af8da3c37f5144a5abd109f974207,
-    type: 3}
 --- !u!212 &4445399627581730044
 SpriteRenderer:
   m_ObjectHideFlags: 0

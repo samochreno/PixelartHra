@@ -19,10 +19,7 @@ public class SimpleFlash : MonoBehaviour
 
     public void Flash()
     {
-        if(flashRoutine != null)
-        {
-            StopCoroutine(flashRoutine);
-        }
+        if(flashRoutine != null) StopCoroutine(flashRoutine);
 
         flashRoutine = StartCoroutine(FlashRoutine());
     }

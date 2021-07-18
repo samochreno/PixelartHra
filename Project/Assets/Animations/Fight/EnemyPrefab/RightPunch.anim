@@ -88,7 +88,7 @@ AnimationClip:
     messageOptions: 0
   - time: 0.033333335
     functionName: CoAttack
-    data: rPunch
+    data: punchR
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
