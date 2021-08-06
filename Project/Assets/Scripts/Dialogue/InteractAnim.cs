@@ -1,22 +1,22 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class InteractAnim : MonoBehaviour
 {
-    public Animator playerAnim;
+    private Animator playerAnim;
     private Animator interactAnim;
     private float playerHorizontal, playerVertical, playerSpeed;
 
-    private void Awake()
+    private void Start()
     {
-        interactAnim = gameObject.GetComponent<Animator>();
+        playerAnim = Global.playerController.animator;
+        interactAnim = GetComponent<Animator>();
     }
 
     private void Update()
     {
         playerHorizontal = playerAnim.GetFloat("Horizontal");
         interactAnim.SetFloat("Horizontal", playerHorizontal);
+        
         playerVertical = playerAnim.GetFloat("Vertical");
         interactAnim.SetFloat("Vertical", playerVertical);
     }

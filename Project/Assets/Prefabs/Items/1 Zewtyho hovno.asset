@@ -15,7 +15,8 @@ MonoBehaviour:
   itemType: 2
   itemID: 1
   itemName: ZwtHovn
-  description: Zewtyho hovno. Pridava 20% defensu.
+  description: '"<color=yellow><font=hpyellow>Zewtyho hovno</color></font>". Pridava
+    <color=yellow><font=hpyellow>20% DEFENSE</font></color> a <color=yellow><font=hpyellow>DASH</color></font>.'
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}

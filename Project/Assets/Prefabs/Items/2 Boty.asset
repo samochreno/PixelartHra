@@ -15,7 +15,8 @@ MonoBehaviour:
   itemType: 3
   itemID: 2
   itemName: Boty
-  description: Nejake boty. Pridavaju 10 run speedu a doublejump.
+  description: '"<color=yellow><font=hpyellow>Boty</color></font>". Pridavaju <color=yellow><font=hpyellow>10
+    RUNSPEED</color></font> a <color=yellow><font=hpyellow>DOUBLEJUMP</color></font>.'
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}

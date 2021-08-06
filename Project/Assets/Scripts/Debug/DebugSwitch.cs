@@ -1,24 +1,21 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DebugSwitch : MonoBehaviour
 {
-    [SerializeField] private GameObject debugCanvas;
-    [SerializeField] private DisableTilemaps disableTilemaps;
-    public static EventHandler OnDrawHitboxesToggle;
+    [SerializeField] private GameObject roomParent;
     private string input;
     public static DebugCommand HELP, FIGHT_START, FIGHT_END, DRAWHITBOX, FPSLOCK, SAVE, LOAD, RESET;
     public static DebugCommand<int> GIVE;
     public List<object> commandList;
     private bool showHelp;
     private Vector2 scroll;
-    public static bool doDrawHitboxes;
+    private bool doDrawHitboxes;
+    private bool consoleOn;
 
     private void Start()
     {
-        if(OnDrawHitboxesToggle != null) OnDrawHitboxesToggle(this, EventArgs.Empty);
+        DrawHitbox();
 
         HELP = new DebugCommand("help", "Toggles a list of all commands.", "help", () => 
         {
@@ -43,17 +40,7 @@ public class DebugSwitch : MonoBehaviour
         DRAWHITBOX = new DebugCommand("hitbox", "Toggles drawing debug hitboxes.", "hitbox", () => 
         {
             doDrawHitboxes = !doDrawHitboxes;
-
-            if(doDrawHitboxes == true)
-            {
-                disableTilemaps.TilemapsON();
-            }
-            else
-            {
-                disableTilemaps.TilemapsOFF();
-            }
-
-            if(OnDrawHitboxesToggle != null) OnDrawHitboxesToggle(this, EventArgs.Empty);
+            DrawHitbox();
         });
 
         FPSLOCK = new DebugCommand("fpslock", "Toggles [30fps / Unlimited fps] lock.", "fpslock", () => 
@@ -76,7 +63,6 @@ public class DebugSwitch : MonoBehaviour
             Global.saveSystem.Reset();
         });
 
-
         commandList = new List<object>
         {
             HELP,
@@ -93,37 +79,59 @@ public class DebugSwitch : MonoBehaviour
 
     private void Update()
     {
+        if(Global.DEBUGMODE == false) return;
+
         if(Input.GetKeyDown(KeyCode.LeftShift))
         {
-            Global.debugMode = !Global.debugMode;
+            consoleOn = !consoleOn;
         }
 
-        if(Input.GetKeyDown(KeyCode.Alpha1)) Global.gameManager.FightStart();
-        if(Input.GetKeyDown(KeyCode.Alpha2)) Global.gameManager.InstantFightEnd();
-
-        if(Input.GetKeyDown(KeyCode.CapsLock))
+        if(Input.GetKeyDown(KeyCode.Alpha1))
         {
-            Global.fastGame = !Global.fastGame;
+            if(Global.gameState == GameState.Overworld) Global.gameManager.FightStart();
+            else if(Global.gameState == GameState.Fighting || Global.gameState == GameState.FightPaused) Global.gameManager.InstantFightEnd();
+        }
 
-            if(Global.fastGame == true)
-            {
-                Time.timeScale = 3;
-            }
-            else
-            {
-                Time.timeScale = 1;
-            }
+        if(Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            Time.timeScale = 1f;
+        }
+
+        if(Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            Time.timeScale = 3f;
+        }
+
+        if(Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            Time.timeScale = 0.25f;
+        }
+
+        if(Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            doDrawHitboxes = !doDrawHitboxes;
+            DrawHitbox();
+        }
+
+        if(Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            if(Global.playerHitbox.enabled == true) Global.playerHitbox.enabled = false;
+            else Global.playerHitbox.enabled = true;
+        }
+
+        if(Input.GetKeyDown(KeyCode.Alpha7))
+        {
+            Global.qualityManager.FPSLockToggle();
         }
     }
 
     private void OnGUI()
     {
-        if(Global.debugMode == false)
-        {
-            return;
-        }
+        if(Global.DEBUGMODE == false) return;
 
-        float y = 0f;
+        if(consoleOn == false) return;
+
+        var y = 0f;
 
         if(showHelp == true)
         {
@@ -131,7 +139,7 @@ public class DebugSwitch : MonoBehaviour
             Rect viewport = new Rect(0, 0, Screen.width - 30, 20 * commandList.Count);
             scroll = GUI.BeginScrollView(new Rect(0, y + 5f, Screen.width, 90), scroll, viewport);
 
-            for(int i = 0; i < commandList.Count; i++)
+            for(int i = 0; i < commandList.Count; i += 1)
             {
                 DebugCommandBase command = commandList[i] as DebugCommandBase;
                 string label = $"{command.commandFormat} - {command.commandDescription}";
@@ -155,7 +163,9 @@ public class DebugSwitch : MonoBehaviour
 
     public void OnReturn()
     {
-        if(Global.debugMode == true)
+        if(Global.DEBUGMODE == false) return;
+
+        if(consoleOn == true)
         {
             HandleInput();
             input = "";
@@ -166,7 +176,7 @@ public class DebugSwitch : MonoBehaviour
     {
         string[] properties = input.Split(' ');
 
-        for(int i = 0; i < commandList.Count; i++)
+        for(int i = 0; i < commandList.Count; i += 1)
         {
             DebugCommandBase commandBase = commandList[i] as DebugCommandBase;
 
@@ -179,6 +189,42 @@ public class DebugSwitch : MonoBehaviour
                 else if(commandList[i] as DebugCommand<int> != null)
                 {
                     (commandList[i] as DebugCommand<int>).Invoke(int.Parse(properties[1]));
+                }
+            }
+        }
+    }
+
+    private void DrawHitbox()
+    {
+        if(doDrawHitboxes == true)
+        {
+            foreach(Transform room in roomParent.transform)
+            {
+                foreach(Transform roomHolder in room.transform)
+                {
+                    foreach(Transform child in roomHolder.transform)
+                    {
+                        if(child.gameObject.CompareTag("DebugSprite") || child.gameObject.CompareTag("ItemDescription")) 
+                        {
+                            child.GetComponent<SpriteRenderer>().enabled = true;
+                        }
+                    }
+                }
+            }
+        }
+        else if(doDrawHitboxes == false)
+        {
+            foreach(Transform room in roomParent.transform) 
+            {
+                foreach(Transform roomHolder in room.transform)
+                {
+                    foreach(Transform child in roomHolder.transform)
+                    {
+                        if(child.gameObject.CompareTag("DebugSprite") || child.gameObject.CompareTag("ItemDescription")) 
+                        {
+                            child.GetComponent<SpriteRenderer>().enabled = false;
+                        }
+                    }
                 }
             }
         }

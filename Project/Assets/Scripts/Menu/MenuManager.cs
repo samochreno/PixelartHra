@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Cinemachine;
@@ -46,7 +44,7 @@ public class MenuManager : MonoBehaviour
         Cursor.visible = true;
         PlayerPrefs.SetInt("Reset", 0);
         currentButton = buttons[0];
-        currentChoice = choices[1];
+        currentChoice = choices[0];
 
         if(PlayerPrefs.GetInt("NewGame") == 0)
         {
@@ -56,7 +54,7 @@ public class MenuManager : MonoBehaviour
             currentButton = buttons[1];
             buttons[1].buttonUp = "Reset";
             buttons[1].buttonDown = "Reset";
-            resetText.SetText("\n\n\n\n\n\n\n<cspace=0.25>New Game");
+            resetText.SetText(Global.GetSpacing() + "\n\n\n\n\n\n\nNew Game");
 
             refreshButtons = false;
         }
@@ -333,7 +331,7 @@ public class MenuManager : MonoBehaviour
             menuState = MenuState.ConfirmReset;
             menuCam.enabled = false;
             resetConfirmCam.enabled = true;
-            currentChoice = choices[1];
+            currentChoice = choices[0];
         }
         else if(PlayerPrefs.GetInt("NewGame") != 1)
         {

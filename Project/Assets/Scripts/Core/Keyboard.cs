@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
 
 public class Keyboard : MonoBehaviour
 {
@@ -131,14 +129,8 @@ public class Keyboard : MonoBehaviour
         {
             foreach(Letter s in letters)
             {
-                if(currentLetter.letter == s.text.text)
-                {
-                    s.text.color = Color.yellow;
-                }
-                else
-                {
-                    s.text.color = Color.white;
-                }
+                if(currentLetter.letter == s.text.text) s.text.color = Color.yellow;
+                else s.text.color = Color.white;
             }
         }
         else if(state == KeyboardState.Confirm)
@@ -255,7 +247,7 @@ public class Keyboard : MonoBehaviour
             Global.audioManager.Play("confirm");
             confirmObj.SetActive(true);
             choiceInt = 0;
-            confirmText.SetText($"<cspace={Global.defaultTextSpacing}>Is <color=yellow>{text}</color> correct?");
+            confirmText.SetText(Global.GetSpacing() + "Is <color=yellow>" + text + "</color> correct?");
         }
     }
 
@@ -264,25 +256,34 @@ public class Keyboard : MonoBehaviour
         Global.gameState = GameState.Cutscene;
         Global.audioManager.Play("confirm");
         Global.gameManager.ShakeCamera(1f, 0.2f);
+
         yield return new WaitForSeconds(0.2f);
         Global.gameManager.ShakeCamera(5f, 0.2f);
+
         yield return new WaitForSeconds(0.2f);
         Global.gameManager.ShakeCamera(10f, 0.2f);
+
         yield return new WaitForSeconds(0.2f);
         Global.gameManager.ShakeCamera(20f, 0.2f);
+
         yield return new WaitForSeconds(0.2f);
         Global.gameManager.ShakeCamera(10f, 0.2f);
+
         yield return new WaitForSeconds(0.2f);
         Global.gameManager.ShakeCamera(5f, 0.2f);
+
         yield return new WaitForSeconds(0.2f);
-        Global.audioManager.Play("hit");
+        Global.audioManager.Play("click");
         blackscreen.SetActive(true);
+
         yield return new WaitForSeconds(2.5f);
-        Global.audioManager.Play("hit");
+        Global.audioManager.Play("click");
         blackscreen.GetComponent<SpriteRenderer>().sprite = introImage;
+
         yield return new WaitForSeconds(2.5f);
         Done();
-        Global.audioManager.Play("hit");
+        Global.audioManager.Play("click");
+        
         yield return new WaitForSeconds(0.05f);
         blackscreen.SetActive(false);
         Global.gameState = GameState.Overworld;
@@ -311,7 +312,7 @@ public class Keyboard : MonoBehaviour
 
     public void ResetText()
     {
-        text = "";
+        text = String.Empty;
         currentLetter = letters[0];
         state = KeyboardState.Keyboard;
     }

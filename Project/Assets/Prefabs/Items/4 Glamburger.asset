@@ -15,8 +15,8 @@ MonoBehaviour:
   itemType: 4
   itemID: 4
   itemName: Gburger
-  description: Glamburger. A hamburger made of edible glitter and sequins. Heals
-    45HP.
+  description: '"<color=yellow><font=hpyellow>Glamburger</color></font>". A hamburger
+    made of edible glitter and sequins. Heals <color=yellow><font=hpyellow>45 HP</color></font>.'
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}
@@ -24,6 +24,7 @@ MonoBehaviour:
   shakeTime: 0
   hitFlashDuration: 0
   defense: 0
+  canDash: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
   hpHeal: 45

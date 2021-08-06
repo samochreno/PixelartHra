@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Yarn.Unity;
 using Febucci.UI;
@@ -67,8 +66,7 @@ public class Shop : MonoBehaviour
     private ShopState shopState;
     private int exitInt;
     private int buyInt;
-
-    [SerializeField] private ShopInfo[] shops; // Toto nechat najnizsie kvoli inspectoru
+    [SerializeField] private ShopInfo[] shops;
 
     private void Awake()
     {
@@ -202,18 +200,17 @@ public class Shop : MonoBehaviour
     {
         if(shopState == ShopState.ConfirmClose)
         {
+            Global.audioManager.Play("switch");
+
             if(exitInt == 0) 
             {
                 exitInt = 1;
-                choiceText.SetText($"<cspace={Global.defaultTextSpacing}>Exit           <color=yellow><font=hpyellow>Don't exit");
-                Global.audioManager.Play("switch");
-                
+                choiceText.SetText(Global.GetSpacing() + "Exit           <color=yellow><font=hpyellow>Don't exit"); 
             }
             else if(exitInt == 1)
             {
                 exitInt = 0;
-                choiceText.SetText($"<cspace={Global.defaultTextSpacing}><color=yellow><font=hpyellow>Exit</color></font>           Don't exit");
-                Global.audioManager.Play("switch");
+                choiceText.SetText(Global.GetSpacing() + "<color=yellow><font=hpyellow>Exit</color></font>           Don't exit");
             }
         }
         else if(shopState == ShopState.Buying)
@@ -221,14 +218,12 @@ public class Shop : MonoBehaviour
             if(buyInt == 0) 
             {
                 buyInt = 1;
-                choiceText.SetText($"<cspace={Global.defaultTextSpacing}>Buy           <color=yellow><font=hpyellow>Don't buy");
-                Global.audioManager.Play("switch");
+                choiceText.SetText(Global.GetSpacing() + "Buy           <color=yellow><font=hpyellow>Don't buy");
             }
             else if(buyInt == 1)
             {
                 buyInt = 0;
-                choiceText.SetText($"<cspace={Global.defaultTextSpacing}><color=yellow><font=hpyellow>Buy</color></font>           Don't buy");
-                Global.audioManager.Play("switch");
+                choiceText.SetText(Global.GetSpacing() + "<color=yellow><font=hpyellow>Buy</color></font>           Don't buy");
             }
         }
     }
@@ -248,7 +243,6 @@ public class Shop : MonoBehaviour
                     }
                 }
                 break;
-
             case "ShopSex":
                 foreach(ShopInfo thisShop in shops)
                 {
@@ -259,8 +253,6 @@ public class Shop : MonoBehaviour
                     }
                 }
                 break;
-
-            default: return;
         }
     }
 
@@ -282,22 +274,21 @@ public class Shop : MonoBehaviour
     private IEnumerator CoShop()
     {
         yield return null;
-        
         Global.gameState = GameState.Shop;
     }
 
     public void OpenShopBox()
     {
+        Global.audioManager.Play("confirm");
+
         RefreshStats();
         shopBox.SetActive(true);
         shopState = ShopState.Box;
 
         foreach(ShopUIItem thisItem in currentShop.uiItems)
         {
-            thisItem.text.SetText($"<cspace={Global.defaultTextSpacing}>{thisItem.itemPrice.ToString()}G - {thisItem.item.itemName}");
+            thisItem.text.SetText(Global.GetSpacing() + thisItem.itemPrice.ToString() + "G - " + thisItem.item.itemName);
         }
-
-        Global.audioManager.Play("confirm");
 
         choiceText.SetText("");
         dialogueFace.enabled = true;
@@ -315,7 +306,7 @@ public class Shop : MonoBehaviour
         descriptionText.ClearMesh(true);
         descriptionBox.SetActive(false);
 
-        if(Global.inventory.currentEmptySlots() != 0)
+        if(Global.inventory.GetCurrentEmptySlots() != 0)
         {
             if(Global.statsManager.gold >= currentUIItem.itemPrice)
             {
@@ -328,7 +319,7 @@ public class Shop : MonoBehaviour
                 buyText.SetText("You don't have enough gold.");
             }
         }
-        else if(Global.inventory.currentEmptySlots() == 0)
+        else if(Global.inventory.GetCurrentEmptySlots() == 0)
         {
             buyText.SetText("You don't have enough inventory space.");
         }
@@ -342,12 +333,12 @@ public class Shop : MonoBehaviour
         shopState = ShopState.Buying;
         Global.audioManager.Play("confirm");
         buyInt = 0;
-        choiceText.SetText($"<cspace={Global.defaultTextSpacing}><color=yellow><font=hpyellow>Buy</color></font>           Don't buy");
+        choiceText.SetText(Global.GetSpacing() + "<color=yellow><font=hpyellow>Buy</color></font>           Don't buy");
         dialogueText.ClearMesh(true);
         dialogueFace.enabled = false;
         dialogueText.gameObject.SetActive(false);
         descriptionBox.SetActive(true);
-        descriptionText.SetText($"<cspace={Global.defaultTextSpacing}>{currentUIItem.description}");
+        descriptionText.SetText(Global.GetSpacing() + currentUIItem.description);
     }
 
     private void ConfirmClose()
@@ -356,7 +347,7 @@ public class Shop : MonoBehaviour
         exitInt = 0;
         Global.audioManager.Play("confirm");
         shopState = ShopState.ConfirmClose;
-        choiceText.SetText($"<cspace={Global.defaultTextSpacing}><color=yellow><font=hpyellow>Exit</color></font>           Don't exit");
+        choiceText.SetText(Global.GetSpacing() + "<color=yellow><font=hpyellow>Exit</color></font>           Don't exit");
         dialogueText.ClearMesh(true);
         dialogueFace.enabled = false;
         dialogueText.gameObject.SetActive(false);
@@ -382,8 +373,8 @@ public class Shop : MonoBehaviour
 
     private void RefreshStats()
     {
-        slotsText.SetText($"<cspace={Global.defaultTextSpacing}>{(10 - Global.inventory.currentEmptySlots()).ToString()}/10");
-        goldText.SetText($"<cspace={Global.defaultTextSpacing}>{Global.statsManager.gold.ToString()}G");
+        slotsText.SetText(Global.GetSpacing() + (10 - Global.inventory.GetCurrentEmptySlots()).ToString() + "/10");
+        goldText.SetText(Global.GetSpacing() + Global.statsManager.gold.ToString() + "G");
     }
 
     private void ColorLetters()

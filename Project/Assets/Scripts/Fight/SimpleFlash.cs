@@ -4,7 +4,7 @@ using UnityEngine;
 public class SimpleFlash : MonoBehaviour
 {
     private Material flashMaterial;
-    [HideInInspector] public float duration;
+    private readonly float duration = 0.08f;
     private SpriteRenderer spriteRenderer;
     private Material originalMaterial;
     private Coroutine flashRoutine;
@@ -29,8 +29,13 @@ public class SimpleFlash : MonoBehaviour
         spriteRenderer.material = flashMaterial;
 
         yield return new WaitForSeconds(duration);
+        ResetMaterial();
+    }
 
+    public void ResetMaterial()
+    {
         spriteRenderer.material = originalMaterial;
+        StopCoroutine(flashRoutine);
         flashRoutine = null;
     }
 }

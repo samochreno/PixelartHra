@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
@@ -13,12 +11,12 @@ public class SpawnManager : MonoBehaviour
         enemyInstance.transform.position = new Vector2(enemyInstance.GetComponent<Enemy>().spawnX, enemyInstance.GetComponent<Enemy>().spawnY);
         enemyInstance.transform.parent = parentEnemyObj.transform;
         Global.currentEnemy = enemyInstance;
-        Global.enemyFightName.SetText(enemyList[enemyID].GetComponent<Enemy>().enemyName);
+        Global.enemyFightName.SetText(Global.GetSpacing() + enemyList[enemyID].GetComponent<Enemy>().enemyName);
     }
 
     public void DestroyEnemies()
     {
-        foreach(Transform enemy in parentEnemyObj.transform)
+        foreach(Transform enemy in parentEnemyObj.transform) 
         {
             Destroy(enemy.gameObject);
         }

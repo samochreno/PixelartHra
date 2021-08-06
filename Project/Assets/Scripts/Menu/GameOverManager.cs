@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Febucci.UI;
@@ -15,8 +13,7 @@ public class GameOverManager : MonoBehaviour
     private void Awake()
     {
         textAnimator.textSpacing = Global.defaultTextSpacing;
-        textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>().
-        SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress (" + Global.inputManager.keybindings.Interact.ToString() + ") to continue.");
+        textAnimator.gameObject.GetComponent<TMPro.TextMeshPro>().SetText("<color=yellow><font=hpyellow>Game Over</font></color>\nPress <color=yellow><font=hpyellow>(" + Global.inputManager.keybindings.Interact.ToString() + ")</color></font> to continue.");
     }
 
     private void Update()

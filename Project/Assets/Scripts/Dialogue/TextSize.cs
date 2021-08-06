@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using Yarn.Unity;
 using Febucci.UI;
 
@@ -19,13 +16,14 @@ public class TextSize : MonoBehaviour
     [YarnCommand("size")]
     public void TextResizing(string textSizeString)
     {
-        if(textSizeString == "normal")
+        switch(textSizeString)
         {
-            Normal();
-        }
-        if(textSizeString == "portrait")
-        {
-            Portrait();
+            case "normal":
+                Normal();
+                break;
+            case "portrait":
+                Portrait();
+                break;
         }
     }
 

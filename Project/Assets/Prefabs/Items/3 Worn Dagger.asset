@@ -15,7 +15,8 @@ MonoBehaviour:
   itemType: 1
   itemID: 3
   itemName: WornDg
-  description: Worn Dagger. Perfect for cutting plants and vines. Adds 15 damage.
+  description: '"<color=yellow><font=hpyellow>Worn Dagger</color></font>". Perfect
+    for cutting plants and vines. Adds <color=yellow><font=hpyellow>15 DAMAGE</color></font>.'
   damage: 15
   attackRange: 0.35
   hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
@@ -24,6 +25,7 @@ MonoBehaviour:
   shakeTime: 0.07
   hitFlashDuration: 0.1
   defense: 0
+  canDash: 0
   bonusRunSpeed: 0
   canDoubleJump: 0
   hpHeal: 0

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyGroundCheck : MonoBehaviour
@@ -32,7 +30,7 @@ public class EnemyGroundCheck : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground")
+        if(other.gameObject.CompareTag("Ground"))
         {
             enemy.Landed();
         } 
@@ -40,7 +38,7 @@ public class EnemyGroundCheck : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground")
+        if(other.gameObject.CompareTag("Ground"))
         {
             enemy.grounded = true;
         }
@@ -48,7 +46,7 @@ public class EnemyGroundCheck : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground")
+        if(other.gameObject.CompareTag("Ground"))
         {
             enemy.grounded = false;
         }

@@ -1,27 +1,21 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class FightTransitionInAnimator : MonoBehaviour
 {
-    [SerializeField] Animator fullscreenPanel, fullscreenPanel2;
-    [SerializeField] GameObject postProcessing;
-
     private IEnumerator Transition()
     {
-        postProcessing.SetActive(true);
-        fullscreenPanel.SetTrigger("fadeInTransition");
+        Global.grayscale.SetActive(true);
+        Global.fullscreenPanel.SetTrigger("fadeInTransition");
 
         yield return new WaitForSeconds(0.5f);
-
-        fullscreenPanel2.SetTrigger("fadeOutTransition");
+        Global.fullscreenPanel2.SetTrigger("fadeOutTransition");
         Global.gameManager.FightCo1();
         Global.gameManager.fightForeground.enabled = true;
 
         yield return new WaitForSeconds(1f);
-
         Global.gameManager.ActualFightStart();
         Global.gameManager.HPBarsAndFacesOn();
-        postProcessing.SetActive(false);
+        Global.grayscale.SetActive(false);
     }
 }

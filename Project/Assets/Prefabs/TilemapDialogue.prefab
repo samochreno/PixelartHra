@@ -50,6 +50,7 @@ MonoBehaviour:
   characterName: 
   talkToNode: Savepoint.Start
   scriptToLoad: {fileID: 0}
+  anim: {fileID: 0}
   letterSound: defaulttypewriter
   textSpacing: 0.25
   textSpeed: 1
@@ -237,8 +238,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1480114101
-  m_SortingLayer: 2
+  m_SortingLayerID: 948128701
+  m_SortingLayer: 3
   m_SortingOrder: 100
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

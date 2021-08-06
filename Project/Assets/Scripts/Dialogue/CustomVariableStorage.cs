@@ -38,7 +38,8 @@ public class CustomVariableStorage : VariableStorageBehaviour
 	public override void ResetToDefaults()
 	{
 		Clear();
-		foreach (var variable in defaultVariables) 
+
+		foreach(var variable in defaultVariables) 
         {
             object value;
             value = variable.currentValue;
@@ -54,9 +55,8 @@ public class CustomVariableStorage : VariableStorageBehaviour
 
     public override Yarn.Value GetValue(string variableName)
     {
-        if (variables.ContainsKey(variableName) == false)
-            return Yarn.Value.NULL;
-        
+        if(variables.ContainsKey(variableName) == false) return Yarn.Value.NULL;
+
         return variables[variableName];
     }
 
@@ -72,6 +72,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
     {
         string[] nameValueStrings = name_value.Split(char.Parse("_"));
         SetValue("$" + nameValueStrings[0], nameValueStrings[1]);
+        
         foreach(DefaultVariable variable in defaultVariables)
         {
             if(variable.name == nameValueStrings[0])
@@ -87,6 +88,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
     {
         string[] nameValueStrings = name_value.Split(char.Parse("_"));
         SetValue("$" + nameValueStrings[0], nameValueStrings[1]);
+
         foreach(DefaultVariable variable in defaultVariables)
         {
             if(variable.name == nameValueStrings[0])
@@ -100,17 +102,12 @@ public class CustomVariableStorage : VariableStorageBehaviour
 
     public string GetStringValue(string variableName)
     {
-        string returnString = null;
-
         foreach(DefaultVariable variable in defaultVariables)
         {
-            if(variable.name == variableName)
-            {
-                returnString = variable.currentValue;
-            }
+            if(variable.name == variableName) return variable.currentValue;
         }
 
-        return returnString;
+        return null;
     }
 
     public void Save()
@@ -129,6 +126,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
     private IEnumerator CoLoad()
     {
         yield return null;
+
         foreach(DefaultVariable variable in defaultVariables)
         {
             SetValue("$" + variable.name, PlayerPrefs.GetString(variable.name));

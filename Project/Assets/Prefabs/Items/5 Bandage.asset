@@ -15,7 +15,8 @@ MonoBehaviour:
   itemType: 2
   itemID: 5
   itemName: Bandage
-  description: It has already been used several times. Adds 5% defense.
+  description: '"<color=yellow><font=hpyellow>Bandage</color></font>". It has already
+    been used several times. Adds <color=yellow><font=hpyellow>5% DEFENSE</color></font>.'
   damage: 0
   attackRange: 0
   hitParticle: {fileID: 0}

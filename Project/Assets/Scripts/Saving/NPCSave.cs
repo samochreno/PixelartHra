@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
 using Yarn.Unity;
 
 public class NPCSave : MonoBehaviour
@@ -18,7 +17,7 @@ public class NPCSave : MonoBehaviour
         characterName = npcscript.characterName;
         isRotatable = npcscript.isRotatable;
         isMoving = npcscript.isMoving;
-        startFacingSide = npcscript.startFacingSide;
+        startFacingSide = (int)npcscript.startFacingSide;
         PlayerPrefs.SetFloat(characterName + "StartPositionX", transform.position.x);
         PlayerPrefs.SetFloat(characterName + "StartPositionY", transform.position.y);
     }
@@ -111,12 +110,30 @@ public class NPCSave : MonoBehaviour
     #region Facing Side
     private void SaveFacingSide()
     {
-        PlayerPrefs.SetInt(characterName + "FacingSideSave", npcscript.facingSide);
+        PlayerPrefs.SetInt(characterName + "FacingSideSave", (int)npcscript.facingSide);
     }
 
     private void LoadFacingSide()
     {
-        npcscript.facingSide = PlayerPrefs.GetInt(characterName + "FacingSideSave");
+        switch(PlayerPrefs.GetInt(characterName + "FacingSideSave"))
+        {
+            case 0:
+                Debug.LogError("Default is not a valid side " + gameObject.name);
+                break;
+            case 1:
+                npcscript.facingSide = Side.Up;
+                break;
+            case 2:
+                npcscript.facingSide = Side.Down;
+                break;
+            case 3:
+                npcscript.facingSide = Side.Left;
+                break;
+            case 4:
+                npcscript.facingSide = Side.Right;
+                break;
+        }
+
         StartCoroutine(CoFace());
     }
 

@@ -1,41 +1,51 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
 using UnityEngine.Events;
 
 public enum RoomType
 {
-    Normal,
+    NormalSpawn,
+    NormalNoSpawn,
     Shop,
     FightRoom,
     Keyboard,
+    House,
+    Basement
 }
 
 public class Room : MonoBehaviour
 {
-    [SerializeField] private RoomType roomType;
+    public RoomType roomType;
     [SerializeField] private UnityEvent onRoomEnter;
     [SerializeField] private UnityEvent onRoomExit;
+    private bool isParallaxRoom = false;
+    private Parallax parallax;
+    private CinemachineVirtualCamera cam;
+
+    private void Awake()
+    {
+        parallax = GetComponent<Parallax>();
+
+        if(parallax != null) isParallaxRoom = true;
+
+        foreach(Transform child in transform)
+        {
+            if(child.tag == "VCam") cam = child.gameObject.GetComponent<CinemachineVirtualCamera>();
+            else continue;
+        }
+
+        SetActiveChildren(false);
+        SetActiveCam(false);
+        SetActiveParallax(false);
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
         {
-            foreach(Transform child in transform)
-            {
-                if(child.tag == "VCam")
-                {
-                    (child.gameObject).GetComponent<CinemachineVirtualCamera>().enabled = true;
-                    Global.currentCam = child.GetComponent<CinemachineVirtualCamera>();
-                }
-            }
-            
-            if(GetComponent<Parallax>() != null)
-            {
-                GetComponent<Parallax>().enabled = true;
-                GetComponent<Parallax>().Enable();
-            }
+            SetActiveChildren(true);
+            SetActiveCam(true);
+            SetActiveParallax(true);
 
             if(onRoomEnter != null) onRoomEnter.Invoke();
 
@@ -47,21 +57,38 @@ public class Room : MonoBehaviour
     {
         if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
         {
-            foreach(Transform child in transform)
-            {
-                if(child.tag == "VCam")
-                {
-                    (child.gameObject).GetComponent<CinemachineVirtualCamera>().enabled = false;
-                }
-            }
-
-            if(GetComponent<Parallax>() != null)
-            {
-                GetComponent<Parallax>().Disable();
-                GetComponent<Parallax>().enabled = false;
-            }
+            SetActiveChildren(false);
+            SetActiveCam(false);
+            SetActiveParallax(false);
 
             if(onRoomExit != null) onRoomExit.Invoke();
         }
+    }
+
+    private void SetActiveChildren(bool inputValue)
+    {
+        if(roomType == RoomType.FightRoom || roomType == RoomType.Keyboard) return;
+
+        foreach(Transform child in transform)
+        {
+            child.gameObject.SetActive(inputValue);
+        }
+    }
+
+    private void SetActiveCam(bool inputValue)
+    {
+        cam.enabled = inputValue;
+
+        if(inputValue == true) Global.currentCam = cam;
+    }
+
+    private void SetActiveParallax(bool inputValue)
+    {
+        if(isParallaxRoom == false) return;
+
+        parallax.enabled = inputValue;
+
+        if(inputValue == true) parallax.Enable();
+        else if(inputValue == false) parallax.Disable();
     }
 }

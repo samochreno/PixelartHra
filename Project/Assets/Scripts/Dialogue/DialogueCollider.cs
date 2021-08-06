@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DialogueCollider : MonoBehaviour
@@ -8,11 +6,11 @@ public class DialogueCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "PlayersHitbox") lockDialogueToCamera.isOnTop = true;
+        if(other.gameObject.CompareTag("PlayersHitbox")) lockDialogueToCamera.isOnTop = true;
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "PlayersHitbox") lockDialogueToCamera.isOnTop = false;
+        if(other.gameObject.CompareTag("PlayersHitbox")) lockDialogueToCamera.isOnTop = false;
     }
 }

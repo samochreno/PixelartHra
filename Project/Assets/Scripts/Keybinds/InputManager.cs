@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class InputManager : MonoBehaviour
@@ -24,26 +22,14 @@ public class InputManager : MonoBehaviour
 
     public bool GetKeyDown(string key)
     {
-        if(Input.GetKeyDown(keybindings.CheckKey(key)))
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        if(Input.GetKeyDown(keybindings.CheckKey(key))) return true;
+        else return false;
     }
 
     public bool GetKey(string key)
     {
-        if(Input.GetKey(keybindings.CheckKey(key)))
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        if(Input.GetKey(keybindings.CheckKey(key))) return true;
+        else return false;
     }
 
     private void Update()
@@ -56,6 +42,7 @@ public class InputManager : MonoBehaviour
                 xAxisInUse = true;
             }
         }
+
         if(Input.GetAxisRaw("Horizontal") < 0)
         {
             if(xAxisInUse == false)
@@ -64,6 +51,7 @@ public class InputManager : MonoBehaviour
                 xAxisInUse = true;
             }
         }
+
         if(Input.GetAxisRaw("Horizontal") == 0)
         {
             xAxisInUse = false;
@@ -77,6 +65,7 @@ public class InputManager : MonoBehaviour
                 yAxisInUse = true;
             }
         }
+
         if(Input.GetAxisRaw("Vertical") < 0)
         {
             if(yAxisInUse == false)
@@ -85,6 +74,7 @@ public class InputManager : MonoBehaviour
                 yAxisInUse = true;
             }
         }
+
         if(Input.GetAxisRaw("Vertical") == 0)
         {
             yAxisInUse = false;
@@ -98,6 +88,7 @@ public class InputManager : MonoBehaviour
                 xAxisInUse2 = true;
             }
         }
+
         if(Input.GetAxisRaw("Horizontal2") < 0)
         {
             if(xAxisInUse2 == false)
@@ -106,6 +97,7 @@ public class InputManager : MonoBehaviour
                 xAxisInUse2 = true;
             }
         }
+
         if(Input.GetAxisRaw("Horizontal2") == 0)
         {
             xAxisInUse2 = false;
@@ -119,6 +111,7 @@ public class InputManager : MonoBehaviour
                 yAxisInUse2 = true;
             }
         }
+
         if(Input.GetAxisRaw("Vertical2") > 0)
         {
             if(yAxisInUse2 == false)
@@ -127,6 +120,7 @@ public class InputManager : MonoBehaviour
                 yAxisInUse2 = true;
             }
         }
+        
         if(Input.GetAxisRaw("Vertical2") == 0)
         {
             yAxisInUse2 = false;

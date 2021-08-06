@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -11,13 +10,6 @@ public class PlayerController : MonoBehaviour
     private float playerX, playerY, playerHorizontal, playerVertical;
     public float speed;
     [HideInInspector] public Vector2 movementDirection, movement;
-
-    private bool isMovement()
-    {
-        if(Global.gameState == GameState.Overworld) return true;
-        else return false;
-    }
-
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private HealthBar healthBar;
     [HideInInspector] public GameObject lastNpc;
@@ -28,23 +20,21 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        Global.player = gameObject;
         body = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
         pixelSnapper = GetComponent<PixelSnapper>();
         speed = Global.defaultPlayerSpeed;
     }
     #endregion
 
-    #region Movement 
+    #region Movement
     private void Update()
     {
         if(Global.gameState == GameState.Cutscene) return;
 
-        if(body.velocity.magnitude > 0) animator.SetBool("isMoving", true);
-        else if(body.velocity.magnitude == 0) animator.SetBool("isMoving", false);
+        if(body.velocity.x > 0.05f || body.velocity.x < -0.05f || body.velocity.y > 0.05f || body.velocity.y < -0.05f) animator.SetBool("isMoving", true);
+        else animator.SetBool("isMoving", false);
 
-        if(isMovement() == true)
+        if(GetIsMovement() == true)
         {
             Movement2();
             interactObject.SetActive(true);
@@ -63,12 +53,15 @@ public class PlayerController : MonoBehaviour
     {
         if(Global.gameState == GameState.Cutscene) return;
 
-        if(isMovement() == true)
-        {
-            Movement1();
-        }
+        if(GetIsMovement() == true) Movement1();
         
         pixelSnapper.PixelSnap();
+    }
+
+    private bool GetIsMovement()
+    {
+        if(Global.gameState == GameState.Overworld) return true;
+        else return false;
     }
 
     private void Movement1()
@@ -112,11 +105,8 @@ public class PlayerController : MonoBehaviour
 
     public void DialogueEnd()
     {
-        if(Global.gameState != GameState.Cutscene)
-        {
-            Global.gameState = GameState.Overworld;
-        }
-        
+        if(Global.gameState != GameState.Cutscene) Global.gameState = GameState.Overworld;
+
         NPCStopTalkingAnimation();
     }
 
@@ -147,27 +137,27 @@ public class PlayerController : MonoBehaviour
     #region Save
     public void Save()
     {
-        PlayerPrefs.SetFloat("playerX", transform.position.x); // Position
+        PlayerPrefs.SetFloat("playerX", transform.position.x);
         PlayerPrefs.SetFloat("playerY", transform.position.y);
 
-        PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal")); // Facing direction
+        PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal"));
         PlayerPrefs.SetFloat("playerVertical", animator.GetFloat("Vertical"));
     }
 
     public void Load()
     {
-        transform.position = new Vector2(PlayerPrefs.GetFloat("playerX"), PlayerPrefs.GetFloat("playerY")); // Position
+        transform.position = new Vector2(PlayerPrefs.GetFloat("playerX"), PlayerPrefs.GetFloat("playerY"));
 
-        animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("playerHorizontal")); // Facing direction
+        animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("playerHorizontal"));
         animator.SetFloat("Vertical", PlayerPrefs.GetFloat("playerVertical"));
     }
 
     public void Reset()
     {
-        PlayerPrefs.SetFloat("playerX", keyboardRoomPosition.x); // Position
+        PlayerPrefs.SetFloat("playerX", keyboardRoomPosition.x);
         PlayerPrefs.SetFloat("playerY", keyboardRoomPosition.y);
 
-        PlayerPrefs.SetFloat("playerHorizontal", 0); // Facing direction
+        PlayerPrefs.SetFloat("playerHorizontal", 0);
         PlayerPrefs.SetFloat("playerVertical", 0);
     }
     #endregion

@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using Yarn.Unity;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(AutoSpriteSorter))]
@@ -16,7 +14,6 @@ public class NPCScript : MonoBehaviour
     public string characterName = "";
     [HideInInspector] public string talkToNode;
     public YarnProgram scriptToLoad;
-    private DialogueRunner dialogueRunner;
     [HideInInspector] public Animator anim;
     public string letterSound = "defaulttypewriter";
     public string textSpacing = "0.25";
@@ -26,8 +23,8 @@ public class NPCScript : MonoBehaviour
     public bool isMoving = false;
     public bool isRotatable = false;
     public bool hasTalkingAnimation = false;
-    [HideInInspector] public int facingSide;
-    public int startFacingSide;
+    [HideInInspector] public Side facingSide;
+    public Side startFacingSide = Side.Down;
     private Vector2 facingDirection;
     private PixelSnapper pixelSnapper;
     [HideInInspector] public bool isOnScreen;
@@ -36,19 +33,16 @@ public class NPCScript : MonoBehaviour
     {
         talkToNode = characterName + ".Start";
         anim = GetComponent<Animator>();
+        pixelSnapper = GetComponent<PixelSnapper>();
+
         if(scriptToLoad != null)
         {
-            Yarn.Unity.DialogueRunner dialogueRunner = FindObjectOfType<Yarn.Unity.DialogueRunner>();
-
             try
             {
-                dialogueRunner.Add(scriptToLoad);  
+                Global.dialogueRunner.Add(scriptToLoad);  
             }
             catch {}
         }
-        dialogueRunner = FindObjectOfType<DialogueRunner>();
-        if(isMoving == true && GetComponent<PixelSnapper>() == null) pixelSnapper = gameObject.AddComponent<PixelSnapper>();
-        else if(isMoving == true && GetComponent<PixelSnapper>() != null) pixelSnapper = GetComponent<PixelSnapper>();
     }
 
     private void Start() 
@@ -58,12 +52,12 @@ public class NPCScript : MonoBehaviour
 
     private IEnumerator CoPixelSnap()
     {
-        yield return new WaitForSeconds(0.05f);
+        yield return null;
         pixelSnapper.PixelSnap();
     }
 
     private void Update() 
-    { 
+    {
         if(isOnScreen == true) UpdateWhenInRange(); 
     }
 
@@ -81,64 +75,36 @@ public class NPCScript : MonoBehaviour
                 }
             }
 
-            if(isMoving == true)
-            {
-                pixelSnapper.PixelSnap();
-            }
-        }
-    }
-    
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
-        {
-            playerInRange = true;
-        }
-        if(other.gameObject.tag == "InteractDown")
-        {
-            facingSide = 0;
-        }
-        if(other.gameObject.tag == "InteractUp")
-        {
-            facingSide = 1;
-        }
-        if(other.gameObject.tag == "InteractRight")
-        {
-            facingSide = 3;
-        }
-        if(other.gameObject.tag == "InteractLeft")
-        {
-            facingSide = 2;
+            if(isMoving == true) pixelSnapper.PixelSnap();
         }
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
+        switch(other.gameObject.tag)
         {
-            playerInRange = true;
-        }
-        if(other.gameObject.tag == "InteractDown")
-        {
-            facingSide = 0;
-        }
-        if(other.gameObject.tag == "InteractUp")
-        {
-            facingSide = 1;
-        }
-        if(other.gameObject.tag == "InteractRight")
-        {
-            facingSide = 3;
-        }
-        if(other.gameObject.tag == "InteractLeft")
-        {
-            facingSide = 2;
+            case "InteractDown":
+                playerInRange = true;
+                facingSide = Side.Up;
+                break;
+            case "InteractUp":
+                playerInRange = true;
+                facingSide = Side.Down;
+                break;
+            case "InteractLeft":
+                playerInRange = true;
+                facingSide = Side.Right;
+                break;
+            case "InteractRight":
+                playerInRange = true;
+                facingSide = Side.Left;
+                break;
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
+        if(other.gameObject.CompareTag("InteractDown") || other.gameObject.CompareTag("InteractUp") || other.gameObject.CompareTag("InteractLeft") || other.gameObject.CompareTag("InteractRight"))
         {
             playerInRange = false;
         }
@@ -148,10 +114,7 @@ public class NPCScript : MonoBehaviour
     {
         if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact") == true)
         {
-            if(Global.gameState == GameState.Overworld)
-            {
-                StartDialogue();
-            }
+            if(Global.gameState == GameState.Overworld) StartDialogue();
         }
     }
 
@@ -159,7 +122,7 @@ public class NPCScript : MonoBehaviour
     {
         if(Global.gameState != GameState.Cutscene) Global.gameState = GameState.Dialogue;
 
-        dialogueRunner.StartDialogue(talkToNode);
+        Global.dialogueRunner.StartDialogue(talkToNode);
         Global.playerController.lastNpc = gameObject;
 
         if(letterSound != "") Global.currentLetterSound = letterSound;
@@ -177,33 +140,33 @@ public class NPCScript : MonoBehaviour
     {
         switch(facingSide)
         {
-            case 0:
+            case Side.Up:
                 facingDirection.x = 0;
                 facingDirection.y = 1;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
                 break;
-            case 1:
+            case Side.Down:
                 facingDirection.x = 0;
                 facingDirection.y = -1;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
                 break;
-            case 2:
+            case Side.Right:
                 facingDirection.x = 1;
                 facingDirection.y = 0;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
                 break;
-            case 3:
+            case Side.Left:
                 facingDirection.x = -1;
                 facingDirection.y = 0;
                 anim.SetFloat("Horizontal", facingDirection.x);
                 anim.SetFloat("Vertical", facingDirection.y);
-                break;
+                break;  
             default:
-                Debug.LogError("Incorrect side");
-                break;     
+                Debug.LogError("Default is not a valid side");
+                break; 
         }
     }
 
@@ -214,17 +177,11 @@ public class NPCScript : MonoBehaviour
 
     public void StartTalkingAnimation()
     {
-        if(hasTalkingAnimation == true)
-        {
-            anim.SetBool("isTalking", true);
-        }
+        if(hasTalkingAnimation == true) anim.SetBool("isTalking", true);
     }
 
     public void StopTalkingAnimation()
     {
-        if(hasTalkingAnimation == true)
-        {
-            anim.SetBool("isTalking", false);
-        }
+        if(hasTalkingAnimation == true) anim.SetBool("isTalking", false);
     }
 }

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using System;
@@ -47,10 +45,7 @@ public class AudioManager : MonoBehaviour
         {
             if(s.isLetterSound == true)
             {
-                if(s.soundName != soundName)
-                {
-                    s.source.Stop();
-                }
+                if(s.soundName != soundName) s.source.Stop();
             }
         }
     }

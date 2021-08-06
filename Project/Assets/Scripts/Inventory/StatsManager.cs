@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class StatsManager : MonoBehaviour
@@ -7,87 +6,24 @@ public class StatsManager : MonoBehaviour
     [System.Serializable]
     public class Level
     {
-        public int levelID;
+        [HideInInspector] public int levelID;
         public int xpRequired;
         public int baseHP;
         public int baseDamage;
     }
 
     public Level[] Levels;
-
-    private Level storeLevel;
-
-    public Level currentLevel() // Level
-    {
-        foreach(Level thisLevel in Levels) if(xp >= Levels[thisLevel.levelID].xpRequired && xp < Levels[thisLevel.levelID + 1].xpRequired) storeLevel = thisLevel;
-        return storeLevel;
-    }
-
-    public int baseHP() // HP
-    {
-        return currentLevel().baseHP;
-    }
-
-    public int baseDamage() // Damage
-    {
-        return currentLevel().baseDamage;
-    }
-
     public float defaultRunSpeed = 11f;
-    public int currentHP, xp, gold;
-
-    public int damage()
-    {
-        return baseDamage() + Global.inventory.currentWeapon.damage;
-    }
-
-    public float attackRange()
-    {
-        return Global.inventory.currentWeapon.attackRange;
-    }
-
-    public float runSpeed()
-    {
-        return defaultRunSpeed + Global.inventory.currentBoots.bonusRunSpeed;
-    }
-
-    public float hitFlashDuration()
-    {
-        return Global.inventory.currentWeapon.hitFlashDuration;
-    }
-
-    public float shakeIntensity()
-    {
-        return Global.inventory.currentWeapon.shakeIntensity;
-    }
-
-    public float shakeTime()
-    {
-        return Global.inventory.currentWeapon.shakeTime;
-    }
-
-    public GameObject hitParticle()
-    {
-        return Global.inventory.currentWeapon.hitParticle;
-    }
-
-    public bool canDoubleJump()
-    {
-        return Global.inventory.currentBoots.canDoubleJump;
-    }
-
-    public int maxHP()
-    {
-        return baseHP();
-    }
-
-    public int defense()
-    {
-        return Global.inventory.currentArmor.defense;
-    }
+    public int currentHP, gold;
+    public int xp;
 
     private void Start()
     {
+        for(int i = 0; i < Levels.Length; i += 1)
+        {
+            Levels[i].levelID = i;
+        }
+
         StartCoroutine(CoStart());
     }
 
@@ -95,11 +31,6 @@ public class StatsManager : MonoBehaviour
     {
         yield return null;
         MaxOutHP();
-    }
-
-    public void MaxOutHP()
-    {
-        currentHP = maxHP();
     }
 
     public void Save()
@@ -118,5 +49,88 @@ public class StatsManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("PlayerXPSave", 0);
         PlayerPrefs.SetInt("PlayerGoldSave", 0);
+    }
+    public Level GetCurrentLevel() // Level
+    {
+        foreach(Level thisLevel in Levels)
+        {
+            try
+            {
+                if(xp >= Levels[thisLevel.levelID].xpRequired && xp < Levels[thisLevel.levelID + 1].xpRequired) return thisLevel;
+            }
+            catch
+            {
+                return GetMaxLevel();
+            }
+        }
+
+        return null;
+    }
+
+    public int GetBaseDamage() // Damage
+    {
+        return GetCurrentLevel().baseDamage;
+    }
+
+    public int GetDamage()
+    {
+        return GetBaseDamage() + Global.inventory.currentWeapon.damage;
+    }
+
+    public float GetAttackRange()
+    {
+        return Global.inventory.currentWeapon.attackRange;
+    }
+
+    public float GetRunSpeed()
+    {
+        return defaultRunSpeed + Global.inventory.currentBoots.bonusRunSpeed;
+    }
+
+    public float GetShakeIntensity()
+    {
+        return Global.inventory.currentWeapon.shakeIntensity;
+    }
+
+    public float GetShakeDuration()
+    {
+        return Global.inventory.currentWeapon.shakeTime;
+    }
+
+    public GameObject GetHitParticle()
+    {
+        return Global.inventory.currentWeapon.hitParticle;
+    }
+
+    public bool GetCanDoubleJump()
+    {
+        return Global.inventory.currentBoots.canDoubleJump;
+    }
+
+    public int GetMaxHP()
+    {
+        return GetCurrentLevel().baseHP;
+    }
+
+    public int GetDefense()
+    {
+        return Global.inventory.currentArmor.defense;
+    }
+
+    public void MaxOutHP()
+    {
+        currentHP = GetMaxHP();
+    }
+
+    public void AddXP(int xpToAdd)
+    {
+        xp += xpToAdd;
+
+        if(xp > GetMaxLevel().xpRequired) xp = GetMaxLevel().xpRequired;
+    }
+
+    public Level GetMaxLevel()
+    {
+        return Levels[Levels.Length - 1];
     }
 }

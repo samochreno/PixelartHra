@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class LockToCamera : MonoBehaviour
@@ -8,10 +6,7 @@ public class LockToCamera : MonoBehaviour
 
     private void Awake()
     {
-        if(objectToLock == null)
-        {
-            objectToLock = gameObject.transform;
-        }
+        if(objectToLock == null) objectToLock = gameObject.transform;
     }
 
     private void LateUpdate()

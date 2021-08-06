@@ -21,16 +21,12 @@ public class ConsoleToGUI : MonoBehaviour
         output = logString;
         stack = stackTrace;
         myLog = output + "\n" + myLog;
-        if (myLog.Length > 5000)
-        {
-            myLog = myLog.Substring(0, 4000);
-        }
+        
+        if (myLog.Length > 5000) myLog = myLog.Substring(0, 4000);
     }
      
     private void OnGUI()
     {
-        {
-            myLog = GUI.TextArea(new Rect(15, 15, Screen.width - Screen.width / 4, Screen.height / 10), myLog);
-        }
+        myLog = GUI.TextArea(new Rect(15, 15, Screen.width - Screen.width / 4, Screen.height / 10), myLog);
     }
 }

@@ -126,7 +126,7 @@ MonoBehaviour:
   isRotatable: 1
   hasTalkingAnimation: 1
   facingSide: 1
-  startFacingSide: 1
+  startFacingSide: 2
   isOnScreen: 0
 --- !u!114 &8991700536522717337
 MonoBehaviour:

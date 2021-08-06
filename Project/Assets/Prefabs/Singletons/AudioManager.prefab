@@ -87,18 +87,32 @@ MonoBehaviour:
     pitch: 1.25
     loop: 0
     source: {fileID: 0}
-  - soundName: hit
+  - soundName: hit1
     isLetterSound: 0
     clip: {fileID: 8300000, guid: 96bf4213a7c2bb54d9c1a7f0f04127bc, type: 3}
     volume: 0.15
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - soundName: hit2
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 96bf4213a7c2bb54d9c1a7f0f04127bc, type: 3}
+    volume: 0.15
+    pitch: 0.9
+    loop: 0
+    source: {fileID: 0}
+  - soundName: hit3
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 96bf4213a7c2bb54d9c1a7f0f04127bc, type: 3}
+    volume: 0.15
+    pitch: 1.1
+    loop: 0
+    source: {fileID: 0}
   - soundName: critHit
     isLetterSound: 0
     clip: {fileID: 8300000, guid: 96bf4213a7c2bb54d9c1a7f0f04127bc, type: 3}
     volume: 0.15
-    pitch: 1.25
+    pitch: 1.35
     loop: 0
     source: {fileID: 0}
   - soundName: blockhit
@@ -126,6 +140,48 @@ MonoBehaviour:
     isLetterSound: 1
     clip: {fileID: 8300000, guid: 0046358970f48a5409a90ba68548ae68, type: 3}
     volume: 0.4
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: click
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 60f842fa349db2d4fa799976078268b2, type: 3}
+    volume: 0.2
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: cymbal
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 1e9c2ae7743f78640b84c4866f529f1e, type: 3}
+    volume: 0.2
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: footstep1
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 6ae3de87e7567a44dbb57d978d7c207d, type: 3}
+    volume: 0.05
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: footstep2
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: a05a461276f24c340addc01a9d525275, type: 3}
+    volume: 0.05
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: footstep3
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: b4bb402837fdc224fa8b727670059e02, type: 3}
+    volume: 0.07
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: footstep4
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: e248eafb37994184a86e82cb6b210a30, type: 3}
+    volume: 0.07
     pitch: 1
     loop: 0
     source: {fileID: 0}

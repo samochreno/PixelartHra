@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum ItemType
@@ -28,7 +26,6 @@ public class Item : ScriptableObject
         public GameObject hitParticle;
         public float shakeIntensity;
         public float shakeTime;
-        public float hitFlashDuration;
 
     // Armor
         public int defense;

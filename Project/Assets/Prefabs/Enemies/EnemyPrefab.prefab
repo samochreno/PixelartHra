@@ -81,7 +81,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804951528268654212}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.45, y: -50.17, z: 0}
+  m_LocalPosition: {x: 0.45, y: -0.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 451298763880538819}
@@ -111,7 +111,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1476736427102279683}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.52, y: -49.56, z: 0}
+  m_LocalPosition: {x: 0.52, y: 0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 451298763880538819}
@@ -141,7 +141,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2745840882369558377}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.7, y: -49.49, z: 0}
+  m_LocalPosition: {x: 0.7, y: 0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 451298763880538819}
@@ -171,7 +171,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3010931056853831912}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.49, y: -49.56, z: 0}
+  m_LocalPosition: {x: 0.49, y: 0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 451298763880538819}
@@ -201,7 +201,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3314322812149737312}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.6, y: -49.52, z: 0}
+  m_LocalPosition: {x: 0.6, y: 0.48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 451298763880538819}
@@ -231,7 +231,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3398879529854277067}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.57, y: -50.4, z: 0}
+  m_LocalPosition: {x: 0.57, y: -0.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 451298763880538819}
@@ -333,7 +333,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3771726546935954181}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 50, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 2274571995820024870}
@@ -399,11 +399,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyType: 0
-  enemyName: Zewty
+  enemyName: Koroks
   spawnX: 2
   spawnY: -71.5
   maxHP: 500
-  damage: 20
+  damage: 30
   xpDrop: 10
   goldDrop: 2
   runSpeed: 11
@@ -411,10 +411,13 @@ MonoBehaviour:
   hitParticle: {fileID: 4885775462510494472, guid: 1cf2012833f819342a0c882e87bc3339,
     type: 3}
   attackPointRange: 0.3
-  range: 1.1
+  range: 1.2
   camShakeIntensity: 1
   camShakeDuration: 0.05
-  hitFlashDuration: 0.08
+  minKnockback: 2.5
+  maxKnockback: 10
+  minKnockbackDuration: 0.1
+  maxKnockbackDuration: 0.3
   fightScene: {fileID: 3542941943028347430, guid: 957af8da3c37f5144a5abd109f974207,
     type: 3}
   grounded: 0
@@ -504,7 +507,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ad37a34eca1a324c86c3f456b447bed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  duration: 0
 --- !u!50 &2480075341083670940
 Rigidbody2D:
   serializedVersion: 4

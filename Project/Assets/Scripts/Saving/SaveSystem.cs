@@ -1,9 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using Yarn.Unity;
 
-public class SaveSystem : MonoBehaviour // Save / Load system
+public class SaveSystem : MonoBehaviour
 {
     [SerializeField] private GameObject characters, dialogueZones;
     [SerializeField] private CustomVariableStorage variableStorage;
@@ -19,22 +18,22 @@ public class SaveSystem : MonoBehaviour // Save / Load system
     }
 
     [YarnCommand("save")]
-    public void Save() // Saving
+    public void Save()
     {
         PlayerPrefs.SetInt("TimesPlayed", timesPlayed);
         PlayerPrefs.SetInt("Reset", 0);
         
         statsManager.MaxOutHP();
 
-        Global.playerController.Save(); // Player
+        Global.playerController.Save();
 
-        foreach(Transform child in characters.transform) // NPCs
+        foreach(Transform child in characters.transform)
         {
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Save();
         }
 
-        foreach(Transform child in dialogueZones.transform) // Objects
+        foreach(Transform child in dialogueZones.transform)
         {
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Save();
@@ -49,17 +48,17 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         statsManager.Save();
     }
 
-    public void Load() // Loading 
+    public void Load()
     {
 
-        Global.playerController.Load(); // Player
+        Global.playerController.Load();
 
-        foreach(Transform child in characters.transform) // NPCs
+        foreach(Transform child in characters.transform)
         {
             child.GetComponent<NPCSave>().Load();
         }
 
-        foreach(Transform child in dialogueZones.transform) // Objects
+        foreach(Transform child in dialogueZones.transform) 
         {
             child.GetComponent<NPCSave>().Load();
         }
@@ -73,17 +72,17 @@ public class SaveSystem : MonoBehaviour // Save / Load system
         statsManager.Load();
     }
 
-    public void Reset() // Po resete musi vzdy nasledovat Load();
+    public void Reset()
     {
-        Global.playerController.Reset(); // Player
+        Global.playerController.Reset();
 
-        foreach(Transform child in characters.transform) // NPCs
+        foreach(Transform child in characters.transform)
         {
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Reset();
         }
 
-        foreach(Transform child in dialogueZones.transform) // Objects
+        foreach(Transform child in dialogueZones.transform)
         {
             NPCSave npcscript = child.GetComponent<NPCSave>();
             npcscript.Reset();

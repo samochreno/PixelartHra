@@ -1,11 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum EnemyType
 {
 	EnemyPrefab,
 	EnemyPrefab2
+}
+
+public enum FacingSide
+{
+	Right,
+	Left
 }
 
 [RequireComponent(typeof(SpriteRenderer))]
@@ -33,9 +37,11 @@ public class Enemy : MonoBehaviour
     public float range = 1.1f;
     public float camShakeIntensity = 1f;
 	public float camShakeDuration = 0.05f;
-	public float hitFlashDuration = 0.08f;
+	[SerializeField] private float minKnockback;
+	[SerializeField] private float maxKnockback;
+	[SerializeField] private float minKnockbackDuration;
+	[SerializeField] private float maxKnockbackDuration;
 	[SerializeField] private GameObject fightScene;
-
 	[HideInInspector] public bool grounded;
 	[HideInInspector] public int currentHP;
 
@@ -52,23 +58,19 @@ public class Enemy : MonoBehaviour
 			case EnemyType.EnemyPrefab2:
 				enemyPrefab2 = GetComponent<EnemyPrefab2>();
 				break;
-			default:
-				break;
 		}
 	}
 
-    public void TakeDamage(int damageToTake, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle, bool inputIsCritical)
+    public void TakeDamage(Transform inputHitAttackPoint, bool inputIsCritical)
     {
 		switch(enemyType)
 		{
 			case EnemyType.EnemyPrefab:
-				enemyPrefab._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
+				enemyPrefab._TakeDamage(inputHitAttackPoint, inputIsCritical);
 				break;
 			case EnemyType.EnemyPrefab2:
-				enemyPrefab2._TakeDamage(damageToTake, inputShakeIntensity, inputShakeTime, inputHitFlashDuration, inputHitAttackPoint, inputHitParticle, inputIsCritical);
+				enemyPrefab2._TakeDamage(inputHitAttackPoint, inputIsCritical);
 				break;
-			default:
-				return;
 		}
     }
 
@@ -82,8 +84,65 @@ public class Enemy : MonoBehaviour
 			case EnemyType.EnemyPrefab2:
 				enemyPrefab2._Landed();
 				break;
-			default:
-				return;
 		}
+	}
+
+	public int GetDamage()
+	{
+		return Random.Range(GetMinDamage(), GetMaxDamage() + 1);
+	}
+
+	private int GetMinDamage()
+	{
+		int storeMinDamage;
+		storeMinDamage = 90 * damage / 100;
+		if(storeMinDamage >= 1) return storeMinDamage;
+		else return 1;
+	}
+	
+	private int GetMaxDamage()
+	{
+		int storeMaxDamage;
+		storeMaxDamage = 110 * damage / 100;
+		if(storeMaxDamage >= 1) return storeMaxDamage;
+		else return 1;
+	}
+
+	public float GetShakeIntensity()
+	{
+		return camShakeIntensity;
+	}
+
+	public float GetShakeDuration()
+	{
+		return camShakeDuration;
+	}
+	
+	public GameObject GetHitParticle()
+	{
+		return hitParticle;
+	}
+
+	public float GetKnockback()
+	{
+		return maxKnockback - (Global.fightPlayerController.GetHPpercentage() * ((maxKnockback - minKnockback) / 100));
+	}
+
+	public float GetKnockbackDuration()
+	{
+		return maxKnockbackDuration - (Global.fightPlayerController.GetHPpercentage() * ((maxKnockbackDuration - minKnockbackDuration) / 100));
+	}
+
+	public int GetHPpercentage()
+	{
+		return currentHP * 100 / maxHP;
+	}
+
+	public FacingSide GetFacingSide()
+	{
+		if(gameObject.transform.localScale.x == 1) return FacingSide.Right;
+		else if(gameObject.transform.localScale.x == -1) return FacingSide.Left;
+
+		throw new System.Exception();
 	}
 }

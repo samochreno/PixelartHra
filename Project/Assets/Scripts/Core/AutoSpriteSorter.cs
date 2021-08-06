@@ -1,19 +1,13 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class AutoSpriteSorter : MonoBehaviour
 {
     [SerializeField] private bool movingObject = false;
     private SpriteRenderer spriteRenderer;
     
-    private void Awake()
-    {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-    }
-
     private void Start()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
         SortBasedOnY();
     }
     
@@ -24,7 +18,7 @@ public class AutoSpriteSorter : MonoBehaviour
 
     private void SortBasedOnY()
     {
-        float bottom = spriteRenderer.bounds.min.y;
+        var bottom = spriteRenderer.bounds.min.y;
         spriteRenderer.sortingOrder = (int)(bottom * -100);
     }
 }

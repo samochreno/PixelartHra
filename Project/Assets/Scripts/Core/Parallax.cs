@@ -1,12 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
 
 public class Parallax : MonoBehaviour
 {
     [System.Serializable]
-    public class Layer
+    private class Layer
     {
         public GameObject sprite;
         public float parallaxValue;
@@ -14,21 +11,17 @@ public class Parallax : MonoBehaviour
     }
 
     [SerializeField] private Layer[] layers;
-    [SerializeField] private CinemachineVirtualCamera cam;
-    [SerializeField] private float startPositionX;
-
-    private float travel()
-    {
-        return Camera.main.transform.position.x - startPositionX;
-    }
+    private float startPositionX;
 
     private void Awake()
     {
+        startPositionX = layers[0].sprite.transform.position.x;
+
         Disable();
 
         foreach(Layer layer in layers)
         {
-            layer.pixelSnapper = layer.sprite.GetComponent<PixelSnapper>();
+            layer.pixelSnapper = layer.sprite.AddComponent<PixelSnapper>();
         }
     }
 
@@ -36,7 +29,7 @@ public class Parallax : MonoBehaviour
     {
         foreach(Layer layer in layers)
         {
-            layer.sprite.transform.position = new Vector3(startPositionX + travel() * layer.parallaxValue, layer.sprite.transform.position.y, 0);
+            layer.sprite.transform.position = new Vector3(startPositionX + GetTravel() * layer.parallaxValue, layer.sprite.transform.position.y, 0);
             layer.pixelSnapper.PixelSnap();
         }
     }
@@ -47,6 +40,11 @@ public class Parallax : MonoBehaviour
         {
             layer.pixelSnapper.PixelSnap();
         }
+    }
+
+    private float GetTravel()
+    {
+        return Camera.main.transform.position.x - startPositionX;
     }
 
     public void Disable()

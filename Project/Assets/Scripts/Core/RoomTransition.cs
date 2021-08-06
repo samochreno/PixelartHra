@@ -1,28 +1,53 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class RoomTransition : MonoBehaviour // Room transition
+public class RoomTransition : MonoBehaviour
 {
-    [Header("Transition Positions")]
-    public float transX;
-    public float transY;
+    public Vector2 transition;
+    [SerializeField] private Side sideOut = Side.Default;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "PlayersHitbox")
-        {
-            StartCoroutine(SecondHalf());
-            Global.gameState = GameState.RoomTransition;
-            Global.fullscreenPanel.SetTrigger("fadeInTransition");
-        }
+        if(other.gameObject.CompareTag("PlayersHitbox")) StartCoroutine(Transition());
     }
     
-    private IEnumerator SecondHalf()
+    private IEnumerator Transition()
     {
+        Global.gameState = GameState.RoomTransition;
+        Global.fullscreenPanel.SetTrigger("fadeInTransition");
+
         yield return new WaitForSeconds(0.5f);
-        Global.player.transform.position = new Vector2(transX, transY);
+        Global.player.transform.position = new Vector2(transition.x, transition.y);
         Global.fullscreenPanel2.SetTrigger("fadeOutTransition");
         Global.gameState = GameState.Overworld;
+
+        var horizontal = 0;
+        var vertical = 0;
+
+        switch(sideOut)
+        {
+            case Side.Up:
+                horizontal = 0;
+                vertical = 1;
+                break;
+            case Side.Down:
+                horizontal = 0;
+                vertical = -1;
+                break;
+            case Side.Left:
+                horizontal = -1;
+                vertical = 0;
+                break;
+            case Side.Right:
+                horizontal = 1;
+                vertical = 0;
+                break;
+        }
+
+        if(sideOut != Side.Default)
+        {
+            Global.playerController.animator.SetFloat("Horizontal", horizontal);
+            Global.playerController.animator.SetFloat("Vertical", vertical);
+        }
     }
 }

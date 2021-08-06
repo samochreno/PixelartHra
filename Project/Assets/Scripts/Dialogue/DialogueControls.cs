@@ -1,13 +1,11 @@
-using Yarn.Unity;
 using UnityEngine;
-using Febucci.UI;
 using TMPro;
 using System;
 
 public class DialogueControls : MonoBehaviour
 {
-    [SerializeField] private TMPro.TMP_Text dialogue, choiceText1, choiceText2;
-    [SerializeField] private TMPro.TMP_Text option1, option2;
+    [SerializeField] private TMP_Text dialogue, choiceText1, choiceText2;
+    [SerializeField] private TMP_Text option1, option2;
     private int optionSize;
     private int currentOption;
     private bool isOptionDisplayed;
@@ -116,8 +114,8 @@ public class DialogueControls : MonoBehaviour
     {
         dialogue.SetText("");
         Choice1();
-        choiceText1.SetText($"<cspace={Global.defaultTextSpacing}>{option1.text}");
-        choiceText2.SetText($"<cspace={Global.defaultTextSpacing}>{option2.text}");
+        choiceText1.SetText(Global.GetSpacing() + option1.text);
+        choiceText2.SetText(Global.GetSpacing() + option2.text);
         Global.audioManager.Play("switch");
     }
 

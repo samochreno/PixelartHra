@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemDescription : MonoBehaviour
@@ -19,10 +18,7 @@ public class ItemDescription : MonoBehaviour
 
     public void UpdateWhenInRange()
     {
-        if(playerInRange == true)
-        {
-            Interact();
-        }
+        if(playerInRange == true) Interact();
 
         if(playerInDialogueWithThis == true)
         {
@@ -46,17 +42,9 @@ public class ItemDescription : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
-        {
-            playerInRange = true;
-        }
-    }
-
     private void OnTriggerStay2D(Collider2D other)
     {
-        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
+        if(other.gameObject.CompareTag("InteractUp") || other.gameObject.CompareTag("InteractDown") || other.gameObject.CompareTag("InteractLeft") || other.gameObject.CompareTag("InteractRight"))
         {
             playerInRange = true;
         }
@@ -64,7 +52,7 @@ public class ItemDescription : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "InteractUp" || other.gameObject.tag == "InteractDown" || other.gameObject.tag == "InteractLeft" || other.gameObject.tag == "InteractRight")
+        if(other.gameObject.CompareTag("InteractUp") || other.gameObject.CompareTag("InteractDown") || other.gameObject.CompareTag("InteractLeft") || other.gameObject.CompareTag("InteractRight"))
         {
             playerInRange = false;
         }
@@ -74,10 +62,7 @@ public class ItemDescription : MonoBehaviour
     {
         if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact") == true)
         {
-            if(Global.gameState == GameState.Overworld)
-            {
-                StartDialogue();
-            }
+            if(Global.gameState == GameState.Overworld) StartDialogue();
         }
     }
 
@@ -94,7 +79,7 @@ public class ItemDescription : MonoBehaviour
         if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
         else Global.gameManager.TextSpeed("1");
             
-        Global.dialogueText.text = description;
+        Global.dialogueText.SetText(description);
         StartCoroutine(OpenDialogue());
     }
 

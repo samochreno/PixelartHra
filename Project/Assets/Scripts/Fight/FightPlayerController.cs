@@ -1,14 +1,12 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class FightPlayerController : MonoBehaviour
 {
-	#region Variables
-	[SerializeField] private float jumpVelocity;
+	private float jumpVelocity = 10f;
 	private bool airControl = true;
-	[HideInInspector] public bool grounded, blocking, facingRight, punchInProgress;
+	[HideInInspector] public bool grounded, blocking, punchInProgress;
 	private Rigidbody2D body;
 	private bool jump, block, isMovement, punch, kick;
 	private Animator anim;
@@ -21,66 +19,69 @@ public class FightPlayerController : MonoBehaviour
 	private int moveValue;
 	private bool canDoubleJump;
 	private bool jumpButtonDown;
-	private float doubleTapRightTimer, doubleTapLeftTimer;
-	[SerializeField] private float doubleTapDelay;
+	[HideInInspector] public bool inWall;
+	private bool isDead;
+
+	// Knockback
+	[SerializeField] private float minKnockback;
+	[SerializeField] private float maxKnockback;
+	[SerializeField] private float minKnockbackDuration;
+	[SerializeField] private float maxKnockbackDuration;
+	private float knockbackTimer;
+
+
+	// Dash
+	private float dashLenght = 0.15f;
+	private float dashSpeed = 25f;
+	private float dashTrailRate = 0.05f;
+	private float doubleTapDelay = 0.3f;
+	private float doubleTapRightTimer, doubleTapLeftTimer, doubleTapControllerTimer;
 	private bool dashing;
 	private float dashTimer;
-	[SerializeField] private float dashLenght, dashSpeed;
 	private float dashTrailTimer;
 	[SerializeField] private GameObject dashTrail;
-	[SerializeField] private float dashTrailRate;
-	public float dashPoints = 100;
 	private int lastDashPoints;
-
-	public bool canDash()
-	{
-		return Global.inventory.currentArmor.canDash;
-	}
-
-	public int minDamage()
-	{
-		int storeMinDamage;
-		storeMinDamage = 90 * Global.statsManager.damage() / 100;
-		if(storeMinDamage >= 1) return storeMinDamage;
-		else return 1;
-	}
-
-	public int maxDamage()
-	{
-		int storeMaxDamage;
-		storeMaxDamage = 110 * Global.statsManager.damage() / 100;
-		if(storeMaxDamage >= 1) return storeMaxDamage;
-		else return 1;
-	}
+	[HideInInspector] public float dashPoints;
+	private bool preBlock;
+	private SpriteRenderer spriteRenderer;
+	private Material originalMaterial;
 
 	private void Awake()
 	{
-		Global.fightPlayer = gameObject;
 		body = GetComponent<Rigidbody2D>();
-		Global.fightPlayerController = this;
 		flashEffect = GetComponent<SimpleFlash>();
 		pixelSnapper = GetComponent<PixelSnapper>();
 		anim = GetComponent<Animator>();
 		StartMovement();
-	}
-
-	private void Start()
-	{
 		Global.playerHealthBar.SetHealth(1, 1);
+		spriteRenderer = GetComponent<SpriteRenderer>();
+		originalMaterial = spriteRenderer.material;
+		anim.updateMode = AnimatorUpdateMode.Normal;
 	}
 
 	private void Update() 
 	{
-		RefreshInput();
-		pixelSnapper.PixelSnap();
+		if(knockbackTimer > 0) knockbackTimer -= Time.deltaTime;
+
+		if(knockbackTimer < 0) knockbackTimer = 0;
+
+		if(Global.gameState == GameState.FightPaused) body.velocity = Vector2.zero;
+
+		if(Global.gameState != GameState.Fighting) return;
+
 		Move(false);
+		RefreshInput();
 	}
 
 	private void FixedUpdate()
-	{
+	{ 
+		if(Global.gameState == GameState.FightPaused) body.velocity = Vector2.zero;
+
+		if(Global.gameState != GameState.Fighting) return;
+
 		Move(true);
 
-		if(canDash() == true)
+		if(CanDash() == true)
 		{
 			if(dashPoints < 100)
 			{
@@ -94,13 +95,13 @@ public class FightPlayerController : MonoBehaviour
 			else if(dashPoints < 50) Global.dashIcon.sprite = Global.dashIcon2;
 		}
 	}
-	#endregion
 
-	#region Movement
 	private void RefreshInput()
 	{
 		if(Global.gameState != GameState.Fighting) return;
+
 		if(isMovement == false) return;
+
 		if(dashing == true) return;
 
 		if(grounded == true && punchInProgress == false)
@@ -119,12 +120,12 @@ public class FightPlayerController : MonoBehaviour
 		if(block == false)
 		{
 			if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == false) horizontalMove = 0;
-			else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == false) horizontalMove = 1 * Global.statsManager.runSpeed();
-			else if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == true) horizontalMove = -1 * Global.statsManager.runSpeed();
+			else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == false) horizontalMove = 1 * Global.statsManager.GetRunSpeed();
+			else if(Global.inputManager.GetKey("Right") == false && Global.inputManager.GetKey("Left") == true) horizontalMove = -1 * Global.statsManager.GetRunSpeed();
 			else if(Global.inputManager.GetKey("Right") == true && Global.inputManager.GetKey("Left") == true) horizontalMove = 0;
 
-			if(Input.GetAxis("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.runSpeed();
-			else if(Input.GetAxis("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.runSpeed();
+			if(Input.GetAxis("Horizontal") > 0) horizontalMove = 1 * Global.statsManager.GetRunSpeed();
+			else if(Input.GetAxis("Horizontal") < 0) horizontalMove = -1 * Global.statsManager.GetRunSpeed();
 		}
 		else
 		{
@@ -148,32 +149,39 @@ public class FightPlayerController : MonoBehaviour
 			jumpButtonDown = false;
 		}
 
-		if(canDash() == false) return;
+		if(CanDash() == false) return;
 
 		if(punchInProgress == false)
 		{
 			bool doubleTapRight = false;
+			bool doubleTapLeft = false;
+			bool doubleTapController = false;
 		
-			if(Input.GetKeyDown(KeyCode.D))
+			if(Global.inputManager.GetKeyDown("Right"))
 			{
 				if(Time.time < doubleTapRightTimer + doubleTapDelay) doubleTapRight = true;
 				doubleTapRightTimer = Time.time;
 			}
 		
-			if(doubleTapRight == true) Dash();
-
-			bool doubleTapLeft = false;
-		
-			if(Input.GetKeyDown(KeyCode.A))
+			if(Global.inputManager.GetKeyDown("Left"))
 			{
 				if(Time.time < doubleTapLeftTimer + doubleTapDelay) doubleTapLeft = true;
 				doubleTapLeftTimer = Time.time;
 			}
+
+			if(Input.GetButtonDown("Dash"))
+			{
+				if(Time.time < doubleTapControllerTimer + doubleTapDelay) doubleTapController = true;
+				doubleTapControllerTimer = Time.time;
+			}
 		
-			if(doubleTapLeft == true) Dash();
+			if(doubleTapRight == true) Dash();
+			else if(doubleTapLeft == true) Dash();
+			else if(doubleTapController == true) Dash();
 		}
 	}
 
+	#region Dash
 	private void Dash()
 	{
 		if(dashPoints < 50) return;
@@ -186,22 +194,52 @@ public class FightPlayerController : MonoBehaviour
 		anim.SetTrigger("Dash");
 	}
 
+	public bool CanDash()
+	{
+		return Global.inventory.currentArmor.canDash;
+	}
+
+	private void DashTrail()
+	{
+		if(dashTrailTimer <= Time.time)
+		{
+			GameObject dashTrailInstance = Instantiate(dashTrail, transform);
+			dashTrailInstance.transform.parent = Global.particleParentObject;
+			dashTrailTimer = Time.time + dashTrailRate;
+		}
+	}
+	#endregion
+
+	#region Movement
 	private void Move(bool inputFixedUpdate)
 	{
+		if(isDead == true) return;
+
+		pixelSnapper.PixelSnap();
+
 		if(dashing == false)
 		{
-			pixelSnapper.PixelSnap();
-
 			if(grounded == true || airControl == true)
 			{
-				if(facingRight == true) anim.SetFloat("AnimSpeed", body.velocity.x);
-				else if(facingRight == false) anim.SetFloat("AnimSpeed", body.velocity.x * -1);
-				else anim.SetFloat("AnimSpeed", 0);
+				anim.SetFloat("AnimSpeed", 0);
 
-				body.velocity = new Vector2(move * 10f, body.velocity.y);
+				if(knockbackTimer <= 0)
+				{
+					body.velocity = new Vector2(move * 10f, body.velocity.y);
 
-				if(move > 0 && !facingRight) Flip();
-				else if(move < 0 && facingRight) Flip();
+					if(body.velocity.x > 0.1 || body.velocity.x < -0.1) anim.SetFloat("AnimSpeed", 1);
+				}
+				else if(knockbackTimer > 0)
+				{
+					var enemy = Global.currentEnemy.GetComponent<Enemy>();
+					var knockbackProgress = knockbackTimer / enemy.GetKnockbackDuration();
+
+					if(enemy.GetFacingSide() == FacingSide.Right) body.velocity = new Vector2((enemy.GetKnockback() * knockbackProgress) + move * 10f, body.velocity.y);
+					else if(enemy.GetFacingSide() == FacingSide.Left) body.velocity = new Vector2((enemy.GetKnockback() * -1 * knockbackProgress) + move * 10f, body.velocity.y);
+				}
+
+				if(move > 0 && GetFacingSide() == FacingSide.Left) Flip();
+				else if(move < 0 && GetFacingSide() == FacingSide.Right) Flip();
 			}
 
 			if(grounded == false)
@@ -223,10 +261,7 @@ public class FightPlayerController : MonoBehaviour
 			{
 				anim.SetBool("Grounded", true);
 
-				if(block == true && blocking == false)
-				{
-					Block();
-				}
+				if(block == true && blocking == false && preBlock == false) Block();
 
 				if(blocking == false && punchInProgress == false)
 				{
@@ -242,7 +277,7 @@ public class FightPlayerController : MonoBehaviour
 					grounded = true;
 				}
 
-				if(Global.statsManager.canDoubleJump() == true) canDoubleJump = true;
+				if(Global.statsManager.GetCanDoubleJump() == true) canDoubleJump = true;
 			}
 
 			if(jump == true)
@@ -268,14 +303,8 @@ public class FightPlayerController : MonoBehaviour
 		{
 			if(dashTimer > Time.time)
 			{
-				if(facingRight == true)
-				{
-					body.velocity = (Vector2.right * dashSpeed) / 100 * lastDashPoints;
-				}
-				else if(facingRight == false)
-				{
-					body.velocity = (Vector2.left * dashSpeed) / 100 * lastDashPoints;
-				}
+				if(GetFacingSide() == FacingSide.Right) body.velocity = (Vector2.right * dashSpeed) / 100 * lastDashPoints;
+				else if(GetFacingSide() == FacingSide.Left) body.velocity = (Vector2.left * dashSpeed) / 100 * lastDashPoints;
 
 				DashTrail();
 			}
@@ -285,16 +314,16 @@ public class FightPlayerController : MonoBehaviour
 				body.velocity = Vector2.zero;
 			}
 		}
-	}
 
-	private void DashTrail()
+		if(inWall == true) anim.SetFloat("AnimSpeed", 0);
+	}
+	
+	public FacingSide GetFacingSide()
 	{
-		if(dashTrailTimer <= Time.time)
-		{
-			GameObject dashTrailInstance = Instantiate(dashTrail, transform);
-			dashTrailInstance.transform.parent = Global.particleParentObject;
-			dashTrailTimer = Time.time + dashTrailRate;
-		}
+		if(gameObject.transform.localScale.x == 1) return FacingSide.Right;
+		else if(gameObject.transform.localScale.x == -1) return FacingSide.Left;
+
+		throw new System.Exception();
 	}
 
 	public void Landed()
@@ -308,8 +337,6 @@ public class FightPlayerController : MonoBehaviour
 
 	private void Flip()
 	{
-		facingRight = !facingRight;
-
 		Vector3 theScale = transform.localScale;
 		theScale.x *= -1;
 		transform.localScale = theScale;
@@ -318,7 +345,6 @@ public class FightPlayerController : MonoBehaviour
 	public void ResetDirection()
 	{
 		transform.localScale = new Vector3(1, 1, 1);
-		facingRight = true;
 	}
 
 	public void StartMovement()
@@ -360,6 +386,7 @@ public class FightPlayerController : MonoBehaviour
 	{
 		StopMovement();
 		blocking = true;
+		preBlock = false;
 	}
 
 	private void BlockOff()
@@ -370,96 +397,73 @@ public class FightPlayerController : MonoBehaviour
 	private void Block()
 	{
 		anim.SetTrigger("Block");
+		preBlock = true;
+	}
+	
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.CompareTag("Wall")) inWall = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if(other.CompareTag("Wall")) inWall = false;
+    }
+	
+	public void FightStart()
+	{
+		anim.SetTrigger("Idle");
+		grounded = true;
+		anim.SetFloat("AnimSpeed", 0);
+		horizontalMove = 0f;
+		move = 0f;
+	}
+
+	public void FightEnd()
+	{
+		anim.SetFloat("AnimSpeed", 0);
+		horizontalMove = 0f;
+		move = 0f;
 	}
 	#endregion
 
-	#region Attack
-	private void LPunch()
+	#region Attack | HP | Damage
+	public int GetHPpercentage()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		anim.SetTrigger("LPunch");
-		punchInt = punchInt + 1;
+		return Global.statsManager.currentHP * 100 / Global.statsManager.GetMaxHP();
 	}
 
-	private void RPunch()
+	public float GetKnockback()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		anim.SetTrigger("RPunch");
-		punchInt = punchInt + 1;
+		return maxKnockback - (Global.currentEnemy.GetComponent<Enemy>().GetHPpercentage() * ((maxKnockback - minKnockback) / 100));
 	}
 
-	private void LKick()
+	public float GetKnockbackDuration()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		anim.SetTrigger("LKick");
-		kickInt = kickInt + 1;
+		return maxKnockbackDuration - (Global.currentEnemy.GetComponent<Enemy>().GetHPpercentage() * ((maxKnockbackDuration - minKnockbackDuration) / 100));
 	}
 
-	private void RKick()
+	private int GetMinDamage()
 	{
-		StartCoroutine(CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		anim.SetTrigger("RKick");
-		kickInt = kickInt + 1;
+		var storeMinDamage = 90 * Global.statsManager.GetDamage() / 100;
+
+		if(storeMinDamage >= 1) return storeMinDamage;
+		else return 1;
 	}
 
-	private void JumpLPunch()
+	private int GetMaxDamage()
 	{
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		anim.SetTrigger("JumpLPunch");
-		punchInt = punchInt + 1;
-		PauseAirMovement();
+		var storeMaxDamage = 110 * Global.statsManager.GetDamage() / 100; 
+
+		if(storeMaxDamage >= 1) return storeMaxDamage;
+		else return 1;
 	}
 
-	private void JumpRPunch()
+	public int GetDamage()
 	{
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		anim.SetTrigger("JumpRPunch");
-		punchInt = punchInt + 1;
-		PauseAirMovement();
-	}
-
-	private void JumpLKick()
-	{
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		anim.SetTrigger("JumpLKick");
-		kickInt = kickInt + 1;
-		PauseAirMovement();
+		return Random.Range(GetMinDamage(), GetMaxDamage() + 1);
 	}
 	
-	private void JumpRKick()
-	{
-		StartCoroutine(CoJumpAttack());
-		punchInProgress = true;
-		anim.SetTrigger("JumpRKick");
-		kickInt = kickInt + 1;
-		PauseAirMovement();
-	}
-
-	private IEnumerator CoNonJumpAttack()
-	{
-		yield return new WaitForSeconds(0.25f);
-		punchInProgress = false;
-		StartMovement();
-	}
-
-	private IEnumerator CoJumpAttack()
-	{
-		yield return new WaitForSeconds(0.25f);
-		punchInProgress = false;
-		StartMovement();
-	}
-
 	private void CoAttack(string attackPoint)
 	{
 		if(attackPoint == "lPunch") Attack(lPunchAttackPoint);
@@ -472,10 +476,10 @@ public class FightPlayerController : MonoBehaviour
 
 	private void Attack(Transform attackPoint)
 	{
-		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.attackRange(), enemyLayers);
-		
-		float randomRange = Random.value;
-		bool isCritical()
+		Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, Global.statsManager.GetAttackRange(), enemyLayers);
+		var randomRange = Random.value;
+
+		bool IsCritical()
 		{
 			if(randomRange <= 0.05f) return true;
 			else return false;
@@ -485,71 +489,82 @@ public class FightPlayerController : MonoBehaviour
 		{
 			if(enemy.transform.parent.gameObject.GetComponent<Enemy>() != null)
 			{
-				if(isCritical() == false)
+				if(IsCritical() == false)
 				{
-					enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage
-					(Random.Range(minDamage(), maxDamage() + 1), Global.statsManager.shakeIntensity(), 
-					Global.statsManager.shakeTime(), Global.statsManager.hitFlashDuration(), attackPoint, Global.statsManager.hitParticle(), false);
+					enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(attackPoint, false);
 				}
-				else if(isCritical() == true)
+				else if(IsCritical() == true)
 				{
-					enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage
-					((Random.Range(minDamage(), maxDamage() + 1)) * 2, Global.statsManager.shakeIntensity() * 2,
-					Global.statsManager.shakeTime(), Global.statsManager.hitFlashDuration(), attackPoint, Global.statsManager.hitParticle(), true);
+					enemy.transform.parent.gameObject.GetComponent<Enemy>().TakeDamage(attackPoint, true);
 				}
 			}
 		}
 	}
-	#endregion
 
-	#region Damage
-	public void TakeDamage(int inputDamage, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle, GameObject enemy)
+	public void TakeDamage(Enemy enemy, Transform inputHitAttackPoint)
 	{
 		if(blocking == false)
 		{
-			float calculateDefense = Global.statsManager.defense();
-			float calculateDamageToTake = inputDamage - (inputDamage * (calculateDefense / 100)); 
+			float calculateDefense = Global.statsManager.GetDefense();
+			float calculateDamageToTake = enemy.GetDamage() - (enemy.GetDamage() * (calculateDefense / 100)); 
 			int damageToTake = Mathf.RoundToInt(calculateDamageToTake);
 
 			// HP
 			Global.statsManager.currentHP -= damageToTake;
-			if(Global.statsManager.currentHP <= 0) Die();
 
-			// Flash, shake, sound...
-			flashEffect.duration = inputHitFlashDuration;
-			flashEffect.Flash();
-			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
-			RefreshHPBar();
-			Global.audioManager.Play("hit");
-			Global.fightForegroundAnim.SetTrigger("hit");
-
-			// Hit particle
-			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
-			hitParticleInstance.transform.parent = Global.particleParentObject;
-			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
-			int randomRotate = Random.Range(0, 4);
-			switch(randomRotate)
+			if(Global.statsManager.currentHP <= 0) 
 			{
-				case 0: 
-					hitParticleInstance.transform.Rotate(0, 0, 0);
-					break;
-				case 1:
-					hitParticleInstance.transform.Rotate(0, 0, 90);
-					break;
-				case 2:
-					hitParticleInstance.transform.Rotate(0, 0, 180);
-					break;
-				case 3:
-					hitParticleInstance.transform.Rotate(0, 0, 270);
-					break;
+				Die();
+				isDead = true;
 			}
 
-			// Damage text
-			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticlePlayerPos) as GameObject;
-			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
-			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
-			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
-			$"<cspace={Global.defaultTextSpacing}><font=hpyellow><color=yellow>{damageToTake.ToString()}";
+			// Flash, shake, sound...
+			if(isDead == false)
+			{
+				flashEffect.Flash();
+				Global.gameManager.ShakeCamera(enemy.GetShakeIntensity(), enemy.GetShakeDuration());
+				RefreshHPBar();
+
+				var randomSound = Random.Range(0, 3);
+				
+				if(randomSound == 0) Global.audioManager.Play("hit1");
+				else if(randomSound == 1) Global.audioManager.Play("hit2");
+				else if(randomSound == 2) Global.audioManager.Play("hit3");
+
+				Global.fightForegroundAnim.SetTrigger("hit");
+
+				// Hit particle
+				GameObject hitParticleInstance = Instantiate(enemy.GetHitParticle(), inputHitAttackPoint) as GameObject;
+				hitParticleInstance.transform.parent = Global.particleParentObject;
+				hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
+				var randomRotate = Random.Range(0, 4);
+
+				switch(randomRotate)
+				{
+					case 0: 
+						hitParticleInstance.transform.Rotate(0, 0, 0);
+						break;
+					case 1:
+						hitParticleInstance.transform.Rotate(0, 0, 90);
+						break;
+					case 2:
+						hitParticleInstance.transform.Rotate(0, 0, 180);
+						break;
+					case 3:
+						hitParticleInstance.transform.Rotate(0, 0, 270);
+						break;
+				}
+
+				// Damage text
+
+				GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticlePlayerPos) as GameObject;
+				damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
+				damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
+				damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().SetText(Global.GetSpacing() + "<font=hpyellow><color=yellow>" + damageToTake.ToString());
+
+				// Knockback
+				knockbackTimer = enemy.GetKnockbackDuration();
+			}
 		}
 		else if(blocking == true)
 		{
@@ -560,12 +575,111 @@ public class FightPlayerController : MonoBehaviour
 	private void Die()
 	{
 		RefreshHPBar();
+		anim.SetTrigger("Die");
+		Time.timeScale = 0;
+		Global.fightRoom.SetActive(false);
+		Global.currentEnemy.SetActive(false);
+		Global.particleParentObject.gameObject.SetActive(false);
+		anim.updateMode = AnimatorUpdateMode.UnscaledTime;
+	}
+
+	private void GameOver()
+	{
 		SceneManager.LoadScene("GameOver");
+		Time.timeScale = 1;
 	}
 
 	public void RefreshHPBar()
 	{
-		Global.playerHealthBar.SetHealth(Global.statsManager.maxHP(), Global.statsManager.currentHP);
+		Global.playerHealthBar.SetHealth(Global.statsManager.GetMaxHP(), Global.statsManager.currentHP);
+	}
+	#endregion
+
+	#region Punches and kicks
+	private void LPunch()
+	{
+		anim.SetTrigger("LPunch");
+		StartCoroutine(CoNonJumpAttack());
+		Punch();
+	}
+
+	private void RPunch()
+	{
+		anim.SetTrigger("RPunch");
+		StartCoroutine(CoNonJumpAttack());
+		Punch();
+	}
+
+	private void LKick()
+	{
+		anim.SetTrigger("LKick");
+		StartCoroutine(CoNonJumpAttack());
+		Kick();
+	}
+
+	private void RKick()
+	{
+		anim.SetTrigger("RKick");
+		StartCoroutine(CoNonJumpAttack());
+		Kick();
+	}
+
+	private void JumpLPunch()
+	{
+		anim.SetTrigger("JumpLPunch");
+		StartCoroutine(CoJumpAttack());
+		Punch();
+	}
+
+	private void JumpRPunch()
+	{
+		anim.SetTrigger("JumpRPunch");
+		StartCoroutine(CoJumpAttack());
+		Punch();
+	}
+
+	private void JumpLKick()
+	{
+		anim.SetTrigger("JumpLKick");
+		StartCoroutine(CoJumpAttack());
+		Kick();
+	}
+	
+	private void JumpRKick()
+	{
+		anim.SetTrigger("JumpRKick");
+		StartCoroutine(CoJumpAttack());
+		Kick();
+	}
+
+	private void Punch()
+	{
+		punchInProgress = true;
+		punchInt += 1;
+	}
+
+	private void Kick()
+	{
+		punchInProgress = true;
+		kickInt += 1;
+	}
+
+	private IEnumerator CoNonJumpAttack()
+	{
+		PauseAirMovement();
+
+		yield return new WaitForSeconds(0.25f);
+		punchInProgress = false;
+		StartMovement();
+	}
+
+	private IEnumerator CoJumpAttack()
+	{
+		StopMovement();
+
+		yield return new WaitForSeconds(0.25f);
+		punchInProgress = false;
+		StartMovement();
 	}
 	#endregion
 }

@@ -1,21 +1,10 @@
 using UnityEngine;
-using System.Collections;
-using UnityEngine.UI;
 using Yarn.Unity;
 
 [RequireComponent (typeof (SpriteRenderer))]
 
 public class DialogueFace : MonoBehaviour
 {
-    private SpriteRenderer spriteRenderer;
-
-    private void Awake()
-    {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-    }
-
-    [SerializeField] private TextSize textSize;
-    [SerializeField] private Sprite dialogueOptionsSprite;
     [System.Serializable]
     public struct SpriteInfo {
         public string name;
@@ -23,7 +12,15 @@ public class DialogueFace : MonoBehaviour
         public string TextSize;
     }
 
+    private SpriteRenderer spriteRenderer;
+    [SerializeField] private TextSize textSize;
+    [SerializeField] private Sprite dialogueOptionsSprite;
     public SpriteInfo[] sprites;
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
 
     [YarnCommand("setsprite")]
     public void UseSprite(string spriteName) 
@@ -31,14 +28,8 @@ public class DialogueFace : MonoBehaviour
         Sprite s = null;
         foreach(var info in sprites)
         {
-            if(info.TextSize == "normal")
-            {
-                textSize.Normal();
-            }
-            else if(info.TextSize == "portrait")
-            {
-                textSize.Portrait();
-            }
+            if(info.TextSize == "normal") textSize.Normal();
+            else if(info.TextSize == "portrait") textSize.Portrait();
 
             if(info.name == spriteName)
             {
@@ -47,7 +38,8 @@ public class DialogueFace : MonoBehaviour
             }
         }
 
-        if(s == null) {
+        if(s == null) 
+        {
             Debug.LogErrorFormat("Can't find sprite named {0}!", spriteName);
             return;
         }

@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 8713481834973831934}
   - component: {fileID: 8713481834973831935}
   - component: {fileID: 6518420512911809936}
-  - component: {fileID: 6326976921992977922}
   m_Layer: 0
   m_Name: Transition
-  m_TagString: Untagged
+  m_TagString: DebugSprite
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -46,8 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b7c08ab5f296074d9321652d690258c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  transX: 0
-  transY: 0
+  transition: {x: 0, y: 0}
+  sideOut: 0
 --- !u!61 &8713481834973831935
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -112,8 +111,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1480114101
-  m_SortingLayer: 2
+  m_SortingLayerID: 948128701
+  m_SortingLayer: 3
   m_SortingOrder: 150
   m_Sprite: {fileID: 21300000, guid: c157250805ed243448b1d7fc1b097c1a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -126,15 +125,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &6326976921992977922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8713481834973831932}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53f55c0a10a29444e8aaa6b5db0508a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

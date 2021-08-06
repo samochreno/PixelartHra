@@ -1,10 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyPrefab : MonoBehaviour
 {
-    #region Variables
 	private Enemy enemy;
     private SimpleFlash flashEffect;
     private bool punchInProgress, blocking, playerInRange, isMovement;
@@ -14,10 +12,11 @@ public class EnemyPrefab : MonoBehaviour
     private Rigidbody2D body;
     private float move, horizontalMove, moveValue;
 	private PixelSnapper pixelSnapper;
-	private Transform playerPos;
 	private FightPlayerController fightPlayerController;
 	[SerializeField] private Sprite faceNormal, faceDamaged, faceDead;
 	private bool isDead;
+	private GameObject player;
+	private float knockbackTimer;
 
     private void Awake()
     {
@@ -27,11 +26,11 @@ public class EnemyPrefab : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
 		Global.enemyHealthBar.SetHealth(1, 1);
 		pixelSnapper = GetComponent<PixelSnapper>();
-		playerPos = Global.fightPlayer.transform;
 		fightPlayerController = Global.fightPlayerController;
 		RefreshFace();
 		ResetDirection();
 		StartMovement();
+		player = Global.fightPlayer;
     }
 
 	private void FixedUpdate()
@@ -41,126 +40,83 @@ public class EnemyPrefab : MonoBehaviour
 			AI();
 			RandomAI();
 		}
+		else if(isDead == true)
+		{
+			body.velocity = Vector2.zero;
+		}
 	}
 
 	private void Update()
 	{
 		pixelSnapper.PixelSnap();
+
+		if(knockbackTimer > 0) knockbackTimer -= Time.deltaTime;
+
+		if(knockbackTimer < 0) knockbackTimer = 0;
 	}
-    #endregion
 
-    #region Damage
-    public void _TakeDamage(int inputDamage, float inputShakeIntensity, float inputShakeTime, float inputHitFlashDuration, Transform inputHitAttackPoint, GameObject inputHitParticle, bool inputIsCritical)
-    {
-		if(isDead == true) return;
-
-		if(blocking == false)
-		{
-			// HP
-			enemy.currentHP -= inputDamage;
-			if(enemy.currentHP <= 0) Die();
-
-			// Flash, shake, sound...
-			flashEffect.duration = inputHitFlashDuration;
-			flashEffect.Flash();
-			Global.gameManager.ShakeCamera(inputShakeIntensity, inputShakeTime);
-			Global.enemyHealthBar.SetHealth(enemy.maxHP, enemy.currentHP);
-			if(inputIsCritical == false) Global.audioManager.Play("hit");
-			else if(inputIsCritical == true) Global.audioManager.Play("critHit");
-			
-			// Hit particle
-			GameObject hitParticleInstance = Instantiate(inputHitParticle, inputHitAttackPoint) as GameObject;
-			hitParticleInstance.transform.parent = Global.particleParentObject.transform;
-			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
-			int randomRotate = Random.Range(0, 4);
-			switch(randomRotate)
-			{
-				case 0: 
-					hitParticleInstance.transform.Rotate(0, 0, 0);
-					break;
-				case 1:
-					hitParticleInstance.transform.Rotate(0, 0, 90);
-					break;
-				case 2:
-					hitParticleInstance.transform.Rotate(0, 0, 180);
-					break;
-				case 3:
-					hitParticleInstance.transform.Rotate(0, 0, 270);
-					break;
-			}
-
-			// Damage text
-			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticleEnemyPos) as GameObject;
-			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
-			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
-			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = 
-			$"<cspace={Global.defaultTextSpacing}><font=hpyellow><color=yellow>{inputDamage.ToString()}";
-			RefreshFace();
-		}
-		else if(blocking == true)
-		{
-			Global.audioManager.Play("blockhit");
-		}
-    }
-
-    private void Die()
-    {
-		Global.statsManager.xp += enemy.xpDrop;
-		Global.statsManager.gold += enemy.goldDrop;
-        anim.SetTrigger("Die");
-		isDead = true;
-		RefreshFace();
-		Global.gameManager.FightEnd();
-    }
-
-	private int minDamage()
+	private void RefreshFace()
 	{
-		int storeMinDamage;
-		storeMinDamage = 90 * enemy.damage / 100;
-		if(storeMinDamage >= 1) return storeMinDamage;
-		else return 1;
-	}
-	
-	private int maxDamage()
-	{
-		int storeMaxDamage;
-		storeMaxDamage = 110 * enemy.damage / 100;
-		if(storeMaxDamage >= 1) return storeMaxDamage;
-		else return 1;
+		if(enemy.GetHPpercentage() >= 50) Global.enemyFace.sprite = faceNormal;
+		else if(enemy.GetHPpercentage() < 50 && isDead == false) Global.enemyFace.sprite = faceDamaged;
+		else if(isDead == true) Global.enemyFace.sprite = faceDead;
 	}
 
-	private int HPpercentage()
-	{
-		return enemy.currentHP * 100 / enemy.maxHP;
-	}
-    #endregion
-
-    #region Movement and AI
+	#region Movement and AI
     private void AI()
     {
-		if(Vector2.Distance(playerPos.position, transform.position) < enemy.range) playerInRange = true;
-		else playerInRange = false;
-
 		if(punchInProgress == false && blocking == false && isMovement == true && Global.gameState == GameState.Fighting)
 		{	
-			if(playerPos.position.x - transform.position.x >= enemy.range * -1 && playerPos.position.x - transform.position.x <= enemy.range) moveValue = 0;
-			else if(playerPos.position.x - transform.position.x > enemy.range) moveValue = 1;
-			else if(playerPos.position.x - transform.position.x < enemy.range) moveValue = -1;
 
-			if(blocking == false)
+			if(player.transform.position.x - transform.position.x >= enemy.range * -1 && player.transform.position.x - transform.position.x <= enemy.range) moveValue = 0;
+			else if(player.transform.position.x - transform.position.x > enemy.range) moveValue = 1;
+			else if(player.transform.position.x - transform.position.x < enemy.range) moveValue = -1;
+
+			if(blocking == false && punchInProgress == false)
 			{
-				if(playerPos.position.x - transform.position.x > 0) FlipToRight();
+				if(player.transform.position.x - transform.position.x > 0) FlipToRight();
 				else FlipToLeft();
 			}
 			
 			horizontalMove = moveValue * enemy.runSpeed;
 			move = horizontalMove * Time.fixedDeltaTime;
-			body.velocity = new Vector2(move * 10f, body.velocity.y);
+
+			anim.SetFloat("AnimSpeed", 0);
+			anim.SetBool("Knockback", false);
+
+			if(knockbackTimer <= 0)
+			{
+				body.velocity = new Vector2(move * 10f, body.velocity.y);
+
+				if(body.velocity.x > 0.1 || body.velocity.x < -0.1) anim.SetFloat("AnimSpeed", 1);
+			}
+			else if(knockbackTimer > 0)
+			{
+				anim.SetBool("Knockback", true);
+
+				var knockbackProgress = knockbackTimer / fightPlayerController.GetKnockbackDuration();
+				if(fightPlayerController.GetFacingSide() == FacingSide.Right) body.velocity = new Vector2((fightPlayerController.GetKnockback() * knockbackProgress), body.velocity.y);
+				else if(fightPlayerController.GetFacingSide() == FacingSide.Left) body.velocity = new Vector2((fightPlayerController.GetKnockback() * -1 * knockbackProgress), body.velocity.y);
+			}
 		}
 
 		if(punchInProgress == true && enemy.grounded == true)
 		{
 			moveValue = 0;
+		}
+
+		if((blocking == true || punchInProgress == true) && enemy.grounded == true)
+		{
+			if(knockbackTimer <= 0)
+			{
+				body.velocity = Vector2.zero;
+			}
+			else if(knockbackTimer > 0)
+			{
+				var knockbackProgress = knockbackTimer / fightPlayerController.GetKnockbackDuration();
+				if(fightPlayerController.GetFacingSide() == FacingSide.Right) body.velocity = new Vector2((fightPlayerController.GetKnockback() * knockbackProgress), body.velocity.y);
+				else if(fightPlayerController.GetFacingSide() == FacingSide.Left) body.velocity = new Vector2((fightPlayerController.GetKnockback() * -1 * knockbackProgress), body.velocity.y);
+			}
 		}
 
 		anim.SetBool("Grounded", enemy.grounded);
@@ -171,8 +127,8 @@ public class EnemyPrefab : MonoBehaviour
 		if(Global.gameState == GameState.Fighting) anim.SetBool("Movement", true);
 		else if(Global.gameState != GameState.Fighting) anim.SetBool("Movement", false);
 
-		if(moveValue != 0 && punchInProgress == false && blocking == false && isMovement == true && Global.gameState == GameState.Fighting) anim.SetFloat("AnimSpeed", 1);
-		else anim.SetFloat("AnimSpeed", 0);
+		if(Vector2.Distance(player.transform.position, transform.position) < enemy.range) playerInRange = true;
+		else playerInRange = false;
     }
 
 	private void RandomAI()
@@ -246,88 +202,85 @@ public class EnemyPrefab : MonoBehaviour
 	}
     #endregion
 
-	#region Attack
-	public void LPunch()
-	{
-		StartCoroutine(_CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		punchInt = punchInt + 1;
-	}
+	#region Attack | HP | Damage
+    public void _TakeDamage(Transform inputHitAttackPoint, bool inputIsCritical)
+    {
+		if(isDead == true) return;
 
-	public void RPunch()
-	{
-		StartCoroutine(_CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		punchInt = punchInt + 1;
-	}
+		if(blocking == false)
+		{
+			var inputDamage = fightPlayerController.GetDamage();
 
-	public void LKick()
-	{
-		StartCoroutine(_CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		kickInt = kickInt + 1;
-	}
+			// HP
+			enemy.currentHP -= inputDamage;
 
-	public void RKick()
-	{
-		StartCoroutine(_CoNonJumpAttack());
-		StopMovement();
-		punchInProgress = true;
-		kickInt = kickInt + 1;
-	}
+			if(enemy.currentHP <= 0) Die();
 
-	public void JumpLPunch()
-	{
-		Jump();
-		StartCoroutine(_CoJumpAttack());
-		punchInProgress = true;
-		punchInt = punchInt + 1;
-		PauseAirMovement();
-	}
+			// Flash, shake, sound...
+			flashEffect.Flash();
+			Global.gameManager.ShakeCamera(Global.statsManager.GetShakeIntensity(), Global.statsManager.GetShakeDuration());
+			Global.enemyHealthBar.SetHealth(enemy.maxHP, enemy.currentHP);
 
-	public void JumpRPunch()
-	{
-		Jump();
-		StartCoroutine(_CoJumpAttack());
-		punchInProgress = true;
-		punchInt = punchInt + 1;
-		PauseAirMovement();
-	}
+			if(inputIsCritical == false)
+			{
+				var randomSound = Random.Range(0, 3);
+				
+				if(randomSound == 0) Global.audioManager.Play("hit1");
+				else if(randomSound == 1) Global.audioManager.Play("hit2");
+				else if(randomSound == 2) Global.audioManager.Play("hit3");
+			}
+			else if(inputIsCritical == true)
+			{
+				Global.audioManager.Play("critHit");
+			}
+			
+			// Hit particle
+			GameObject hitParticleInstance = Instantiate(Global.statsManager.GetHitParticle(), inputHitAttackPoint) as GameObject;
+			hitParticleInstance.transform.parent = Global.particleParentObject.transform;
+			hitParticleInstance.GetComponent<PixelSnapper>().PixelSnap();
+			int randomRotate = Random.Range(0, 4);
 
-	public void JumpLKick()
-	{
-		Jump();
-		StartCoroutine(_CoJumpAttack());
-		punchInProgress = true;
-		kickInt = kickInt + 1;
-		PauseAirMovement();
-	}
-	
-	public void JumpRKick()
-	{
-		Jump();
-		StartCoroutine(_CoJumpAttack());
-		punchInProgress = true;
-		kickInt = kickInt + 1;
-		PauseAirMovement();
-	}
+			switch(randomRotate)
+			{
+				case 0: 
+					hitParticleInstance.transform.Rotate(0, 0, 0);
+					break;
+				case 1:
+					hitParticleInstance.transform.Rotate(0, 0, 90);
+					break;
+				case 2:
+					hitParticleInstance.transform.Rotate(0, 0, 180);
+					break;
+				case 3:
+					hitParticleInstance.transform.Rotate(0, 0, 270);
+					break;
+			}
 
-	private IEnumerator _CoNonJumpAttack()
-	{
-		yield return new WaitForSeconds(0.25f);
-		punchInProgress = false;
-		StartMovement();
-	}
+			// Damage text
+			GameObject damageParticleInstance = Instantiate(Global.damageParticle, Global.damageParticleEnemyPos) as GameObject;
+			damageParticleInstance.transform.SetParent(Global.fightCameraFollowParticles.transform);
+			damageParticleInstance.transform.GetChild(0).GetComponent<Animator>().Play("Damage");
+			damageParticleInstance.transform.GetChild(0).GetComponent<TMPro.TextMeshPro>().text = Global.GetSpacing() + "<font=hpyellow><color=yellow>" + inputDamage.ToString();
+			RefreshFace();
 
-	private IEnumerator _CoJumpAttack()
-	{
-		yield return new WaitForSeconds(0.25f);
-		punchInProgress = false;
-		StartMovement();
-	}
+			// Knockback
+			knockbackTimer = fightPlayerController.GetKnockbackDuration();
+		}
+		else if(blocking == true)
+		{
+			Global.audioManager.Play("blockhit");
+		}
+    }
+
+    private void Die()
+    {
+		Global.statsManager.AddXP(enemy.xpDrop);
+		Global.statsManager.gold += enemy.goldDrop;
+        anim.SetTrigger("Die");
+		isDead = true;
+		RefreshFace();
+		Global.gameManager.FightEnd();
+    }
 
 	public void CoAttack(string attackPoint)
 	{
@@ -351,28 +304,97 @@ public class EnemyPrefab : MonoBehaviour
 			case "punchRJump":
 				Attack(jumpRPunchAttackPoint);
 				break;
-			default:
-				Debug.LogError("Incorrect attack point string in an animation event.");
-				break;
 		}
 	}
 
 	private void Attack(Transform attackPoint)
 	{
 		Collider2D[] players = Physics2D.OverlapCircleAll(attackPoint.position, enemy.attackPointRange, Global.fightPlayerLayers);
-        foreach(Collider2D player in players) 
+        foreach(Collider2D player in players)
         {
-			player.transform.parent.gameObject.GetComponent<FightPlayerController>().TakeDamage(Random.Range(minDamage(), maxDamage() + 1), enemy.camShakeIntensity, enemy.camShakeDuration, enemy.hitFlashDuration, attackPoint, enemy.hitParticle, gameObject);
+			player.transform.parent.gameObject.GetComponent<FightPlayerController>().TakeDamage(enemy, attackPoint);
         }
 	}
     #endregion
 
-	#region Faces
-	private void RefreshFace()
+	#region Punches and kicks
+	public void LPunch()
 	{
-		if(HPpercentage() >= 50) Global.enemyFace.sprite = faceNormal;
-		else if(HPpercentage() < 50 && isDead == false) Global.enemyFace.sprite = faceDamaged;
-		else if(isDead == true) Global.enemyFace.sprite = faceDead;
+		StartCoroutine(_CoNonJumpAttack());
+		Punch();
+	}
+
+	public void RPunch()
+	{
+		StartCoroutine(_CoNonJumpAttack());
+		Punch();
+	}
+
+	public void LKick()
+	{
+		StartCoroutine(_CoNonJumpAttack());
+		Kick();
+	}
+
+	public void RKick()
+	{
+		StartCoroutine(_CoNonJumpAttack());
+		Kick();
+	}
+
+	public void JumpLPunch()
+	{
+		StartCoroutine(_CoJumpAttack());
+		Punch();
+	}
+
+	public void JumpRPunch()
+	{
+		StartCoroutine(_CoJumpAttack());
+		Punch();
+	}
+
+	public void JumpLKick()
+	{
+		StartCoroutine(_CoJumpAttack());
+		Kick();
+	}
+	
+	public void JumpRKick()
+	{
+		StartCoroutine(_CoJumpAttack());
+		Kick();
+	}
+
+	private void Punch()
+	{
+		punchInProgress = true;
+		punchInt += 1;
+	}
+
+	private void Kick()
+	{
+		punchInProgress = true;
+		kickInt += 1;
+	}
+
+	private IEnumerator _CoNonJumpAttack()
+	{
+		StopMovement();
+
+		yield return new WaitForSeconds(0.25f);
+		punchInProgress = false;
+		StartMovement();
+	}
+
+	private IEnumerator _CoJumpAttack()
+	{
+		Jump();
+		PauseAirMovement();
+
+		yield return new WaitForSeconds(0.25f);
+		punchInProgress = false;
+		StartMovement();
 	}
 	#endregion
 }

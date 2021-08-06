@@ -1,7 +1,6 @@
 #if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 
 [CustomEditor(typeof(Item))]
 public class ItemEditor : Editor
@@ -19,6 +18,7 @@ public class ItemEditor : Editor
         if(Item.itemType != ItemType.Empty) Item.description = EditorGUILayout.TextArea(Item.description);
 
         // Weapon
+        
         if(Item.itemType == ItemType.Weapon)
         {
             Item.damage = EditorGUILayout.IntField("Weapon's damage:", Item.damage);
@@ -26,10 +26,10 @@ public class ItemEditor : Editor
             Item.hitParticle = (GameObject) EditorGUILayout.ObjectField("Weapon's hit particle", Item.hitParticle, typeof (GameObject), false);
             Item.shakeIntensity = EditorGUILayout.FloatField("Cam shake intensity:", Item.shakeIntensity);
             Item.shakeTime = EditorGUILayout.FloatField("Cam shake duration:", Item.shakeTime);
-            Item.hitFlashDuration = EditorGUILayout.FloatField("Weapon's hit flash duration:", Item.hitFlashDuration);
         }
 
         // Armor
+
         else if(Item.itemType == ItemType.Armor)
         {
             Item.defense = EditorGUILayout.IntSlider(Item.defense, 0, 100);
@@ -37,6 +37,7 @@ public class ItemEditor : Editor
         }
 
         // Boots
+
         else if(Item.itemType == ItemType.Boots)
         {
             Item.bonusRunSpeed = EditorGUILayout.FloatField("Boots additional run speed", Item.bonusRunSpeed);
@@ -44,6 +45,7 @@ public class ItemEditor : Editor
         }
 
         // Consumable
+
         else if(Item.itemType == ItemType.Consumable)
         {
             Item.hpHeal = EditorGUILayout.IntField("Item's HP heal:", Item.hpHeal);

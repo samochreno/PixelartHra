@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class GroundCheck : MonoBehaviour
@@ -11,7 +9,6 @@ public class GroundCheck : MonoBehaviour
 
     private void Awake()
     {
-
         groundCheck = GetComponent<BoxCollider2D>();
 
 		if(bodyHitbox.offset.y > 0)
@@ -32,25 +29,16 @@ public class GroundCheck : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground")
-        {
-            fightPlayerController.Landed();
-        } 
+        if(other.gameObject.CompareTag("Ground")) fightPlayerController.Landed();
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground")
-        {
-            fightPlayerController.grounded = true;
-        }
+        if(other.gameObject.CompareTag("Ground")) fightPlayerController.grounded = true;
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Ground")
-        {
-            fightPlayerController.grounded = false;
-        }
+        if(other.gameObject.CompareTag("Ground")) fightPlayerController.grounded = false;
     }
 }
