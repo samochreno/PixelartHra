@@ -5,13 +5,23 @@ public class DebugSwitch : MonoBehaviour
 {
     [SerializeField] private GameObject roomParent;
     private string input;
-    public static DebugCommand HELP, FIGHT_START, FIGHT_END, DRAWHITBOX, FPSLOCK, SAVE, LOAD, RESET;
-    public static DebugCommand<int> GIVE;
     public List<object> commandList;
     private bool showHelp;
     private Vector2 scroll;
     private bool doDrawHitboxes;
     private bool consoleOn;
+
+    #region Commands
+    public static DebugCommand HELP;
+    public static DebugCommand FIGHT_START;
+    public static DebugCommand FIGHT_END;
+    public static DebugCommand DRAWHITBOX;
+    public static DebugCommand FPSLOCK;
+    public static DebugCommand SAVE;
+    public static DebugCommand LOAD;
+    public static DebugCommand RESET;
+    public static DebugCommand<int> GIVE;
+    #endregion
 
     private void Start()
     {
@@ -123,6 +133,11 @@ public class DebugSwitch : MonoBehaviour
         {
             Global.qualityManager.FPSLockToggle();
         }
+
+        if(Input.GetKeyDown(KeyCode.Alpha8))
+        {
+            Global.OpenSaveMenu();
+        }        
     }
 
     private void OnGUI()
@@ -135,7 +150,7 @@ public class DebugSwitch : MonoBehaviour
 
         if(showHelp == true)
         {
-            GUI.Box(new Rect(0, y, Screen.width, 100), "");
+            GUI.Box(new Rect(0, y, Screen.width, 100), string.Empty);
             Rect viewport = new Rect(0, 0, Screen.width - 30, 20 * commandList.Count);
             scroll = GUI.BeginScrollView(new Rect(0, y + 5f, Screen.width, 90), scroll, viewport);
 
@@ -157,7 +172,7 @@ public class DebugSwitch : MonoBehaviour
         if(Event.current.type == EventType.KeyDown && Event.current.character == '\n')
         {
             HandleInput();
-            input = "";
+            input = string.Empty;
         }
     }
 
@@ -168,7 +183,7 @@ public class DebugSwitch : MonoBehaviour
         if(consoleOn == true)
         {
             HandleInput();
-            input = "";
+            input = string.Empty;
         }
     }
 

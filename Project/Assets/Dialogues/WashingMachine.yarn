@@ -1,0 +1,30 @@
+title: WashingMachine.Start
+tags: 
+colorID: 0
+position: -200,-560
+---
+<<if $WashingMachine == "false">>
+    (It's a washing machine.)\n(Turn it on?)
+    -> Turn it on
+        <<wateron WashingMachine>>
+        (You turned the washing machine on.)
+        <<if $WashingMachine == "true">>
+            <<if $BathroomBath == "true">>
+                <<if $BathroomSink == "true">>
+                (Your dad isn't gonna be happy about this month's water bill.)
+                <<endif>>
+            <<endif>>
+        <<endif>>
+    -> Leave it off
+        (You didn't turn the washing machine on.)
+<<elseif $WashingMachine == "true">>
+    (It's a washing machine.)\n(Turn it off?)
+    -> Turn it off
+        <<wateroff WashingMachine>>
+        (You turned the washing machine off.)
+    -> Leave it on
+        (You didn't turn the washing machine off.)
+<<endif>>
+
+<<saveandload WashingMachine Start>>
+===

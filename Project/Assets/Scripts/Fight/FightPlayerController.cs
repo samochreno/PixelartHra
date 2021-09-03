@@ -4,22 +4,36 @@ using UnityEngine.SceneManagement;
 
 public class FightPlayerController : MonoBehaviour
 {
-	private float jumpVelocity = 10f;
-	private bool airControl = true;
-	[HideInInspector] public bool grounded, blocking, punchInProgress;
 	private Rigidbody2D body;
-	private bool jump, block, isMovement, punch, kick;
-	private Animator anim;
-	private float horizontalMove, move;
-	public Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint, doubleJumpParticlePos;
-	[SerializeField] private LayerMask enemyLayers;
-	private int punchInt, kickInt;
 	private SimpleFlash flashEffect;
 	private PixelSnapper pixelSnapper;
+	private float jumpVelocity = 10f;
+	private bool airControl = true;
+	public bool grounded { get; set; }
+	[HideInInspector] public bool blocking;
+	[HideInInspector] public bool punchInProgress;
+	private bool jump;
+	private bool block;
+	private bool isMovement;
+	private bool punch;
+	private bool kick;
+	private Animator anim;
+	private float horizontalMove;
+	private float move;
+	public Transform lPunchAttackPoint;
+	public Transform rPunchAttackPoint;
+	public Transform lKickAttackPoint;
+	public Transform rKickAttackPoint;
+	public Transform jumpLPunchAttackPoint;
+	public Transform jumpRPunchAttackPoint;
+	public Transform doubleJumpParticlePos;
+	[SerializeField] private LayerMask enemyLayers;
+	private int punchInt;
+	private int kickInt;
 	private int moveValue;
 	private bool canDoubleJump;
 	private bool jumpButtonDown;
-	[HideInInspector] public bool inWall;
+	[HideInInspector] public bool inWall { get; set; }
 	private bool isDead;
 
 	// Knockback
@@ -35,7 +49,9 @@ public class FightPlayerController : MonoBehaviour
 	private float dashSpeed = 25f;
 	private float dashTrailRate = 0.05f;
 	private float doubleTapDelay = 0.3f;
-	private float doubleTapRightTimer, doubleTapLeftTimer, doubleTapControllerTimer;
+	private float doubleTapRightTimer;
+	private float doubleTapLeftTimer;
+	private float doubleTapControllerTimer;
 	private bool dashing;
 	private float dashTimer;
 	private float dashTrailTimer;
@@ -196,7 +212,7 @@ public class FightPlayerController : MonoBehaviour
 
 	public bool CanDash()
 	{
-		return Global.inventory.currentArmor.canDash;
+		return Global.statsManager.GetCanDash();
 	}
 
 	private void DashTrail()
@@ -399,17 +415,7 @@ public class FightPlayerController : MonoBehaviour
 		anim.SetTrigger("Block");
 		preBlock = true;
 	}
-	
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if(other.CompareTag("Wall")) inWall = true;
-    }
 
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if(other.CompareTag("Wall")) inWall = false;
-    }
-	
 	public void FightStart()
 	{
 		anim.SetTrigger("Idle");
@@ -510,7 +516,7 @@ public class FightPlayerController : MonoBehaviour
 			int damageToTake = Mathf.RoundToInt(calculateDamageToTake);
 
 			// HP
-			Global.statsManager.currentHP -= damageToTake;
+			Global.statsManager.AddHP(damageToTake * -1);
 
 			if(Global.statsManager.currentHP <= 0) 
 			{

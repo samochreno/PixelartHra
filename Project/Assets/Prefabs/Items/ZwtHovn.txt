@@ -1,0 +1,17 @@
+Type: Armor
+Name: ZwtHovn
+Description: "<y>Zewtyho hovno</fc>". Pridava <y>20% DEFENSE</f></c> a <y>DASH</fc>.
+
+Damage:
+Attack range:
+Shake intensity:
+Shake time:
+Hit particle:
+
+Defense: 20
+Can dash: true
+
+Bonus run speed:
+Can double jump:
+
+HP heal:

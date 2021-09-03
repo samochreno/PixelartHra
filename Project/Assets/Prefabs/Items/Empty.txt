@@ -1,0 +1,17 @@
+Type: Weapon
+Name: Empty
+Description: "<y>Empty</fc>".
+
+Damage: 0
+Attack range: 0.3
+Shake intensity: 1
+Shake time: 0.05
+Hit particle: 0
+
+Defense:
+Can dash:
+
+Bonus run speed:
+Can double jump:
+
+HP heal:

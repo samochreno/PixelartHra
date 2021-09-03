@@ -7,13 +7,15 @@ public class Basement : MonoBehaviour
     private PathController tatkoPathController;
     private Animator tatkoAnimator;
     private Animator playerAnimator;
-    [SerializeField] private Animator skrinaAnimator, portalAnimator;
+    [SerializeField] private Animator skrinaAnimator;
+    [SerializeField] private Animator portalAnimator;
     private SpriteRenderer playerRenderer;
     [SerializeField] private GameObject blackscreen;
     [SerializeField] private Sprite screenImage;
     [SerializeField] private SpriteRenderer button;
     [SerializeField] private Sprite buttonPressed;
-    [SerializeField] private GameObject portalOff, portalOn;
+    [SerializeField] private GameObject portalOff;
+    [SerializeField] private GameObject portalOn;
 
     private void Awake()
     {
@@ -29,6 +31,7 @@ public class Basement : MonoBehaviour
     public void Enter()
     {
         Global.playerController.speed = Global.defaultPlayerSpeed * 0.85f;
+        tatkoAnimator.SetBool("Afk", true);
     }
 
     public void Exit()
@@ -38,16 +41,24 @@ public class Basement : MonoBehaviour
 
     public void Event0()
     {
+        StartCoroutine(Event1());
+    }
+
+    private IEnumerator Event1()
+    {
         Global.gameState = GameState.Dialogue;
 
-        tatkoNpcScript.LoadNode("Tatko.Event0");
-        StartCoroutine(CoDialogueStart());
+        tatkoAnimator.SetBool("Afk", false);
+        Global.playerController.animator.SetFloat("Horizontal", 0);
+        Global.playerController.animator.SetFloat("Vertical", 1);
 
+        yield return new WaitForSeconds(0.25f);
         tatkoAnimator.SetFloat("Horizontal", 0);
         tatkoAnimator.SetFloat("Vertical", -1);
 
-        Global.playerController.animator.SetFloat("Horizontal", 0);
-        Global.playerController.animator.SetFloat("Vertical", 1);
+        yield return new WaitForSeconds(0.25f);
+        tatkoNpcScript.talkToNode = "Tatko.Event0";
+        StartCoroutine(CoDialogueStart());
     }
 
     public void Event2()
@@ -234,6 +245,13 @@ public class Basement : MonoBehaviour
         Global.audioManager.Play("click");
         blackscreen.SetActive(false);
         Global.gameState = GameState.Overworld;
+
+        Global.dayNightCycle.SetDayPart(DayNightCycle.DayPart.Night);
+
+        Global.variableStorage.TempSave("KitchenSink_false");
+        Global.variableStorage.TempSave("BathroomSink_false");
+        Global.variableStorage.TempSave("BathroomBath_false");
+        Global.variableStorage.TempSave("WashingMachine_false");
     }
 
     private IEnumerator CoDialogueStart()

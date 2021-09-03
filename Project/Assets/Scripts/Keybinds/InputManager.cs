@@ -4,8 +4,14 @@ using UnityEngine;
 public class InputManager : MonoBehaviour
 {
     public Keybindings keybindings;
-    bool xAxisInUse, yAxisInUse, xAxisInUse2, yAxisInUse2;
-    public static EventHandler OnControllerLeft, OnControllerRight, OnControllerUp, OnControllerDown;
+    private bool xAxisInUse;
+    private bool yAxisInUse;
+    private bool xAxisInUse2;
+    private bool yAxisInUse2;
+    public static EventHandler OnControllerLeft;
+    public static EventHandler OnControllerRight;
+    public static EventHandler OnControllerUp;
+    public static EventHandler OnControllerDown;
 
     private void Awake()
     {
@@ -15,8 +21,11 @@ public class InputManager : MonoBehaviour
         else if(PlayerPrefs.GetInt("NewGame") == 1) InputManager.Load();
 
         if(OnControllerLeft != null) OnControllerLeft(this, EventArgs.Empty);
+
         if(OnControllerRight != null) OnControllerRight(this, EventArgs.Empty);
+
         if(OnControllerUp != null) OnControllerUp(this, EventArgs.Empty);
+        
         if(OnControllerDown != null) OnControllerDown(this, EventArgs.Empty);
     }
 

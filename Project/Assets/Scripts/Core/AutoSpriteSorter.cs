@@ -2,7 +2,7 @@
 
 public class AutoSpriteSorter : MonoBehaviour
 {
-    [SerializeField] private bool movingObject = false;
+    [SerializeField] private bool movingObject;
     private SpriteRenderer spriteRenderer;
     
     private void Start()

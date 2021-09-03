@@ -12,12 +12,6 @@ public enum FacingSide
 	Left
 }
 
-[RequireComponent(typeof(SpriteRenderer))]
-[RequireComponent(typeof(Animator))]
-[RequireComponent(typeof(SimpleFlash))]
-[RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(PixelSnapper))]
-[RequireComponent(typeof(AnimationSound))]
 public class Enemy : MonoBehaviour
 {
 	[SerializeField] private EnemyType enemyType;
@@ -42,7 +36,7 @@ public class Enemy : MonoBehaviour
 	[SerializeField] private float minKnockbackDuration;
 	[SerializeField] private float maxKnockbackDuration;
 	[SerializeField] private GameObject fightScene;
-	[HideInInspector] public bool grounded;
+	[HideInInspector] public bool grounded { get; set; }
 	[HideInInspector] public int currentHP;
 
 	private void Awake()

@@ -2,7 +2,10 @@ using UnityEngine;
 
 public class LockHPBarsToCamera : MonoBehaviour
 {
-    [SerializeField] private Transform playerBar, enemyBar, dashBar, cameraFollow;
+    [SerializeField] private Transform playerBar;
+    [SerializeField] private Transform enemyBar;
+    [SerializeField] private Transform dashBar;
+    [SerializeField] private Transform cameraFollow;
 
     private void FixedUpdate()
     {

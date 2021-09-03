@@ -27,6 +27,50 @@ namespace Febucci.UI
     public class TextAnimator : MonoBehaviour
     {
         public string textSpacing;
+        
+        private class Tag
+        {
+            public string tag;
+            public string tagReplacment;
+
+            public Tag(string tag, string tagReplacment)
+            {
+                this.tag = tag;
+                this.tagReplacment = tagReplacment;
+            }
+        }
+
+        private Tag[] tags =
+        {
+            new Tag("</fc>", "</f></c>"),
+            new Tag("<d>", "<fd><cw>"),
+            new Tag("<b>", "<fb><cb>"),
+            new Tag("<g>", "<fg><cg>"),
+            new Tag("<o>", "<fo><co>"),
+            new Tag("<p>", "<fp><cp>"),
+            new Tag("<r>", "<fr><cr>"),
+            new Tag("<w>", "<fw><cw>"),
+            new Tag("<y>", "<fy><cy>"),
+
+            new Tag("</f>", "</font>"),
+            new Tag("<fd>", "<font=hp>"),
+            new Tag("<fb>", "<font=hpblue>"),
+            new Tag("<fg>", "<font=hpgreen>"),
+            new Tag("<fo>", "<font=hporange>"),
+            new Tag("<fp>", "<font=hppurple>"),
+            new Tag("<fr>", "<font=hpred>"),
+            new Tag("<fw>", "<font=hpwhite>"),
+            new Tag("<fy>", "<font=hpyellow>"),
+
+            new Tag("</c>", "</color>"),
+            new Tag("<cb>", "<color=blue>"),
+            new Tag("<cg>", "<color=green>"),
+            new Tag("<co>", "<color=orange>"),
+            new Tag("<cp>", "<color=purple>"),
+            new Tag("<cr>", "<color=red>"),
+            new Tag("<cw>", "<color=white>"),
+            new Tag("<cy>", "<color=yellow>"),
+        };
 
         #region Types (Structs + Enums)
 
@@ -1483,7 +1527,17 @@ if (!textInfo.characterInfo[i].isVisible) continue;
                     if (tmproText.text.Length <= 0) //forces clearing the mesh during the tempFix, without the <noparse> tags
                         tAnimPlayer.ShowText("");
                     else
-                        tAnimPlayer.ShowText("<cspace=" + textSpacing + ">" + $"<noparse></noparse>{tmproText.text}");
+                    {  
+                        var handleTags = tmproText.text.Replace("\n", "\\n");
+                        handleTags = handleTags.Replace("\\n", "\n");
+
+                        foreach(Tag thisTag in tags)
+                        {
+                            handleTags = handleTags.Replace(thisTag.tag, thisTag.tagReplacment);
+                        }
+
+                        tAnimPlayer.ShowText("<cspace=" + textSpacing + ">" + "<noparse></noparse>" + handleTags);
+                    }
 #endif
 
                 }
@@ -1497,7 +1551,6 @@ if (!textInfo.characterInfo[i].isVisible) continue;
 
             if (!hasText)
                 return;
-
 
             m_time.UpdateDeltaTime(timeScale);
             m_time.IncreaseTime();

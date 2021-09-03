@@ -3,7 +3,7 @@ using UnityEngine;
 public class LockDialogueToCamera : MonoBehaviour
 {
     [SerializeField] private Transform dialogue;
-    [HideInInspector] public bool isOnTop;
+    [HideInInspector] public bool isOnTop { get; set; }
 
     private void LateUpdate()
     {

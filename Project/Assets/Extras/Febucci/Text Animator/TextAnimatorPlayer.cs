@@ -58,13 +58,13 @@ namespace Febucci.UI
             {
                 case ';':
                 case ':':
-                case ')':
                 case '-':
                 case ',': return waitMiddle;
 
                 case '!':
                 case '?':
                 case '.':
+                case ')':
                     return waitLong;
             }
 

@@ -44,15 +44,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultVariables:
-  - name: playerName
+  - name: PlayerName
     defaultValue: Player
-    currentValue: 
-    neverReset: 0
-  - name: visitedNPC2
-    defaultValue: false
     currentValue: 
     neverReset: 0
   - name: FirstFight
     defaultValue: true
+    currentValue: 
+    neverReset: 0
+  - name: KitchenSink
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: BathroomBath
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: BathroomSink
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: WashingMachine
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: InventoryEmptySlots
+    defaultValue: 10
+    currentValue: 
+    neverReset: 0
+  - name: ChocolateBarCount
+    defaultValue: 0
+    currentValue: 
+    neverReset: 0
+  - name: OvenBroken
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: BathroomWaterDialogue
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: LivingRoomLamp
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: LivingRoomLampDialogue
+    defaultValue: false
+    currentValue: 
+    neverReset: 0
+  - name: LivingRoomLampCount
+    defaultValue: 0
     currentValue: 
     neverReset: 0

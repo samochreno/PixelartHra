@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4782144944213447590}
   - component: {fileID: 5833760669454274459}
+  - component: {fileID: 5899581390141777527}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -139,7 +140,7 @@ MonoBehaviour:
   - soundName: defaulttypewriter
     isLetterSound: 1
     clip: {fileID: 8300000, guid: 0046358970f48a5409a90ba68548ae68, type: 3}
-    volume: 0.4
+    volume: 0.25
     pitch: 1
     loop: 0
     source: {fileID: 0}
@@ -185,3 +186,64 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - soundName: kitchensink
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 5ce72109eb8796b4997fe04b8ea4f171, type: 3}
+    volume: 0.3
+    pitch: 1
+    loop: 1
+    source: {fileID: 0}
+  - soundName: bathroomsink
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 5ce72109eb8796b4997fe04b8ea4f171, type: 3}
+    volume: 0.3
+    pitch: 1
+    loop: 1
+    source: {fileID: 0}
+  - soundName: bathroombath
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 5ce72109eb8796b4997fe04b8ea4f171, type: 3}
+    volume: 0.3
+    pitch: 1
+    loop: 1
+    source: {fileID: 0}
+  - soundName: washingmachine
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 45b462194df0bf9419f97a3083ead4ff, type: 3}
+    volume: 0.2
+    pitch: 1
+    loop: 1
+    source: {fileID: 0}
+  - soundName: toiletflush
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: bfc8e2a8abd813e439b93af0518a10e3, type: 3}
+    volume: 0.1
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: lightclick1
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 8d86270f4ef129844a3737008c0ffb21, type: 3}
+    volume: 0.3
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - soundName: lightclick2
+    isLetterSound: 0
+    clip: {fileID: 8300000, guid: 8b90234172cd8ef4b932f766b76d140b, type: 3}
+    volume: 0.3
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+--- !u!114 &5899581390141777527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8073001662495682176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8e3d83c0a8822479eab2a3e78f3efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

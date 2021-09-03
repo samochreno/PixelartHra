@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: 277fcdfa68711f146b68defce41fd343
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: en-US
+  stringIDs:
+  - BathroomSink-BathroomSink.Start-0
+  - BathroomSink-BathroomSink.Start-1
+  - BathroomSink-BathroomSink.Start-2
+  - BathroomSink-BathroomSink.Start-3
+  - BathroomSink-BathroomSink.Start-4
+  - BathroomSink-BathroomSink.Start-5
+  - BathroomSink-BathroomSink.Start-6
+  - BathroomSink-BathroomSink.Start-7
+  - BathroomSink-BathroomSink.Start-8
+  - BathroomSink-BathroomSink.Start-9
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: 
+  baseLanguage: {fileID: 7128917941130120860, guid: 277fcdfa68711f146b68defce41fd343,
+    type: 3}
+  localizations: []

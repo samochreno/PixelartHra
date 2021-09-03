@@ -7,16 +7,13 @@ public class PlayerController : MonoBehaviour
     #region Variables
     private Rigidbody2D body;
     public Animator animator;
-    private float playerX, playerY, playerHorizontal, playerVertical;
     public float speed;
-    [HideInInspector] public Vector2 movementDirection, movement;
-    [SerializeField] private DialogueRunner dialogueRunner;
-    [SerializeField] private HealthBar healthBar;
+    [HideInInspector] public Vector2 movementDirection;
     [HideInInspector] public GameObject lastNpc;
     [SerializeField] private GameObject interactObject;
-    public Vector2 keyboardRoomPosition;
     public Vector2 startingPosition;
     private PixelSnapper pixelSnapper;
+    public bool bathroomMirror { get; set; }
 
     private void Awake()
     {
@@ -47,6 +44,15 @@ public class PlayerController : MonoBehaviour
         }
 
         pixelSnapper.PixelSnap();
+
+        if(bathroomMirror == true)
+        {
+            Global.bathroomMirrorPlayer.position = new Vector2(transform.position.x, Global.bathroomMirrorPos.y + (Global.bathroomMirrorPos.y - transform.position.y));
+            
+            Global.bathroomMirrorAnim.SetFloat("Horizontal", animator.GetFloat("Horizontal"));
+            Global.bathroomMirrorAnim.SetFloat("Vertical", animator.GetFloat("Vertical") * -1f);
+            Global.bathroomMirrorAnim.SetBool("isMoving", animator.GetBool("isMoving"));
+        }
     }
 
     private void FixedUpdate()
@@ -129,6 +135,7 @@ public class PlayerController : MonoBehaviour
     private IEnumerator CoStopTalking()
     {
         yield return null;
+        
         if(lastNpc != null) lastNpc.GetComponent<NPCScript>().StopTalkingAnimation();
     }
 
@@ -137,28 +144,28 @@ public class PlayerController : MonoBehaviour
     #region Save
     public void Save()
     {
-        PlayerPrefs.SetFloat("playerX", transform.position.x);
-        PlayerPrefs.SetFloat("playerY", transform.position.y);
+        PlayerPrefs.SetFloat("PlayerX", transform.position.x);
+        PlayerPrefs.SetFloat("PlayerY", transform.position.y);
 
-        PlayerPrefs.SetFloat("playerHorizontal", animator.GetFloat("Horizontal"));
-        PlayerPrefs.SetFloat("playerVertical", animator.GetFloat("Vertical"));
+        PlayerPrefs.SetFloat("PlayerHorizontal", animator.GetFloat("Horizontal"));
+        PlayerPrefs.SetFloat("PlayerVertical", animator.GetFloat("Vertical"));
     }
 
     public void Load()
     {
-        transform.position = new Vector2(PlayerPrefs.GetFloat("playerX"), PlayerPrefs.GetFloat("playerY"));
+        transform.position = new Vector2(PlayerPrefs.GetFloat("PlayerX"), PlayerPrefs.GetFloat("PlayerY"));
 
-        animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("playerHorizontal"));
-        animator.SetFloat("Vertical", PlayerPrefs.GetFloat("playerVertical"));
+        animator.SetFloat("Horizontal", PlayerPrefs.GetFloat("PlayerHorizontal"));
+        animator.SetFloat("Vertical", PlayerPrefs.GetFloat("PlayerVertical"));
     }
 
     public void Reset()
     {
-        PlayerPrefs.SetFloat("playerX", keyboardRoomPosition.x);
-        PlayerPrefs.SetFloat("playerY", keyboardRoomPosition.y);
+        PlayerPrefs.SetFloat("PlayerX", Global.keyboardRoomPos.x);
+        PlayerPrefs.SetFloat("PlayerY", Global.keyboardRoomPos.y);
 
-        PlayerPrefs.SetFloat("playerHorizontal", 0);
-        PlayerPrefs.SetFloat("playerVertical", 0);
+        PlayerPrefs.SetFloat("PlayerHorizontal", 0);
+        PlayerPrefs.SetFloat("PlayerVertical", 0);
     }
     #endregion
 }

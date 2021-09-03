@@ -12,6 +12,9 @@ public class UpdateWhenInRange : MonoBehaviour
             case "ItemDescription":
                 other.gameObject.GetComponent<ItemDescription>().isOnScreen = true;
                 break;
+            case "Interactable":
+                other.gameObject.GetComponent<ItemDescription>().isOnScreen = true;
+                break;
         }
     }
 
@@ -23,6 +26,9 @@ public class UpdateWhenInRange : MonoBehaviour
                 other.gameObject.GetComponent<NPCScript>().isOnScreen = false;
                 break;
             case "ItemDescription":
+                other.gameObject.GetComponent<ItemDescription>().isOnScreen = false;
+                break;
+            case "Interactable":
                 other.gameObject.GetComponent<ItemDescription>().isOnScreen = false;
                 break;
         }

@@ -8,7 +8,7 @@ public class DialogueEvent : MonoBehaviour
 
     public void Event()
     {
-        npcScript.LoadNode(npcScript.characterName + "." + nodeToLoad);
+        npcScript.talkToNode = npcScript.characterName + "." + nodeToLoad;
         StartCoroutine(CoDialogueStart());
     }
 

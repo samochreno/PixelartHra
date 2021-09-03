@@ -2,12 +2,22 @@ using UnityEngine;
 using Febucci.UI;
 using System;
 using TMPro;
+using Yarn.Unity;
 
 public class Inventory : MonoBehaviour
 {
     #region Variables
-    public Item[] globalItems;
-    public Item currentWeapon, currentArmor, currentBoots;
+    [System.Serializable]
+    private class DataItem
+    {
+        public TextAsset data;
+        public Item item;
+    }
+    [SerializeField] private DataItem[] globalItems;
+    [SerializeField] private GameObject[] hitParticles;
+    public Item currentWeapon { get; private set; }
+    public Item currentArmor { get; private set; }
+    public Item currentBoots { get; private set; }
 
     [System.Serializable]
     private class PlaceAndItem
@@ -17,55 +27,91 @@ public class Inventory : MonoBehaviour
     }
 
     [SerializeField] private PlaceAndItem[] currentItems;
-    [SerializeField] private GameObject box, statsBox, inventoryBox, quitGameBox, controlsBox, usingItemObject, infoBox;
-    [SerializeField] private Item emptyItem;
+    [SerializeField] private GameObject box;
+    [SerializeField] private GameObject statsBox;
+    [SerializeField] private GameObject inventoryBox;
+    [SerializeField] private GameObject quitGameBox;
+    [SerializeField] private GameObject controlsBox;
+    [SerializeField] private GameObject usingItemObject;
+    [SerializeField] private GameObject infoBox;
 
     [System.Serializable]
     private class UIItem
     {
         public Item item;
         public int ID;
-        public int itemLeft, itemRight, itemUp, itemDown;
         public TextMeshPro text;
+        public int itemLeft;
+        public int itemRight;
+        public int itemUp;
+        public int itemDown;
     }
 
     private UIItem defaultUIItem;
     private UIItem currentUIItem;
     [SerializeField] private UIItem[] uiItems;
-    private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
-    private bool isInBox, isInStatsBox, isInInventoryBox, isInQuitGameBox, isInControlsBox;
+
+    private enum InventoryState
+    {
+        None,
+        Box,
+        Stats,
+        Inventory,
+        Quit,
+        Controls
+    }
+
+    private InventoryState state = InventoryState.None;
 
     [System.Serializable]
     private class BoxButton
     {
         public string buttonName;
-        public string buttonUp, buttonDown;
         public TextMeshPro text;
+        public string buttonUp;
+        public string buttonDown;
     }
 
     private BoxButton defaultBoxButton;
     private BoxButton currentBoxButton;
     [SerializeField] private BoxButton[] boxButtons;
     private int quitChoiceInt;
-    [SerializeField] private TextMeshPro quitChoice1, quitChoice2;
+    [SerializeField] private TextMeshPro quitChoice1;
+    [SerializeField] private TextMeshPro quitChoice2;
     private bool isInUsingItem;
-    [SerializeField] private TextMeshPro usingItem1, usingItem2, usingItem3;
-    private int usingItemInt;
     private bool isInInfoBox;
+    [SerializeField] private TextMeshPro usingItem1;
+    [SerializeField] private TextMeshPro usingItem2;
+    [SerializeField] private TextMeshPro usingItem3;
+    private int usingItemInt;
     public bool infoIsTyping { private get; set; }
     [SerializeField] private TextAnimator infoAnimator;
     [SerializeField] private TextAnimatorPlayer infoAnimatorPlayer;
     [SerializeField] private TextMeshPro infoText;
-    private bool droppedItem;
-    [SerializeField] private TextMeshPro weaponText, damageText, armorText, bootsText, runspeedText, defenseText, maxHpText, currentHpText, currentLvText, nextLvText, goldText, xpText;
-    
+    [SerializeField] private TextMeshPro weaponText;
+    [SerializeField] private TextMeshPro damageText;
+    [SerializeField] private TextMeshPro armorText;
+    [SerializeField] private TextMeshPro bootsText;
+    [SerializeField] private TextMeshPro runspeedText;
+    [SerializeField] private TextMeshPro defenseText;
+    [SerializeField] private TextMeshPro maxHpText;
+    [SerializeField] private TextMeshPro currentHpText;
+    [SerializeField] private TextMeshPro currentLvText;
+    [SerializeField] private TextMeshPro nextLvText;
+    [SerializeField] private TextMeshPro goldText;
+    [SerializeField] private TextMeshPro xpText;
+
+
     [System.Serializable]
     private class KeybindButton
     {
         public string keyName;
         public KeyCode keyCode;
-        public string keybindLeft, keybindRight, keybindUp, keybindDown;
         public TextMeshPro text;
+        public string keybindLeft;
+        public string keybindRight;
+        public string keybindUp;
+        public string keybindDown;
     }
 
     private KeybindButton currentKeybindButton;
@@ -81,27 +127,9 @@ public class Inventory : MonoBehaviour
 
     [SerializeField] private KeyCodeName[] keyCodes;
     [SerializeField] private TextMeshPro[] keybindTexts;
-    [SerializeField] private HealthBar hpBar, lvBar;
-
-    private void Awake()
-    {
-        infoAnimator.textSpacing = Global.defaultTextSpacing;
-        infoBox.SetActive(false);
-        usingItemObject.SetActive(false);
-        box.SetActive(false);
-        statsBox.SetActive(false);
-        inventoryBox.SetActive(false);
-        quitGameBox.SetActive(false);
-        controlsBox.SetActive(false);
-        defaultUIItem = uiItems[0];
-        defaultUIItem.item = currentItems[0].item;
-        defaultBoxButton = boxButtons[0];
-
-        for(int i = 0; i < currentItems.Length; i += 1)
-        {
-            currentItems[i].placeInList = i;
-        }
-    }
+    [SerializeField] private HealthBar hpBar;
+    [SerializeField] private HealthBar lvBar;
+    private int itemCount;
 
     private void OnEnable()
     {
@@ -139,6 +167,31 @@ public class Inventory : MonoBehaviour
         Down();
     }
 
+    private void Awake()
+    {
+        infoAnimator.textSpacing = Global.defaultTextSpacing;
+        infoBox.SetActive(false);
+        usingItemObject.SetActive(false);
+        box.SetActive(false);
+        statsBox.SetActive(false);
+        inventoryBox.SetActive(false);
+        quitGameBox.SetActive(false);
+        controlsBox.SetActive(false);
+        defaultUIItem = uiItems[0];
+        defaultUIItem.item = currentItems[0].item;
+        defaultBoxButton = boxButtons[0];
+
+        for(int i = 0; i < currentItems.Length; i += 1)
+        {
+            currentItems[i].placeInList = i;
+        }
+
+        foreach(DataItem thisItem in globalItems)
+        {
+            thisItem.item = DataToItem(thisItem.data);
+        }
+    }
+
     private void Update()
     {
         UpdateUI();
@@ -146,6 +199,101 @@ public class Inventory : MonoBehaviour
     #endregion
     
     #region Core code
+    private Item DataToItem(TextAsset inputData) // Parser
+    {
+            var cleanText = inputData.text;
+            cleanText = cleanText.Replace("Type:", string.Empty);
+            cleanText = cleanText.Replace("Name:", string.Empty);
+            cleanText = cleanText.Replace("Description:", string.Empty);
+            cleanText = cleanText.Replace("Damage:", string.Empty);
+            cleanText = cleanText.Replace("Attack range:", string.Empty);
+            cleanText = cleanText.Replace("Shake intensity:", string.Empty);
+            cleanText = cleanText.Replace("Shake time:", string.Empty);
+            cleanText = cleanText.Replace("Hit particle:", string.Empty);
+            cleanText = cleanText.Replace("Defense:", string.Empty);
+            cleanText = cleanText.Replace("Can dash:", string.Empty);
+            cleanText = cleanText.Replace("Bonus run speed:", string.Empty);
+            cleanText = cleanText.Replace("Can double jump:", string.Empty);
+            cleanText = cleanText.Replace("HP heal:", string.Empty);
+
+            var lines = cleanText.Split(char.Parse("\n"));
+
+            ItemType type;                                                                               
+
+            switch(lines[0].Trim())
+            {
+                case "Weapon":
+                    type = ItemType.Weapon;
+                    break;
+                case "Armor":
+                    type = ItemType.Armor;
+                    break;
+                case "Boots":
+                    type = ItemType.Boots;
+                    break;
+                case "Consumable":
+                    type = ItemType.Consumable;
+                    break;
+                default:
+                    throw new System.Exception();
+            }
+
+            var itemName = lines[1].Trim();
+
+            var description = lines[2].Trim();
+
+            var dash = false;
+
+            if(lines[11].Trim() == "true") dash = true;
+
+            var doubleJump = false;
+
+            if(lines[14].Trim() == "true") doubleJump = true;
+
+
+            var damage = 0;
+
+            if(string.IsNullOrWhiteSpace(lines[4]) == false) damage = int.Parse(lines[4]);
+
+            var range = 0f;
+            
+            if(string.IsNullOrWhiteSpace(lines[5]) == false) range = float.Parse(lines[5]);
+            
+            var intensity = 0f;
+
+            if(string.IsNullOrWhiteSpace(lines[6]) == false) intensity = float.Parse(lines[6]);
+
+            var shakeTime = 0f;
+
+            if(string.IsNullOrWhiteSpace(lines[7]) == false) shakeTime = float.Parse(lines[7]);
+
+            var hitParticle = 0;
+
+            if(string.IsNullOrWhiteSpace(lines[8]) == false) hitParticle = int.Parse(lines[8]);
+
+            var defense = 0;
+
+            if(string.IsNullOrWhiteSpace(lines[10]) == false) defense = int.Parse(lines[10]);
+
+            var runspeed = 0f;
+
+            if(string.IsNullOrWhiteSpace(lines[13]) == false) runspeed = float.Parse(lines[13]);
+
+            var heal = 0;
+
+            if(string.IsNullOrWhiteSpace(lines[16]) == false) heal = int.Parse(lines[16]);
+
+            itemCount += 1;
+
+            return new Item(itemCount - 1, type, itemName, description, damage, range, hitParticle, intensity, shakeTime, defense, dash, runspeed, doubleJump, heal);
+    }
+
+    [YarnCommand("additem")]
+    public void YarnAddItem(string inputItemID)
+    {
+        AddItem(int.Parse(inputItemID), 1);
+    }
+
     public void AddItem(int inputItemID, int inputItemCount)
     {
         if(GetCurrentEmptySlots() >= inputItemCount)
@@ -167,16 +315,23 @@ public class Inventory : MonoBehaviour
         {
             Debug.LogError("Not enough inventory space");
         }
+
+        Global.variableStorage.TempSave("InventoryEmptySlots_" + GetCurrentEmptySlots().ToString());
     }
 
-    private Item GetItem(int inputID)
+    public Item GetItem(int inputID)
     {
-        foreach(Item thisGlobalItem in globalItems)
-        {
-            if(thisGlobalItem.itemID == inputID) return thisGlobalItem;
-        }
+        return globalItems[inputID].item;
+    }
 
-        return null;
+    public Item GetCurrentItem(int inputSlot)
+    {
+        return currentItems[inputSlot].item;
+    }
+
+    private string GetItemDescription(int inputID)
+    {
+        return globalItems[inputID].item.description;
     }
 
     public int GetCurrentEmptySlots()
@@ -215,6 +370,8 @@ public class Inventory : MonoBehaviour
         currentWeapon = GetItem(PlayerPrefs.GetInt("WeaponIDSave"));
         currentArmor = GetItem(PlayerPrefs.GetInt("ArmorIDSave"));
         currentBoots = GetItem(PlayerPrefs.GetInt("BootsIDSave"));
+
+        Global.variableStorage.TempSave("InventoryEmptySlots_" + GetCurrentEmptySlots().ToString());
     }
 
     public void Reset()
@@ -312,7 +469,7 @@ public class Inventory : MonoBehaviour
             }
             else if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
             {
-                if(isInBox == true)
+                if(state == InventoryState.Box)
                 {
                     Global.audioManager.Play("confirm");
 
@@ -333,7 +490,7 @@ public class Inventory : MonoBehaviour
                         OpenQuitGame();
                     }
                 }
-                else if(isInQuitGameBox == true)
+                else if(state == InventoryState.Quit)
                 {
                     Global.audioManager.Play("confirm");
 
@@ -347,13 +504,13 @@ public class Inventory : MonoBehaviour
                         BackToBox();
                     }
                 }
-                else if(isInStatsBox == true)
+                else if(state == InventoryState.Stats)
                 {
                     Global.audioManager.Play("confirm");
 
                     BackToBox();
                 }
-                else if(isInControlsBox == true)
+                else if(state == InventoryState.Controls)
                 {
                     if(isBindingButton == false)
                     {
@@ -362,7 +519,7 @@ public class Inventory : MonoBehaviour
                         OpenBindingKey();
                     }
                 }
-                else if(isInInventoryBox == true)
+                else if(state == InventoryState.Inventory)
                 {
                     if(currentUIItem.item.itemID != 0 && isInUsingItem == false)
                     {
@@ -395,12 +552,8 @@ public class Inventory : MonoBehaviour
                         infoBox.SetActive(false);
                         isInInfoBox = false;
 
-                        if(droppedItem == true)
-                        {
-                            droppedItem = false;
-                            isInUsingItem = false;
-                            usingItemObject.SetActive(false);
-                        }
+                        isInUsingItem = false;
+                        usingItemObject.SetActive(false);
                     }
                     else if(isInUsingItem == true && isInInfoBox == true && infoIsTyping == true)
                     {
@@ -411,13 +564,13 @@ public class Inventory : MonoBehaviour
             }
             else if(Global.inputManager.GetKeyDown("Cancel") || Input.GetButtonDown("Cancel"))
             {
-                if(isInInventoryBox == true && isInUsingItem == false && isInInfoBox == false || isInStatsBox == true || isInQuitGameBox == true)
+                if(state == InventoryState.Inventory && isInUsingItem == false && isInInfoBox == false || state == InventoryState.Stats || state == InventoryState.Quit)
                 {
                     Global.audioManager.Play("confirm");
 
                     BackToBox();
                 }
-                else if(isInBox == true)
+                else if(state == InventoryState.Box)
                 {
                     TabOff();
                 }
@@ -436,19 +589,15 @@ public class Inventory : MonoBehaviour
                     infoBox.SetActive(false);
                     isInInfoBox = false;
 
-                    if(droppedItem == true)
-                    {
-                        droppedItem = false;
-                        isInUsingItem = false;
-                        usingItemObject.SetActive(false);
-                    }
+                    isInUsingItem = false;
+                    usingItemObject.SetActive(false);
                 }
                 else if(isInUsingItem == true && isInInfoBox == true && infoIsTyping == true)
                 {
                     infoAnimatorPlayer.SkipTypewriter();
                     infoIsTyping = false;
                 }
-                else if(isInControlsBox == true && isBindingButton == false)
+                else if(state == InventoryState.Controls && isBindingButton == false)
                 {
                     Global.audioManager.Play("confirm");
 
@@ -460,7 +609,7 @@ public class Inventory : MonoBehaviour
 
     private void ColorLetters()
     {
-        if(isInInventoryBox == true)
+        if(state == InventoryState.Inventory)
         {
             if(isInUsingItem == false)
             {
@@ -488,7 +637,7 @@ public class Inventory : MonoBehaviour
                         }
                         else if(currentUIItem.ID != thisItem.ID)
                         {
-                            thisItem.text.color = new Color32(100, 100, 100, 255);
+                            thisItem.text.color = Global.darkGrey;
                             thisItem.text.font = Global.hp;
                         }
                     }
@@ -568,7 +717,7 @@ public class Inventory : MonoBehaviour
 
         }
 
-        if(isInBox == true)
+        if(state == InventoryState.Box)
         {
             foreach(BoxButton thisButton in boxButtons)
             {
@@ -585,7 +734,7 @@ public class Inventory : MonoBehaviour
             }
         }
         
-        if(isInStatsBox == true)
+        if(state == InventoryState.Stats)
         {
             foreach(BoxButton thisButton in boxButtons)
             {
@@ -594,7 +743,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInControlsBox == true)
+        if(state == InventoryState.Controls)
         {
             foreach(BoxButton thisButton in boxButtons)
             {
@@ -636,7 +785,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInQuitGameBox == true)
+        if(state == InventoryState.Quit)
         {
             if(quitChoiceInt == 1)
             {
@@ -678,7 +827,8 @@ public class Inventory : MonoBehaviour
         RefreshInventory();
         currentBoxButton = defaultBoxButton;
         box.SetActive(true);
-        isInBox = true;
+        state = InventoryState.Box;
+        BackToBox();
     }
 
     private void TabOff()
@@ -688,20 +838,17 @@ public class Inventory : MonoBehaviour
         Global.gameState = GameState.Overworld;
 
         box.SetActive(false);
-        isInBox = false;
         statsBox.SetActive(false);
-        isInStatsBox = false;
         inventoryBox.SetActive(false);
-        isInInventoryBox = false;
         quitGameBox.SetActive(false);
-        isInQuitGameBox = false;
         controlsBox.SetActive(false);
-        isInControlsBox = false;
         usingItemObject.SetActive(false);
         isInUsingItem = false;
         infoText.ClearMesh(true);
         infoBox.SetActive(false);
         isInInfoBox = false;
+
+        state = InventoryState.None;
     }
 
     public void PlayDefaultLetterSound()
@@ -720,8 +867,7 @@ public class Inventory : MonoBehaviour
 
     private void OpenInventory()
     {
-        isInBox = false;
-        isInInventoryBox = true;
+        state = InventoryState.Inventory;
         currentUIItem = defaultUIItem;
         inventoryBox.SetActive(true);
         defaultUIItem.item = currentItems[0].item;
@@ -729,8 +875,7 @@ public class Inventory : MonoBehaviour
 
     private void OpenQuitGame()
     {
-        isInBox = false;
-        isInQuitGameBox = true;
+        state = InventoryState.Quit;
         quitGameBox.SetActive(true);
         quitChoiceInt = 1;
     }
@@ -738,8 +883,7 @@ public class Inventory : MonoBehaviour
     private void OpenControls()
     {
         currentKeybindButton = keybindButtons[0];
-        isInBox = false;
-        isInControlsBox = true;
+        state = InventoryState.Controls;
         controlsBox.SetActive(true);
         RefreshControls();
     }
@@ -792,8 +936,8 @@ public class Inventory : MonoBehaviour
         {
             if(key.keyCode == inputKey)
             {
-                if(key.customName == "") return key.keyCode.ToString();
-                else if(key.customName != "") return key.customName;
+                if(key.customName == string.Empty) return key.keyCode.ToString();
+                else if(key.customName != string.Empty) return key.customName;
             }
             else continue;
         }
@@ -803,14 +947,13 @@ public class Inventory : MonoBehaviour
 
     private void OpenStats()
     {
-        isInBox = false;
-        isInStatsBox = true;
+        state = InventoryState.Stats;
         statsBox.SetActive(true);
 
         if(currentArmor.itemID == 0)
         {
             armorText.font = Global.hp;
-            armorText.color = new Color32(100, 100, 100, 255);
+            armorText.color = Global.darkGrey;
         }
         else
         {
@@ -821,7 +964,7 @@ public class Inventory : MonoBehaviour
         if(currentBoots.itemID == 0)
         {
             bootsText.font = Global.hp;
-            bootsText.color = new Color32(100, 100, 100, 255);
+            bootsText.color = Global.darkGrey;
         }
         else
         {
@@ -832,7 +975,7 @@ public class Inventory : MonoBehaviour
         if(currentWeapon.itemID == 0)
         {
             weaponText.font = Global.hp;
-            weaponText.color = new Color32(100, 100, 100, 255);
+            weaponText.color = Global.darkGrey;
         }
         else
         {
@@ -897,17 +1040,16 @@ public class Inventory : MonoBehaviour
     {
         isInInfoBox = true;
         infoBox.SetActive(true);
-        infoText.SetText(currentUIItem.item.description);
+        infoText.SetText(GetItemDescription(currentUIItem.item.itemID));
     }
 
     private void DropItem(int placeInInventoryInput)
     {
         isInInfoBox = true;
         infoBox.SetActive(true);
-        infoText.SetText("You dropped " + Global.q + "<color=yellow><font=hpyellow>" + currentItems[placeInInventoryInput].item.itemName + "</color></font>" + Global.q + " .");
-        currentItems[placeInInventoryInput].item = emptyItem;
+        infoText.SetText("You dropped " + Global.q + "<y>" + currentItems[placeInInventoryInput].item.itemName + "</fc>" + Global.q + ".");
+        currentItems[placeInInventoryInput].item = GetItem(0);
         RefreshInventory();
-        droppedItem = true;
     }
 
     private void UseItem(int placeInInventoryInput)
@@ -916,37 +1058,32 @@ public class Inventory : MonoBehaviour
 
         if(currentUIItem.item.itemType == ItemType.Armor)
         {
-            if(currentArmor.itemID == 0) droppedItem = true;
-            infoText.SetText("You equipped " + Global.q + "<color=yellow><font=hpyellow>" + currentItems[placeInInventoryInput].item.itemName + "</color></font>" + Global.q + ".");
+            infoText.SetText("You equipped " + Global.q + "<y>" + currentItems[placeInInventoryInput].item.itemName + "</fc>" + Global.q + ".");
             storageItem = currentArmor;
             currentArmor = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
-            if(Global.statsManager.currentHP > Global.statsManager.GetMaxHP()) Global.statsManager.currentHP = Global.statsManager.GetMaxHP();
         }
         else if(currentUIItem.item.itemType == ItemType.Boots)
         {
-            if(currentBoots.itemID == 0) droppedItem = true;
-            infoText.SetText("You equipped " + Global.q + "<color=yellow><font=hpyellow>" + currentItems[placeInInventoryInput].item.itemName + "</color></font>" + Global.q + ".");
+            infoText.SetText("You equipped " + Global.q + "<y>" + currentItems[placeInInventoryInput].item.itemName + "</fc>" + Global.q + ".");
             storageItem = currentBoots;
             currentBoots = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
         }
         else if(currentUIItem.item.itemType == ItemType.Weapon)
         {
-            if(currentWeapon.itemID == 0) droppedItem = true;
-            infoText.SetText("You equipped " + Global.q + "<color=yellow><font=hpyellow>" + currentItems[placeInInventoryInput].item.itemName + "</color></font>" + Global.q + ".");
+            infoText.SetText("You equipped " + Global.q + "<y>" + currentItems[placeInInventoryInput].item.itemName + "</fc>" + Global.q + ".");
             storageItem = currentWeapon;
             currentWeapon = currentItems[placeInInventoryInput].item;
             currentItems[placeInInventoryInput].item = storageItem;
         }
         else if(currentUIItem.item.itemType == ItemType.Consumable)
         {
-            droppedItem = true;
-            infoText.SetText("You consumed " + Global.q + "<color=yellow><font=hpyellow>" + currentItems[placeInInventoryInput].item.itemName + "</color></font>" + Global.q + ".");
+            infoText.SetText("You consumed " + Global.q + "<y>" + currentItems[placeInInventoryInput].item.itemName + "</fc>" + Global.q + ".");
             if(Global.statsManager.currentHP + currentItems[placeInInventoryInput].item.hpHeal < Global.statsManager.GetMaxHP())
-            Global.statsManager.currentHP = Global.statsManager.currentHP + currentItems[placeInInventoryInput].item.hpHeal;
+            Global.statsManager.AddHP(currentItems[placeInInventoryInput].item.hpHeal);
             else Global.statsManager.MaxOutHP();
-            currentItems[placeInInventoryInput].item = emptyItem;
+            currentItems[placeInInventoryInput].item = GetItem(0);
         }
 
         isInInfoBox = true;
@@ -956,11 +1093,7 @@ public class Inventory : MonoBehaviour
 
     private void BackToBox()
     {
-        isInBox = true;
-        isInInventoryBox = false;
-        isInStatsBox = false;
-        isInQuitGameBox = false;
-        isInControlsBox = false;
+        state = InventoryState.Box;
         isInUsingItem = false;
         isInInfoBox = false;
         inventoryBox.SetActive(false);
@@ -975,11 +1108,12 @@ public class Inventory : MonoBehaviour
     private void Left()
     {
         if(Global.gameState != GameState.Inventory) return;
-        if(isInStatsBox == true || isInInfoBox == true || isInBox == true) return;
+
+        if(state == InventoryState.Stats || isInInfoBox == true || state == InventoryState.Box || isBindingButton == true) return;
 
         Global.audioManager.Play("switch");
 
-        if(isInInventoryBox == true && isInUsingItem == false)
+        if(state == InventoryState.Inventory && isInUsingItem == false)
         {
             foreach(UIItem thisItem in uiItems)
             {
@@ -991,7 +1125,7 @@ public class Inventory : MonoBehaviour
             }
         }
         
-        if(isInQuitGameBox == true)
+        if(state == InventoryState.Quit)
         {
             if(quitChoiceInt == 1)
             {
@@ -1019,7 +1153,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInControlsBox == true && isBindingButton == false)
+        if(state == InventoryState.Controls && isBindingButton == false)
         {
             foreach(KeybindButton thisButton in keybindButtons)
             {
@@ -1035,11 +1169,12 @@ public class Inventory : MonoBehaviour
     private void Right()
     {
         if(Global.gameState != GameState.Inventory) return;
-        if(isInStatsBox == true || isInInfoBox == true || isInBox == true) return;
+
+        if(state == InventoryState.Stats || isInInfoBox == true || state == InventoryState.Box || isBindingButton == true) return;
 
         Global.audioManager.Play("switch");
 
-        if(isInInventoryBox == true && isInUsingItem == false)
+        if(state == InventoryState.Inventory && isInUsingItem == false)
         {
             foreach(UIItem thisItem in uiItems)
             {
@@ -1051,7 +1186,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInQuitGameBox == true)
+        if(state == InventoryState.Quit)
         {
             if(quitChoiceInt == 1)
             {
@@ -1079,7 +1214,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInControlsBox == true && isBindingButton == false)
+        if(state == InventoryState.Controls && isBindingButton == false)
         {
             foreach(KeybindButton thisButton in keybindButtons)
             {
@@ -1095,11 +1230,12 @@ public class Inventory : MonoBehaviour
     private void Up()
     {
         if(Global.gameState != GameState.Inventory) return;
-        if(isInStatsBox == true || isInInfoBox == true || isInUsingItem == true || isInQuitGameBox == true) return;
+
+        if(state == InventoryState.Stats || isInInfoBox == true || isInUsingItem == true || state == InventoryState.Quit || isBindingButton == true) return;
 
         Global.audioManager.Play("switch");
 
-        if(isInInventoryBox == true && isInUsingItem == false)
+        if(state == InventoryState.Inventory && isInUsingItem == false)
         {
             foreach(UIItem thisItem in uiItems)
             {
@@ -1111,7 +1247,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInBox == true)
+        if(state == InventoryState.Box)
         {
             foreach(BoxButton thisButton in boxButtons)
             {
@@ -1123,7 +1259,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInControlsBox == true && isBindingButton == false)
+        if(state == InventoryState.Controls && isBindingButton == false)
         {
             foreach(KeybindButton thisButton in keybindButtons)
             {
@@ -1138,12 +1274,13 @@ public class Inventory : MonoBehaviour
 
     private void Down()
     {
-        if(Global.gameState != GameState.Inventory) return;
-        if(isInStatsBox == true || isInInfoBox == true || isInUsingItem == true || isInQuitGameBox == true) return;
+        if(Global.gameState != GameState.Inventory) return; 
+
+        if(state == InventoryState.Stats || isInInfoBox == true || isInUsingItem == true || state == InventoryState.Quit || isBindingButton == true) return;
 
         Global.audioManager.Play("switch");
 
-        if(isInInventoryBox == true && isInUsingItem == false)
+        if(state == InventoryState.Inventory && isInUsingItem == false)
         {
             foreach(UIItem thisItem in uiItems)
             {
@@ -1155,7 +1292,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInBox == true)
+        if(state == InventoryState.Box)
         {
             foreach(BoxButton thisButton in boxButtons)
             {
@@ -1167,7 +1304,7 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        if(isInControlsBox == true && isBindingButton == false)
+        if(state == InventoryState.Controls && isBindingButton == false)
         {
             foreach(KeybindButton thisButton in keybindButtons)
             {

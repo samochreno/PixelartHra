@@ -9,14 +9,17 @@ public class MenuManager : MonoBehaviour
     public class Button
     {
         public string button;
-        public string buttonLeft, buttonRight, buttonUp, buttonDown;
         public TMPro.TextMeshPro text;
+        public string buttonLeft;
+        public string buttonRight;
+        public string buttonUp;
+        public string buttonDown;
     }
 
-    [SerializeField] private CinemachineVirtualCamera menuCam, resetConfirmCam;
+    [SerializeField] private CinemachineVirtualCamera menuCam;
+    [SerializeField] private CinemachineVirtualCamera resetConfirmCam;
     [SerializeField] private SceneSwitcher sceneSwitcher;
     [SerializeField] private Animator screenFade;
-    private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
     [HideInInspector] public Button currentButton;
     public Button[] buttons;
     [HideInInspector] public Button currentChoice;
@@ -32,7 +35,9 @@ public class MenuManager : MonoBehaviour
 
     private MenuState menuState;
     [SerializeField] private GameObject inputManager;
-    [SerializeField] private TMP_FontAsset hpWhite, hpYellow, hp;
+    [SerializeField] private TMP_FontAsset hpWhite;
+    [SerializeField] private TMP_FontAsset hpYellow;
+    [SerializeField] private TMP_FontAsset hp;
     [SerializeField] GameObject keybindingsObj;
     [SerializeField] private TextMeshPro resetText;
 

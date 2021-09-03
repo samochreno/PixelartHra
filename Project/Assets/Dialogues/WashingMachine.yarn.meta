@@ -1,0 +1,27 @@
+fileFormatVersion: 2
+guid: 4830003184b39ee4993f18e0469c167f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: 
+  stringIDs:
+  - WashingMachine-WashingMachine.Start-0
+  - WashingMachine-WashingMachine.Start-1
+  - WashingMachine-WashingMachine.Start-2
+  - WashingMachine-WashingMachine.Start-3
+  - WashingMachine-WashingMachine.Start-4
+  - WashingMachine-WashingMachine.Start-5
+  - WashingMachine-WashingMachine.Start-6
+  - WashingMachine-WashingMachine.Start-7
+  - WashingMachine-WashingMachine.Start-8
+  - WashingMachine-WashingMachine.Start-9
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: 
+  baseLanguage: {instanceID: 0}
+  localizations: []

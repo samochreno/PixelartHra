@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 977d8c737f0caab49adac79ebcb6574d
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: en-US
+  stringIDs:
+  - BathroomToilet-BathroomToilet.Start-0
+  - BathroomToilet-BathroomToilet.Start-1
+  - BathroomToilet-BathroomToilet.Start-2
+  - BathroomToilet-BathroomToilet.Start-3
+  - BathroomToilet-BathroomToilet.Start-4
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: 
+  baseLanguage: {fileID: 7128917941130120860, guid: 977d8c737f0caab49adac79ebcb6574d,
+    type: 3}
+  localizations: []

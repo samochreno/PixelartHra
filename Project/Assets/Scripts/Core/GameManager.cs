@@ -11,11 +11,15 @@ public class GameManager : MonoBehaviour
 {
     #region Variables
     private SaveSystem saveScript;
-    [SerializeField] private GameObject playersHitbox, fightPlayersHitbox, fightPlayersHolder;
-    [SerializeField] private Animator fullscreenPanel, fullscreenPanel2;
+    [SerializeField] private GameObject playersHitbox;
+    [SerializeField] private GameObject fightPlayersHitbox;
+    [SerializeField] private GameObject fightPlayersHolder;
+    [SerializeField] private Animator fullscreenPanel;
+    [SerializeField] private Animator fullscreenPanel2;
     [SerializeField] private Image[] hpBarImages;
     [SerializeField] private Image[] dashBarImages;
-    [SerializeField] private SpriteRenderer playerFace, enemyFace;
+    [SerializeField] private SpriteRenderer playerFace;
+    [SerializeField] private SpriteRenderer enemyFace;
     [SerializeField] private TextAnimatorPlayer dialogueAnimatorPlayer;
     [SerializeField] private TextAnimator dialogueTextAnimator;
     [SerializeField] private Animator fightTransition;
@@ -30,6 +34,7 @@ public class GameManager : MonoBehaviour
     private bool isInFightEnd;
     [SerializeField] private GameObject fightSceneParent;
     [SerializeField] private TextMeshPro playerFightName;
+    [SerializeField] private TextAsset prefab;
 
     private void Awake()
     {
@@ -236,7 +241,7 @@ public class GameManager : MonoBehaviour
             image.enabled = true;
         }
 
-        if(Global.inventory.currentArmor.canDash == true)
+        if(Global.statsManager.GetCanDash() == true)
         {
             foreach(Image image in dashBarImages) 
             {

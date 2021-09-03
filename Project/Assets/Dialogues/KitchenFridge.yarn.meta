@@ -1,0 +1,32 @@
+fileFormatVersion: 2
+guid: 514a7fcaa89a7984f9db0eb2ca4db69f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: en-US
+  stringIDs:
+  - KitchenFridge-KitchenFridge.Start-0
+  - KitchenFridge-KitchenFridge.Start-1
+  - KitchenFridge-KitchenFridge.Start-2
+  - KitchenFridge-KitchenFridge.Start-3
+  - KitchenFridge-KitchenFridge.Start-4
+  - KitchenFridge-KitchenFridge.Start-5
+  - KitchenFridge-KitchenFridge.Start-6
+  - KitchenFridge-KitchenFridge.Start-7
+  - KitchenFridge-KitchenFridge.Start-8
+  - KitchenFridge-KitchenFridge.Start-9
+  - KitchenFridge-KitchenFridge.Start-10
+  - KitchenFridge-KitchenFridge.Start-11
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: "Error on line 9 at position 8:\nmismatched input 'if
+    ' expecting COMMAND_END\r\n<<else if $ChocolateBarCount == \"1\">>\r\n      
+    ^^^"
+  baseLanguage: {fileID: 7128917941130120860, guid: 514a7fcaa89a7984f9db0eb2ca4db69f,
+    type: 3}
+  localizations: []

@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 1b788341beef042489c400fcd059911f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: 
+  stringIDs:
+  - KitchenOven-KitchenOven.Start-0
+  - KitchenOven-KitchenOven.Start-1
+  - KitchenOven-KitchenOven.Start-2
+  - KitchenOven-KitchenOven.Start-3
+  - KitchenOven-KitchenOven.Start-4
+  - KitchenOven-KitchenOven.Start-5
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: 
+  baseLanguage: {instanceID: 0}
+  localizations: []

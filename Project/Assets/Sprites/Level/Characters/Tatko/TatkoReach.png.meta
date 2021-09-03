@@ -11,6 +11,12 @@ TextureImporter:
   - first:
       213: -5129111466953212376
     second: TatkoReach_2
+  - first:
+      213: -4004570479241809959
+    second: TatkoReach_3
+  - first:
+      213: 6443081405824560921
+    second: TatkoReach_4
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -105,7 +111,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 18
+        width: 54
         height: 54
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -124,12 +130,12 @@ TextureImporter:
       name: TatkoReach_1
       rect:
         serializedVersion: 2
-        x: 18
+        x: 54
         y: 0
-        width: 18
+        width: 54
         height: 54
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -137,6 +143,69 @@ TextureImporter:
       bones: []
       spriteID: be6ba7256f8a047b0800000000000000
       internalID: -5242004190360062229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TatkoReach_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 0
+        width: 54
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82efed6cb4cb1d8b0800000000000000
+      internalID: -5129111466953212376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TatkoReach_3
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 0
+        width: 54
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dfa6c2cd58ec68c0800000000000000
+      internalID: -4004570479241809959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TatkoReach_4
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 54
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91fe815d66c6a6950800000000000000
+      internalID: 6443081405824560921
       vertices: []
       indices: 
       edges: []

@@ -5,9 +5,12 @@ using UnityEngine;
 public class Footstep : MonoBehaviour
 {
     private int count;
+    [SerializeField] private bool isMirrorPlayer;
 
     public void FootstepSound()
     {
+        if(isMirrorPlayer) return;
+
         if(count % 2 == 0) Footstep1(); 
         else if(count % 2 == 1) Footstep2(); 
 

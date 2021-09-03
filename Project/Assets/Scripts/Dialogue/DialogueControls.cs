@@ -4,8 +4,10 @@ using System;
 
 public class DialogueControls : MonoBehaviour
 {
-    [SerializeField] private TMP_Text dialogue, choiceText1, choiceText2;
-    [SerializeField] private TMP_Text option1, option2;
+    [SerializeField] private TMP_Text choiceText1;
+    [SerializeField] private TMP_Text choiceText2;
+    [SerializeField] private TMP_Text option1;
+    [SerializeField] private TMP_Text option2;
     private int optionSize;
     private int currentOption;
     private bool isOptionDisplayed;
@@ -72,6 +74,7 @@ public class DialogueControls : MonoBehaviour
     private void ChangeOptions()
     {
         if(Global.inputManager.GetKeyDown("Left")) ChangeOption();
+        
         if(Global.inputManager.GetKeyDown("Right")) ChangeOption();
     }
 
@@ -112,7 +115,7 @@ public class DialogueControls : MonoBehaviour
 
     public void SetStartingOption()
     {
-        dialogue.SetText("");
+        Global.dialogueText.SetText(string.Empty);
         Choice1();
         choiceText1.SetText(Global.GetSpacing() + option1.text);
         choiceText2.SetText(Global.GetSpacing() + option2.text);
@@ -142,8 +145,8 @@ public class DialogueControls : MonoBehaviour
 
     private void ClearChoices()
     {
-        choiceText1.SetText("");
-        choiceText2.SetText("");
+        choiceText1.SetText(string.Empty);
+        choiceText2.SetText(string.Empty);
     }
 
     public static void SkipDialogueTypewriter()

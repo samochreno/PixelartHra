@@ -1,0 +1,18 @@
+title: KitchenOven.Start
+tags: 
+colorID: 0
+position: 40,-520
+---
+<<if $OvenBroken == "false">>
+    (The oven is empty.)\n(Turn it on?)
+    -> Turn it on
+        <<playsound AudioManager click>>
+        <<tempsave VariableStorage OvenBroken_true>>
+        (You tried to turn the oven on.)\n(It's broken.)
+    
+    -> Leave it off
+        (You didn't turn the oven on.)
+<<else>>
+    (The oven is broken.)
+<<endif>>
+===

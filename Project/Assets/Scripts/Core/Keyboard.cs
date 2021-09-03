@@ -15,7 +15,10 @@ public class Keyboard : MonoBehaviour
     public class Letter
     {
         public string letter;
-        public string letterLeft, letterRight, letterUp, letterDown;
+        public string letterLeft;
+        public string letterRight;
+        public string letterUp;
+        public string letterDown;
         public TMPro.TextMeshPro text;
     }
 
@@ -23,14 +26,16 @@ public class Keyboard : MonoBehaviour
     [SerializeField] private string textBeforeName;
     [SerializeField] private int maxLength;
     [SerializeField] private string text;
-    [SerializeField] private OnKeyboardRoom onKeyboardRoom;
-    private bool isAxisXInUse, isAxisYInUse, isAxisXInUseController, isAxisYInUseController, isAxisXInUseController2, isAxisYInUseController2;
+    [SerializeField] private KeyboardRoom onKeyboardRoom;
     private Letter currentLetter;
     public Letter[] letters;
-    [SerializeField] private GameObject confirmObj, blackscreen;
+    [SerializeField] private GameObject confirmObj;
+    [SerializeField] private GameObject blackscreen;
     private KeyboardState state;
     private int choiceInt;
-    [SerializeField] private TextMeshPro choiceText1, choiceText2, confirmText;
+    [SerializeField] private TextMeshPro choiceText1;
+    [SerializeField] private TextMeshPro choiceText2;
+    [SerializeField] private TextMeshPro confirmText;
     [SerializeField] private Sprite introImage;
 
     private void Awake()
@@ -255,32 +260,12 @@ public class Keyboard : MonoBehaviour
     {
         Global.gameState = GameState.Cutscene;
         Global.audioManager.Play("confirm");
-        Global.gameManager.ShakeCamera(1f, 0.2f);
 
-        yield return new WaitForSeconds(0.2f);
-        Global.gameManager.ShakeCamera(5f, 0.2f);
-
-        yield return new WaitForSeconds(0.2f);
-        Global.gameManager.ShakeCamera(10f, 0.2f);
-
-        yield return new WaitForSeconds(0.2f);
-        Global.gameManager.ShakeCamera(20f, 0.2f);
-
-        yield return new WaitForSeconds(0.2f);
-        Global.gameManager.ShakeCamera(10f, 0.2f);
-
-        yield return new WaitForSeconds(0.2f);
-        Global.gameManager.ShakeCamera(5f, 0.2f);
-
-        yield return new WaitForSeconds(0.2f);
-        Global.audioManager.Play("click");
-        blackscreen.SetActive(true);
-
-        yield return new WaitForSeconds(2.5f);
+        yield return new WaitForSeconds(0.5f);
         Global.audioManager.Play("click");
         blackscreen.GetComponent<SpriteRenderer>().sprite = introImage;
 
-        yield return new WaitForSeconds(2.5f);
+        yield return new WaitForSeconds(0.5f);
         Done();
         Global.audioManager.Play("click");
         
@@ -292,7 +277,7 @@ public class Keyboard : MonoBehaviour
     private void Done()
     {
         confirmObj.SetActive(false);
-        Global.variableStorage.TempSave("playerName_" + text);
+        Global.variableStorage.TempSave("PlayerName_" + text);
         onKeyboardRoom.Exit();
     }
 

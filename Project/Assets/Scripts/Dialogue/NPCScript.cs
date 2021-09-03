@@ -1,39 +1,41 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
-[RequireComponent(typeof(AutoSpriteSorter))]
-[RequireComponent(typeof(BoxCollider2D))]
-[RequireComponent(typeof(NPCSave))]
-[RequireComponent(typeof(PixelSnapper))]
 public class NPCScript : MonoBehaviour
 {
     private bool playerInRange;
     
     [Header("Character info")]
-    public string characterName = "";
-    [HideInInspector] public string talkToNode;
+    // Inspector
     public YarnProgram scriptToLoad;
-    [HideInInspector] public Animator anim;
     public string letterSound = "defaulttypewriter";
     public string textSpacing = "0.25";
     public string textSpeed = "1";
 
-    [Header("Saving stuff (0 = Up, 1 = Down, 2 = Right, 3 = Left)")]
+    // Not in inspector
+    [HideInInspector] public string characterName;
+    [HideInInspector] public string talkToNode;
+    [HideInInspector] public Animator anim;
+
+    [Header("Saving info")]
+    // Inspector
     public bool isMoving = false;
     public bool isRotatable = false;
     public bool hasTalkingAnimation = false;
-    [HideInInspector] public Side facingSide;
     public Side startFacingSide = Side.Down;
+
+    // Not in inspector
     private Vector2 facingDirection;
     private PixelSnapper pixelSnapper;
+    [HideInInspector] public Side facingSide;
     [HideInInspector] public bool isOnScreen;
 
     private void Awake()
     {
-        talkToNode = characterName + ".Start";
         anim = GetComponent<Animator>();
         pixelSnapper = GetComponent<PixelSnapper>();
+        characterName = gameObject.name;
+        talkToNode = characterName + ".Start";
 
         if(scriptToLoad != null)
         {
@@ -114,7 +116,14 @@ public class NPCScript : MonoBehaviour
     {
         if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact") == true)
         {
-            if(Global.gameState == GameState.Overworld) StartDialogue();
+            if(Global.gameState == GameState.Overworld)
+            {
+                if(Global.GetCanInteract() == true)
+                {
+                    Global.ResetInteractTimer();
+                    StartDialogue();
+                }
+            }
         }
     }
 
@@ -125,13 +134,13 @@ public class NPCScript : MonoBehaviour
         Global.dialogueRunner.StartDialogue(talkToNode);
         Global.playerController.lastNpc = gameObject;
 
-        if(letterSound != "") Global.currentLetterSound = letterSound;
+        if(letterSound != string.Empty) Global.currentLetterSound = letterSound;
         else Global.currentLetterSound = Global.defaultLetterSound;
 
-        if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
+        if(textSpacing != string.Empty) Global.gameManager.TextSpacing(textSpacing);
         else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
 
-        if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
+        if(textSpeed != string.Empty) Global.gameManager.TextSpeed(textSpeed);
         else Global.gameManager.TextSpeed("1");
         
     }
@@ -168,11 +177,6 @@ public class NPCScript : MonoBehaviour
                 Debug.LogError("Default is not a valid side");
                 break; 
         }
-    }
-
-    public void LoadNode(string NodeToLoad)
-    {
-        talkToNode = NodeToLoad;
     }
 
     public void StartTalkingAnimation()

@@ -1,0 +1,23 @@
+title: KitchenSink.Start
+tags: 
+colorID: 0
+position: -200,-360
+---
+<<if $KitchenSink == "false">>
+    (It's a sink.)\n(Turn it on?)
+    -> Turn it on
+        <<wateron KitchenSink>>
+        (You turned the sink on.)
+    -> Leave it off
+        (You didn't turn the sink on.)
+<<elseif $KitchenSink == "true">>
+    (It's a sink.)\n(Turn it off?)
+    -> Turn it off
+        <<wateroff KitchenSink>>
+        (You turned the sink off.)
+    -> Leave it on
+        (You didn't turn the sink off.)
+<<endif>>
+
+<<saveandload KitchenSink Start>>
+===

@@ -5,15 +5,28 @@ public class EnemyPrefab : MonoBehaviour
 {
 	private Enemy enemy;
     private SimpleFlash flashEffect;
-    private bool punchInProgress, blocking, playerInRange, isMovement;
+    private bool punchInProgress;
+	private bool blocking;
+	private bool playerInRange;
+	private bool isMovement;
     private Animator anim;
-    private int punchInt, kickInt;
-    [SerializeField] private Transform lPunchAttackPoint, rPunchAttackPoint, lKickAttackPoint, rKickAttackPoint, jumpLPunchAttackPoint, jumpRPunchAttackPoint;
+    private int punchInt;
+	private int kickInt;
+	[SerializeField] private Transform lPunchAttackPoint;
+	[SerializeField] private Transform rPunchAttackPoint;
+	[SerializeField] private Transform lKickAttackPoint;
+	[SerializeField] private Transform rKickAttackPoint;
+	[SerializeField] private Transform jumpLPunchAttackPoint;
+	[SerializeField] private Transform jumpRPunchAttackPoint;
     private Rigidbody2D body;
-    private float move, horizontalMove, moveValue;
+    private float move;
+	private float horizontalMove;
+	private float moveValue;
 	private PixelSnapper pixelSnapper;
 	private FightPlayerController fightPlayerController;
-	[SerializeField] private Sprite faceNormal, faceDamaged, faceDead;
+	[SerializeField] private Sprite faceNormal;
+	[SerializeField] private Sprite faceDamaged;
+	[SerializeField] private Sprite faceDead;
 	private bool isDead;
 	private GameObject player;
 	private float knockbackTimer;
@@ -275,7 +288,7 @@ public class EnemyPrefab : MonoBehaviour
     private void Die()
     {
 		Global.statsManager.AddXP(enemy.xpDrop);
-		Global.statsManager.gold += enemy.goldDrop;
+		Global.statsManager.AddGold(enemy.goldDrop);
         anim.SetTrigger("Die");
 		isDead = true;
 		RefreshFace();

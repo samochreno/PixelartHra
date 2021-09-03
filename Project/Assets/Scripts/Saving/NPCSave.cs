@@ -8,13 +8,14 @@ public class NPCSave : MonoBehaviour
     private NPCScript npcscript;
     private string characterName;
     private Vector2 startPosition;
-    private bool isRotatable, isMoving;
+    private bool isRotatable;
+    private bool isMoving;
     private int startFacingSide;
 
     private void Awake()
     {
         npcscript = GetComponent<NPCScript>();
-        characterName = npcscript.characterName;
+        characterName = gameObject.name;
         isRotatable = npcscript.isRotatable;
         isMoving = npcscript.isMoving;
         startFacingSide = (int)npcscript.startFacingSide;
@@ -60,7 +61,7 @@ public class NPCSave : MonoBehaviour
     public void TempSaveAndLoad(string saveNodeName)
     {
         PlayerPrefs.SetString(characterName + "LoadNode", characterName + "." + saveNodeName);
-        npcscript.LoadNode(PlayerPrefs.GetString(characterName + "LoadNode"));
+        npcscript.talkToNode = PlayerPrefs.GetString(characterName + "LoadNode");
     }
 
     private void SaveDialogue()
@@ -70,14 +71,14 @@ public class NPCSave : MonoBehaviour
 
     private void LoadDialogue()
     {
-        if(PlayerPrefs.GetString(characterName + "DialogueSave") == "")
+        if(PlayerPrefs.GetString(characterName + "DialogueSave") == string.Empty)
         {
             PlayerPrefs.SetString(characterName + "DialogueSave", characterName + ".Start");
             LoadDialogue();
         }
         else
         {
-            npcscript.LoadNode(PlayerPrefs.GetString(characterName + "DialogueSave"));
+            npcscript.talkToNode = PlayerPrefs.GetString(characterName + "DialogueSave");
         }
     }
 
@@ -118,7 +119,7 @@ public class NPCSave : MonoBehaviour
         switch(PlayerPrefs.GetInt(characterName + "FacingSideSave"))
         {
             case 0:
-                Debug.LogError("Default is not a valid side " + gameObject.name);
+                Debug.LogError((gameObject.name) + " - Default is not a valid side!");
                 break;
             case 1:
                 npcscript.facingSide = Side.Up;

@@ -1,0 +1,14 @@
+title: BathroomToilet.Start
+tags: 
+colorID: 0
+position: 160,-320
+---
+(It's a toilet.)\n(Flush it?)
+-> Flush it
+    <<playsound AudioManager toiletflush>>
+    (You flushed the toilet.)
+-> Don't flush it
+    (You didn't flush the toilet.)
+
+<<saveandload BathroomToilet Start>>
+===

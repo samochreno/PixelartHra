@@ -2,16 +2,9 @@ using UnityEngine;
 
 public class QuitButton : MonoBehaviour
 {
-    private float startTime, timer, holdTime;
-    private bool held = false;
+    private float startTime;
+    private float timer;
     [SerializeField] private Animator quitting;
-
-    private void Awake()
-    {
-        startTime = 0f;
-        timer = 0f;
-        holdTime = 1f;    
-    }
 
     private void Update()
     {
@@ -23,22 +16,17 @@ public class QuitButton : MonoBehaviour
             timer = startTime;
         }
 
-        if (Global.inputManager.GetKey("Quit") && held == false)
+        if(Global.inputManager.GetKey("Quit"))
         {
             timer += Time.deltaTime;
-            if (timer > (startTime + holdTime))
+
+            if(timer > (startTime + Global.appQuitTime))
             {
-                held = true;
-                ButtonHeld();
+                Application.Quit();
+                Debug.Log("Application was quit");
             }
         }
         
         quitting.SetBool("Holding", Global.inputManager.GetKey("Quit"));
-    }
-
-    private void ButtonHeld()
-    {
-        Application.Quit();
-        Debug.Log("Application was quit");
     }
 }

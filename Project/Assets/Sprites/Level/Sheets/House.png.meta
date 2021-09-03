@@ -152,6 +152,9 @@ TextureImporter:
   - first:
       213: -6912350325149855413
     second: House_49
+  - first:
+      213: 3003551257140545840
+    second: House_50
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -265,7 +268,7 @@ TextureImporter:
       name: House_1
       rect:
         serializedVersion: 2
-        x: 18
+        x: 9
         y: 144
         width: 18
         height: 18
@@ -286,7 +289,7 @@ TextureImporter:
       name: House_2
       rect:
         serializedVersion: 2
-        x: 36
+        x: 18
         y: 144
         width: 18
         height: 18
@@ -328,7 +331,7 @@ TextureImporter:
       name: House_6
       rect:
         serializedVersion: 2
-        x: 18
+        x: 9
         y: 126
         width: 18
         height: 18
@@ -349,7 +352,7 @@ TextureImporter:
       name: House_7
       rect:
         serializedVersion: 2
-        x: 36
+        x: 18
         y: 126
         width: 18
         height: 18
@@ -392,7 +395,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 54
-        y: 144
+        y: 126
         width: 18
         height: 18
       alignment: 0
@@ -413,7 +416,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 72
-        y: 144
+        y: 126
         width: 18
         height: 18
       alignment: 0
@@ -433,7 +436,7 @@ TextureImporter:
       name: House_9
       rect:
         serializedVersion: 2
-        x: 54
+        x: 36
         y: 126
         width: 18
         height: 18
@@ -748,8 +751,8 @@ TextureImporter:
       name: House_24
       rect:
         serializedVersion: 2
-        x: 72
-        y: 126
+        x: 63
+        y: 108
         width: 18
         height: 18
       alignment: 0
@@ -1105,7 +1108,7 @@ TextureImporter:
       name: House_41
       rect:
         serializedVersion: 2
-        x: 18
+        x: 9
         y: 180
         width: 18
         height: 18
@@ -1126,7 +1129,7 @@ TextureImporter:
       name: House_42
       rect:
         serializedVersion: 2
-        x: 36
+        x: 18
         y: 180
         width: 18
         height: 18
@@ -1168,7 +1171,7 @@ TextureImporter:
       name: House_44
       rect:
         serializedVersion: 2
-        x: 18
+        x: 9
         y: 162
         width: 18
         height: 18
@@ -1189,7 +1192,7 @@ TextureImporter:
       name: House_45
       rect:
         serializedVersion: 2
-        x: 36
+        x: 18
         y: 162
         width: 18
         height: 18
@@ -1215,7 +1218,7 @@ TextureImporter:
         width: 18
         height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1231,12 +1234,12 @@ TextureImporter:
       name: House_47
       rect:
         serializedVersion: 2
-        x: 72
+        x: 37
         y: 180
         width: 18
         height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1257,7 +1260,7 @@ TextureImporter:
         width: 18
         height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -1273,12 +1276,12 @@ TextureImporter:
       name: House_49
       rect:
         serializedVersion: 2
-        x: 72
+        x: 37
         y: 162
         width: 18
         height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

@@ -1,12 +1,11 @@
 using UnityEngine;
 using Yarn.Unity;
 
-[RequireComponent (typeof (SpriteRenderer))]
-
 public class DialogueFace : MonoBehaviour
 {
     [System.Serializable]
-    public struct SpriteInfo {
+    public struct SpriteInfo 
+    {
         public string name;
         public Sprite sprite;
         public string TextSize;
@@ -26,6 +25,7 @@ public class DialogueFace : MonoBehaviour
     public void UseSprite(string spriteName) 
     {
         Sprite s = null;
+        
         foreach(var info in sprites)
         {
             if(info.TextSize == "normal") textSize.Normal();

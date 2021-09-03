@@ -1,0 +1,27 @@
+fileFormatVersion: 2
+guid: 348a871ec9ad45e408b3c34ce094dcdf
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 94073015eacc34c1d8fc6786e43d60ca, type: 3}
+  baseLanguageID: 
+  stringIDs:
+  - KitchenSink-KitchenSink.Start-0
+  - KitchenSink-KitchenSink.Start-1
+  - KitchenSink-KitchenSink.Start-2
+  - KitchenSink-KitchenSink.Start-3
+  - KitchenSink-KitchenSink.Start-4
+  - KitchenSink-KitchenSink.Start-5
+  - KitchenSink-KitchenSink.Start-6
+  - KitchenSink-KitchenSink.Start-7
+  - KitchenSink-KitchenSink.Start-8
+  - KitchenSink-KitchenSink.Start-9
+  compilationStatus: 1
+  isSuccesfullyCompiled: 1
+  compilationErrorMessage: 
+  baseLanguage: {instanceID: 0}
+  localizations: []

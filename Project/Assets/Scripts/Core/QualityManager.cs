@@ -2,32 +2,6 @@ using UnityEngine;
 
 public class QualityManager : MonoBehaviour
 {
-    private Vector2Int[] resolutions = new Vector2Int[]
-    {
-        new Vector2Int(288, 216),
-        new Vector2Int(576, 432),
-        new Vector2Int(864, 648),
-        new Vector2Int(1152, 764),
-        new Vector2Int(1440, 1080),
-        new Vector2Int(1782, 1296),
-        new Vector2Int(2016, 1512),
-        new Vector2Int(2304, 1728),
-        new Vector2Int(2592, 1944),
-        new Vector2Int(2880, 2160),
-        new Vector2Int(3168, 2376),
-        new Vector2Int(3456, 2592),
-        new Vector2Int(3744, 2808),
-        new Vector2Int(4032, 3024),
-        new Vector2Int(4320, 3240),
-        new Vector2Int(4608, 3456),
-        new Vector2Int(4896, 3672),
-        new Vector2Int(5184, 3888),
-        new Vector2Int(5472, 4104),
-        new Vector2Int(5760, 4320),
-    };
-
-    private int targetFps = 30;
-
     private void Awake()
     {
         RefreshFPS();
@@ -66,18 +40,18 @@ public class QualityManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("Fullscreen", 1);
 
-        foreach(Vector2Int res in resolutions)
+        foreach(Vector2Int res in Global.appResolutions)
         {
-            if(Screen.currentResolution.height >= res.y && Screen.currentResolution.height < res.y + resolutions[0].y)
+            if(Screen.currentResolution.height >= res.y && Screen.currentResolution.height < res.y + Global.appResolutions[0].y)
             {
                 Screen.SetResolution(res.x, res.y, true);
                 break;
             }   
         }
 
-        if(Screen.currentResolution.height >= resolutions[19].y)
+        if(Screen.currentResolution.height >= Global.appResolutions[19].y)
         {
-            Screen.SetResolution(resolutions[19].x, resolutions[19].y, true);
+            Screen.SetResolution(Global.appResolutions[19].x, Global.appResolutions[19].y, true);
         }
 
         RefreshFPS();
@@ -86,20 +60,23 @@ public class QualityManager : MonoBehaviour
     private void FullscreenNO()
     {
         PlayerPrefs.SetInt("Fullscreen", 0);
-        Screen.SetResolution(resolutions[0].x, resolutions[0].y, false);
+        
+        if(Global.DEBUGMODE == true) Screen.SetResolution(Global.appResolutions[0].x, Global.appResolutions[0].y, false);
+        else if(Global.DEBUGMODE == false) Screen.SetResolution(Global.appResolutions[1].x, Global.appResolutions[1].y, false);
+
         RefreshFPS();
     }
 
     public void FPSLockToggle()
     {
-        if(targetFps == 30)
+        if(Global.appTargetFPS == 30)
         {
-            targetFps = 0;
+            Global.appTargetFPS = 0;
             RefreshFPS();
         }
-        else if(targetFps == 0)
+        else if(Global.appTargetFPS == 0)
         {
-            targetFps = 30;
+            Global.appTargetFPS = 30;
             RefreshFPS();
         }
     }
@@ -107,6 +84,27 @@ public class QualityManager : MonoBehaviour
     private void RefreshFPS()
     {
         QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = targetFps;
+        Application.targetFrameRate = Global.appTargetFPS;
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if(hasFocus == true) // On focus
+        {
+            RefreshFPS();
+
+            if(PlayerPrefs.GetInt("Fullscreen") == 1)
+            {
+                FullscreenYES();
+            }
+            else if(PlayerPrefs.GetInt("Fullscreen") == 0)
+            {
+                FullscreenNO();
+            }
+        }
+        else if(hasFocus == false) // On unfocus
+        {
+            RefreshFPS();
+        }
     }
 }

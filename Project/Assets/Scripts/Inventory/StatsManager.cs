@@ -14,8 +14,10 @@ public class StatsManager : MonoBehaviour
 
     public Level[] Levels;
     public float defaultRunSpeed = 11f;
-    public int currentHP, gold;
-    public int xp;
+    public int currentHP { get; private set; }
+    public int gold { get; private set; }
+    public int xp { get; private set; }
+    [SerializeField] private GameObject[] hitParticles;
 
     private void Start()
     {
@@ -52,11 +54,16 @@ public class StatsManager : MonoBehaviour
     }
     public Level GetCurrentLevel() // Level
     {
+        return GetXPToLevel(xp);
+    }
+
+    public Level GetXPToLevel(int inputXP)
+    {
         foreach(Level thisLevel in Levels)
         {
             try
             {
-                if(xp >= Levels[thisLevel.levelID].xpRequired && xp < Levels[thisLevel.levelID + 1].xpRequired) return thisLevel;
+                if(inputXP >= Levels[thisLevel.levelID].xpRequired && inputXP < Levels[thisLevel.levelID + 1].xpRequired) return thisLevel;
             }
             catch
             {
@@ -99,12 +106,17 @@ public class StatsManager : MonoBehaviour
 
     public GameObject GetHitParticle()
     {
-        return Global.inventory.currentWeapon.hitParticle;
+        return hitParticles[Global.inventory.currentWeapon.hitParticle];
     }
 
     public bool GetCanDoubleJump()
     {
         return Global.inventory.currentBoots.canDoubleJump;
+    }
+
+    public bool GetCanDash()
+    {
+        return Global.inventory.currentArmor.canDash;
     }
 
     public int GetMaxHP()
@@ -122,15 +134,28 @@ public class StatsManager : MonoBehaviour
         currentHP = GetMaxHP();
     }
 
-    public void AddXP(int xpToAdd)
+    public void AddXP(int inputXP)
     {
-        xp += xpToAdd;
+        xp += inputXP;
 
         if(xp > GetMaxLevel().xpRequired) xp = GetMaxLevel().xpRequired;
+    }
+
+    public void AddHP(int inputDamage)
+    {
+        currentHP += inputDamage;
+    }
+
+    public void AddGold(int inputGold)
+    {
+        gold += inputGold;
     }
 
     public Level GetMaxLevel()
     {
         return Levels[Levels.Length - 1];
     }
+
+
+
 }

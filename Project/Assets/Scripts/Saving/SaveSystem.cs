@@ -4,15 +4,18 @@ using Yarn.Unity;
 
 public class SaveSystem : MonoBehaviour
 {
-    [SerializeField] private GameObject characters, dialogueZones;
+    [SerializeField] private GameObject characters;
+    [SerializeField] private GameObject dialogueZones;
     [SerializeField] private CustomVariableStorage variableStorage;
     [SerializeField] private ActivatorStorage activatorStorage;
     [SerializeField] private Inventory inventory;
     [HideInInspector] public int timesPlayed;
     private StatsManager statsManager;
+    private DayNightCycle dayNightCycle;
 
     private void Awake() 
     {
+        dayNightCycle = GetComponent<DayNightCycle>();
         statsManager = GetComponent<StatsManager>();
         timesPlayed = PlayerPrefs.GetInt("TimesPlayed") + 1;
     }
@@ -46,6 +49,8 @@ public class SaveSystem : MonoBehaviour
         inventory.Save();
 
         statsManager.Save();
+
+        dayNightCycle.Save();
     }
 
     public void Load()
@@ -70,6 +75,8 @@ public class SaveSystem : MonoBehaviour
         inventory.Load();
 
         statsManager.Load();
+
+        dayNightCycle.Load();
     }
 
     public void Reset()
@@ -97,6 +104,8 @@ public class SaveSystem : MonoBehaviour
         statsManager.Reset();
 
         InputManager.Reset();
+
+        dayNightCycle.Reset();
         
         StartCoroutine(CoReset());
     }

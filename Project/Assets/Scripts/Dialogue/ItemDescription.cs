@@ -1,15 +1,27 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ItemDescription : MonoBehaviour
 {
-    public string description = "Type item description here";
-    private bool playerInRange;
-    public string letterSound = "defaulttypewriter";
-    public string textSpacing = "0.25";
-    public string textSpeed = "1";
+    // Inspector 
+    public string description = "Type item description here.";
+    [SerializeField] private string letterSound = "defaulttypewriter";
+    [SerializeField] private string textSpacing = "0.25";
+    [SerializeField] private string textSpeed = "1";
+    [SerializeField] private bool isSavepoint;
+    [SerializeField] private UnityEvent onInteract;
+
+    // Not in inspector
     private bool playerInDialogueWithThis;
+    private string originalDescription;
+    private bool playerInRange;
     [HideInInspector] public bool isOnScreen;
+
+    private void Awake()
+    {
+        originalDescription = description;
+    }
 
     private void Update() 
     { 
@@ -24,7 +36,7 @@ public class ItemDescription : MonoBehaviour
         {
             if(Global.inputManager.GetKeyDown("Interact") || Global.inputManager.GetKey("Cancel") || Input.GetButtonDown("Interact") || Input.GetButton("Cancel"))
             {
-                if(Global.dialogueIsTyping  == true)
+                if(Global.dialogueIsTyping == true)
                 {
                     DialogueControls.SkipDialogueTypewriter();
                 }
@@ -32,10 +44,7 @@ public class ItemDescription : MonoBehaviour
                 {
                     if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact"))
                     {
-                        Global.dialogueText.ClearMesh(true);
-                        Global.dialogueContainer.SetActive(false);
-                        playerInDialogueWithThis = false;
-                        Global.gameState = GameState.Overworld;
+                        CloseDialogue();
                     }
                 }
             }
@@ -62,7 +71,16 @@ public class ItemDescription : MonoBehaviour
     {
         if(Global.inputManager.GetKeyDown("Interact") || Input.GetButtonDown("Interact") == true)
         {
-            if(Global.gameState == GameState.Overworld) StartDialogue();
+            if(Global.gameState == GameState.Overworld)
+            {
+                if(Global.GetCanInteract() == true)
+                {
+                    Global.ResetInteractTimer();
+                    onInteract.Invoke();
+
+                    if(string.IsNullOrWhiteSpace(description) == false) StartDialogue();
+                }
+            }
         }
     }
 
@@ -70,15 +88,15 @@ public class ItemDescription : MonoBehaviour
     {
         if(Global.gameState != GameState.Cutscene) Global.gameState = GameState.Dialogue;
 
-        if(letterSound != "") Global.currentLetterSound = letterSound;
+        if(letterSound != string.Empty) Global.currentLetterSound = letterSound;
         else Global.currentLetterSound = Global.defaultLetterSound;
 
-        if(textSpacing != "") Global.gameManager.TextSpacing(textSpacing);
+        if(textSpacing != string.Empty) Global.gameManager.TextSpacing(textSpacing);
         else Global.gameManager.TextSpacing(Global.defaultTextSpacing);
 
-        if(textSpeed != "") Global.gameManager.TextSpeed(textSpeed);
+        if(textSpeed != string.Empty) Global.gameManager.TextSpeed(textSpeed);
         else Global.gameManager.TextSpeed("1");
-            
+
         Global.dialogueText.SetText(description);
         StartCoroutine(OpenDialogue());
     }
@@ -87,6 +105,18 @@ public class ItemDescription : MonoBehaviour
     {
         yield return null;
         Global.dialogueContainer.SetActive(true);
+        Global.dialogueIsTyping = true;
         playerInDialogueWithThis = true;
+    }
+
+    private void CloseDialogue()
+    {
+        Global.dialogueText.ClearMesh(true);
+        Global.dialogueContainer.SetActive(false);
+        description = originalDescription;
+        Global.gameState = GameState.Overworld;
+        playerInDialogueWithThis = false;
+
+        if(isSavepoint == true) Global.OpenSaveMenu();
     }
 }

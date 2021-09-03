@@ -39,28 +39,20 @@ public class Room : MonoBehaviour
         SetActiveParallax(false);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void SetRoom(bool input)
     {
-        if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
-        {
-            SetActiveChildren(true);
-            SetActiveCam(true);
-            SetActiveParallax(true);
+        SetActiveChildren(input);
+        SetActiveCam(input);
+        SetActiveParallax(input);
 
+
+        if(input == true)
+        {
             if(onRoomEnter != null) onRoomEnter.Invoke();
-
-            Global.currentRoom = this;
+            Global.currentRoom = this;   
         }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if(other.gameObject.tag == "PlayersHitbox" || other.gameObject.tag == "FightPlayersHitbox")
+        else if(input == false)
         {
-            SetActiveChildren(false);
-            SetActiveCam(false);
-            SetActiveParallax(false);
-
             if(onRoomExit != null) onRoomExit.Invoke();
         }
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ConsoleToGUI : MonoBehaviour
 {
-    private static string myLog = "";
+    private static string myLog;
     private string output;
     private string stack;
      

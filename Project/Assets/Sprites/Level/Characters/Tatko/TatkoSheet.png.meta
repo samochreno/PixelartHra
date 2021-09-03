@@ -4,28 +4,52 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 4951553282939852575
-    second: Tatko_0
+    second: idled
   - first:
       213: -2443739912462757921
-    second: Tatko_1
+    second: idleu
   - first:
       213: 1573496777818911775
-    second: Tatko_2
+    second: idler
   - first:
       213: -7801909991633343281
-    second: Tatko_3
+    second: idlel
   - first:
       213: 1425826888978622286
-    second: Tatko_4
+    second: talkd
   - first:
       213: 1980148048560438609
-    second: Tatko_5
+    second: talku
   - first:
       213: -6546105847873174410
-    second: Tatko_6
+    second: talkr
   - first:
       213: -887785541098793613
-    second: Tatko_7
+    second: talkl
+  - first:
+      213: 8475973731644240110
+    second: walkl1
+  - first:
+      213: 4352992431742792574
+    second: walkl2
+  - first:
+      213: 1875811112383686216
+    second: walkr1
+  - first:
+      213: 8088019110938542506
+    second: walkr2
+  - first:
+      213: 4524622943802462741
+    second: walku1
+  - first:
+      213: -868503353462842410
+    second: walku2
+  - first:
+      213: -1648765692575927694
+    second: walkd1
+  - first:
+      213: 2461620949453768336
+    second: walkd2
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -115,7 +139,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tatko_0
+      name: idled
       rect:
         serializedVersion: 2
         x: 0
@@ -123,7 +147,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -136,7 +160,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_1
+      name: idleu
       rect:
         serializedVersion: 2
         x: 18
@@ -144,7 +168,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -157,7 +181,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_2
+      name: idler
       rect:
         serializedVersion: 2
         x: 36
@@ -165,7 +189,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -178,7 +202,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_3
+      name: idlel
       rect:
         serializedVersion: 2
         x: 54
@@ -186,7 +210,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -199,7 +223,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_4
+      name: talkd
       rect:
         serializedVersion: 2
         x: 0
@@ -207,7 +231,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -220,7 +244,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_5
+      name: talku
       rect:
         serializedVersion: 2
         x: 18
@@ -228,7 +252,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -241,7 +265,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_6
+      name: talkr
       rect:
         serializedVersion: 2
         x: 36
@@ -249,7 +273,7 @@ TextureImporter:
         width: 18
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -262,11 +286,116 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tatko_7
+      name: talkl
       rect:
         serializedVersion: 2
         x: 54
         y: 0
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 375141a01c3fda3f0800000000000000
+      internalID: -887785541098793613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walkl1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee072388335b0a570800000000000000
+      internalID: 8475973731644240110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walkl2
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 108
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e733ef3bd8fe86c30800000000000000
+      internalID: 4352992431742792574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walkr1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 108
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8462c5ba448380a10800000000000000
+      internalID: 1875811112383686216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walkr2
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 108
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa1001c778a6e3070800000000000000
+      internalID: 8088019110938542506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walku1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
         width: 18
         height: 54
       alignment: 0
@@ -276,8 +405,71 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 375141a01c3fda3f0800000000000000
-      internalID: -887785541098793613
+      spriteID: 5129deb4890bace30800000000000000
+      internalID: 4524622943802462741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walku2
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 162
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db9c923dc472f3f0800000000000000
+      internalID: -868503353462842410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walkd1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 162
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272392096586e19e0800000000000000
+      internalID: -1648765692575927694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walkd2
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 162
+        width: 18
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0960ad7163f692220800000000000000
+      internalID: 2461620949453768336
       vertices: []
       indices: 
       edges: []

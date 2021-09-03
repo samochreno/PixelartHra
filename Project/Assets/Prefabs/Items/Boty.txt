@@ -1,0 +1,17 @@
+Type: Boots
+Name: Boty
+Description: "<y>Boty</fc>". Pridavaju <y>10 RUNSPEED</fc> a <y>DOUBLEJUMP</fc>.
+
+Damage:
+Attack range:
+Shake intensity:
+Shake time:
+Hit particle:
+
+Defense:
+Can dash:
+
+Bonus run speed: 10
+Can double jump: true
+
+HP heal:

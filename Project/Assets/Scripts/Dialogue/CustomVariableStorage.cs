@@ -1,11 +1,9 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 using Yarn.Unity;
 
 public class CustomVariableStorage : VariableStorageBehaviour
 {
-
     /*
 
         Get value => if(Global.variableStorage.GetStringValue("variableName") == "string")
@@ -17,7 +15,6 @@ public class CustomVariableStorage : VariableStorageBehaviour
 
     */
 
-    #region Variable storage
 	[System.Serializable]
 	public class DefaultVariable
 	{
@@ -64,9 +61,7 @@ public class CustomVariableStorage : VariableStorageBehaviour
 	{
 		variables.Clear();
 	}
-    #endregion
 
-    #region Saving
     [YarnCommand("tempsave")]
     public void TempSave(string name_value)
     {
@@ -120,13 +115,6 @@ public class CustomVariableStorage : VariableStorageBehaviour
 
     public void Load()
     {
-        StartCoroutine(CoLoad());
-    }
-
-    private IEnumerator CoLoad()
-    {
-        yield return null;
-
         foreach(DefaultVariable variable in defaultVariables)
         {
             SetValue("$" + variable.name, PlayerPrefs.GetString(variable.name));
@@ -151,5 +139,4 @@ public class CustomVariableStorage : VariableStorageBehaviour
             }
         }
     }
-    #endregion
 }

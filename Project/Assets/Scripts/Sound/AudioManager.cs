@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using System;
+using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
@@ -32,12 +33,62 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        try
-        {
-            s.source.Play();
-        }
-        catch {}
+        s.source.Play();
     }
+
+    public void Stop(string soundName)
+    {
+        Sound s = Array.Find(sounds, sound => sound.soundName == soundName);
+
+        if(s == null)
+        {
+            Debug.LogError("Sound: " + soundName + " not found!");
+            return;
+        }
+
+        s.source.Stop();
+    }
+
+    public IEnumerator FadeIn(string soundName)
+    {
+        Sound s = Array.Find(sounds, sound => sound.soundName == soundName);
+
+        if(s == null) Debug.LogError("Sound: " + soundName + " not found!");
+
+        s.source.Play();
+        s.source.volume = 0f;
+
+        var timeElapsed = 0f;
+        var fadeTime = 0.25f;
+
+        while(timeElapsed < fadeTime)
+        {
+            s.source.volume = Mathf.Lerp(0f, s.volume, timeElapsed / fadeTime);
+            timeElapsed += Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    public IEnumerator FadeOut(string soundName)
+    {
+        Sound s = Array.Find(sounds, sound => sound.soundName == soundName);
+
+        if(s == null) Debug.LogError("Sound: " + soundName + " not found!");
+
+        var timeElapsed = 0f;
+        var fadeTime = 0.25f;
+
+        while(timeElapsed < fadeTime)
+        {
+            s.source.volume = Mathf.Lerp(s.volume, 0f, timeElapsed / fadeTime);
+            timeElapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        s.source.Stop();
+        s.source.volume = s.volume;
+    }
+
 
     public void StopOtherLetterSounds(string soundName)
     {

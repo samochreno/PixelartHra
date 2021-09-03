@@ -25,14 +25,17 @@ public class Shop : MonoBehaviour
     [SerializeField] private RectTransform textTransform;
     [SerializeField] private GameObject dialogueBox;
     [SerializeField] private TMPro.TextMeshPro dialogueText;
-    [SerializeField] private TextAnimator dialogueTextAnimator, buyTextAnimator;
-    [SerializeField] private TextAnimatorPlayer dialogueTextAnimatorPlayer, buyTextAnimatorPlayer;
+    [SerializeField] private TextAnimator dialogueTextAnimator;
+    [SerializeField] private TextAnimator buyTextAnimator;
+    [SerializeField] private TextAnimatorPlayer dialogueTextAnimatorPlayer;
+    [SerializeField] private TextAnimatorPlayer buyTextAnimatorPlayer;
     [SerializeField] private SpriteRenderer dialogueFace;
     [SerializeField] private TMPro.TextMeshPro choiceText;
     [SerializeField] private TMPro.TextMeshPro buyText;
     [SerializeField] private TMPro.TextMeshPro descriptionText;
     [SerializeField] private GameObject descriptionBox;
-    [SerializeField] private TMPro.TextMeshPro goldText, slotsText;
+    [SerializeField] private TMPro.TextMeshPro goldText;
+    [SerializeField] private TMPro.TextMeshPro slotsText;
     
     [System.Serializable]
     private class ShopInfo
@@ -55,10 +58,13 @@ public class Shop : MonoBehaviour
     {
         public Item item;
         public int ID;
-        public int itemLeft, itemRight, itemUp, itemDown;
         public TMPro.TextMeshPro text;
         public int itemPrice;
         public string description;
+        public int itemLeft;
+        public int itemRight;
+        public int itemUp;
+        public int itemDown;
     }
 
     private ShopUIItem currentUIItem;
@@ -290,17 +296,17 @@ public class Shop : MonoBehaviour
             thisItem.text.SetText(Global.GetSpacing() + thisItem.itemPrice.ToString() + "G - " + thisItem.item.itemName);
         }
 
-        choiceText.SetText("");
+        choiceText.SetText(string.Empty);
         dialogueFace.enabled = true;
         dialogueText.gameObject.SetActive(true);
-        buyText.SetText("");
+        buyText.SetText(string.Empty);
         descriptionText.ClearMesh(true);
         descriptionBox.SetActive(false);
     }
 
     void BuyItem()
     {
-        choiceText.SetText("");
+        choiceText.SetText(string.Empty);
         Global.audioManager.Play("confirm");
         shopState = ShopState.Bought;
         descriptionText.ClearMesh(true);
@@ -312,7 +318,7 @@ public class Shop : MonoBehaviour
             {
                 buyText.SetText($"You bought {currentUIItem.item.itemName}.");
                 Global.inventory.AddItem(currentUIItem.item.itemID, 1);
-                Global.statsManager.gold -= currentUIItem.itemPrice;
+                Global.statsManager.AddGold(currentUIItem.itemPrice * -1);
             } 
             else if(Global.statsManager.gold < currentUIItem.itemPrice)
             {
@@ -359,7 +365,7 @@ public class Shop : MonoBehaviour
         shopState = ShopState.Closing;
         dialogueText.SetText(currentShop.closingDialogue);
 
-        choiceText.SetText("");
+        choiceText.SetText(string.Empty);
         dialogueFace.enabled = true;
         dialogueText.gameObject.SetActive(true);
     }

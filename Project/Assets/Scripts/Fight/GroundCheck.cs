@@ -2,10 +2,8 @@ using UnityEngine;
 
 public class GroundCheck : MonoBehaviour
 {
-    [SerializeField] private FightPlayerController fightPlayerController;
     [SerializeField] private BoxCollider2D bodyHitbox;
     private BoxCollider2D groundCheck;
-    private float sizeX;
 
     private void Awake()
     {
@@ -25,20 +23,5 @@ public class GroundCheck : MonoBehaviour
 		}
 
         groundCheck.size = new Vector2(bodyHitbox.size.x - 0.0f, 0.003f);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if(other.gameObject.CompareTag("Ground")) fightPlayerController.Landed();
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        if(other.gameObject.CompareTag("Ground")) fightPlayerController.grounded = true;
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if(other.gameObject.CompareTag("Ground")) fightPlayerController.grounded = false;
     }
 }

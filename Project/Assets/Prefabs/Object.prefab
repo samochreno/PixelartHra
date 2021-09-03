@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7482031697105824702}
-  - component: {fileID: 594142414659903928}
   - component: {fileID: 7482031697105824701}
   - component: {fileID: 4162911463145074842}
   m_Layer: 0
@@ -33,19 +32,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &594142414659903928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7482031697105824700}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 243cce1cbd75ebe43ab23998e580fb7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  movingObject: 0
 --- !u!212 &7482031697105824701
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -84,9 +70,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1480114101
-  m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingLayerID: 761846477
+  m_SortingLayer: 1
+  m_SortingOrder: 3
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

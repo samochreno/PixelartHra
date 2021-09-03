@@ -3,9 +3,11 @@ tags:
 colorID: 0
 position: 320,-600
 ---
-<<setsprite DialogueFace TatkoNormal>>
+<<setsprite DialogueFace TatkoSmile>>
 Hey son!
+<<setsprite DialogueFace TatkoNormal>>
 Could you please help me out with something?
+<<setsprite DialogueFace TatkoSmile>>
 Hold this thing for a second.
 <<startpath Player 0>>
 <<saveandload Tatko Event0>>

@@ -1,0 +1,59 @@
+title: KitchenFridge.Start
+tags: 
+colorID: 0
+position: 40,-480
+---
+(There is cat food in the fridge.)\n(Weird considering you don't have any pets.)
+
+<<if $ChocolateBarCount == "0">>
+(There are also some chocolate bars.)\n(Take one?)
+<<elseif $ChocolateBarCount == "1">>
+(There are also some chocolate bars.)\n(Take one?)
+<<elseif $ChocolateBarCount == "2">>
+(There is also a chocolate bar.)\n(Take it?)
+<<elseif $ChocolateBarCount == "3">>
+(There are no chocolate bars left.)
+<<endif>>
+
+<<if $ChocolateBarCount != "3">>
+    <<if $ChocolateBarCount == "2">>
+        -> Take it
+            <<if $InventoryEmptySlots == "0">>
+                (Your inventory is full.)
+            <<elseif $ChocolateBarCount == "0">>
+                (You took a chocolate bar.)
+                <<additem Inventory 6>>
+                <<tempsave VariableStorage ChocolateBarCount_1>>
+            <<elseif $ChocolateBarCount == "1">>
+                (You took another chocolate bar.)
+                <<additem Inventory 6>>
+                <<tempsave VariableStorage ChocolateBarCount_2>>
+            <<elseif $ChocolateBarCount == "2">>
+                (You took the last chocolate bar.)
+                <<additem Inventory 6>>
+                <<tempsave VariableStorage ChocolateBarCount_3>>
+            <<endif>>
+        -> Don't take it
+            (You didn't take the chocolate bar.)
+    <<else>>
+        -> Take one
+                <<if $InventoryEmptySlots == "0">>
+                    (Your inventory is full.)
+                <<elseif $ChocolateBarCount == "0">>
+                    (You took a chocolate bar.)
+                    <<additem Inventory 6>>
+                    <<tempsave VariableStorage ChocolateBarCount_1>>
+                <<elseif $ChocolateBarCount == "1">>
+                    (You took another chocolate bar.)
+                    <<additem Inventory 6>>
+                    <<tempsave VariableStorage ChocolateBarCount_2>>
+                <<elseif $ChocolateBarCount == "2">>
+                    (You took the last chocolate bar.)
+                    <<additem Inventory 6>>
+                    <<tempsave VariableStorage ChocolateBarCount_3>>
+                <<endif>>
+        -> Don't take one
+            (You didn't take a chocolate bar.)
+    <<endif>>
+<<endif>>
+===

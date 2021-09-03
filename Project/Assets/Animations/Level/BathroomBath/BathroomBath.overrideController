@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BathroomBath
+  m_Controller: {fileID: 9100000, guid: 305ec5d719d6074459c13cc170ec01e8, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 8810d3ce0801f274e96b87b02450bf24, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: de585814bd058a94eb1f5e8c5bdfdd0b, type: 2}
