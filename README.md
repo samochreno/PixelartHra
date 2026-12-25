@@ -33,6 +33,8 @@ It was never finished. The name of the last backup says why: *"Probably the last
 
 ## Videos
 
+GitHub can't play larger videos in the browser. Open one and choose **View raw** to download it.
+
 | Video | Length | What it shows |
 |---|---|---|
 | [Waking up](docs/videos/01-waking-up.mp4) | 1:04 | Menu, name entry and the bedroom |
